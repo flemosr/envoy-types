@@ -2,6 +2,7 @@
 /// Custom response policy to serve a locally stored response to the
 /// downstream.
 /// \[\#next-free-field: 7\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct LocalResponsePolicy {
     /// Optional new local reply body text. It will be used
@@ -53,6 +54,7 @@ pub mod local_response_policy {
     /// Use `preserve_response_code_details` to keep the existing value (e.g.
     /// `csrf_origin_mismatch`), or `response_code_details` to set an explicit
     /// replacement.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum ResponseCodeDetailsAction {
         /// If set, keep the existing `response_code_details` already present on StreamInfo.

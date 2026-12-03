@@ -43,6 +43,7 @@
 /// max_concurrent_streams: 100
 /// .... \[further cluster config\]
 /// \[\#next-free-field: 12\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HttpProtocolOptions {
     /// This contains options common across HTTP/1 and HTTP/2
@@ -137,6 +138,7 @@ pub struct HttpProtocolOptions {
 pub mod http_protocol_options {
     /// If this is used, the cluster will only operate on one of the possible upstream protocols.
     /// Note that HTTP/2 or above should generally be used for upstream gRPC clusters.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct ExplicitHttpConfig {
         #[prost(oneof = "explicit_http_config::ProtocolConfig", tags = "1, 2, 3")]
@@ -146,6 +148,7 @@ pub mod http_protocol_options {
     }
     /// Nested message and enum types in `ExplicitHttpConfig`.
     pub mod explicit_http_config {
+        #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Oneof)]
         pub enum ProtocolConfig {
             #[prost(message, tag = "1")]
@@ -179,6 +182,7 @@ pub mod http_protocol_options {
     ///
     /// If HTTP/3 is configured for downstream and not configured for upstream,
     /// HTTP/3 requests will fail over to HTTP/2.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct UseDownstreamHttpConfig {
         #[prost(message, optional, tag = "1")]
@@ -215,6 +219,7 @@ pub mod http_protocol_options {
     /// transport socket which does not support ALPN will result in configuration
     /// failure. The transport layer may be configured with custom ALPN, but the default ALPN
     /// for the cluster (or if custom ALPN fails) will be "h2,http/1.1".
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct AutoHttpConfig {
         #[prost(message, optional, tag = "1")]
@@ -258,6 +263,7 @@ pub mod http_protocol_options {
                 .into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct OutlierDetection {
         /// If specified, only responses matching the matcher will be treated by outlier detection as errors.
@@ -280,6 +286,7 @@ pub mod http_protocol_options {
         }
     }
     /// This controls the actual protocol to be used upstream.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum UpstreamProtocolOptions {
         /// To explicitly configure either HTTP/1 or HTTP/2 (but not both!) use `explicit_http_config`.

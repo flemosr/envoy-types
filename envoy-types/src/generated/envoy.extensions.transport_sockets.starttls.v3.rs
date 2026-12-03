@@ -4,6 +4,7 @@
 ///
 /// * raw_buffer socket which is used at the beginning of the session
 /// * TLS socket used when a protocol negotiates a switch to encrypted traffic.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct StartTlsConfig {
     /// (optional) Configuration for clear-text socket used at the beginning of the session.
@@ -33,6 +34,7 @@ impl ::prost::Name for StartTlsConfig {
 ///
 /// * raw_buffer socket which is used at the beginning of the session
 /// * TLS socket used when a protocol negotiates a switch to encrypted traffic.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct UpstreamStartTlsConfig {
     /// (optional) Configuration for clear-text socket used at the beginning of the session.

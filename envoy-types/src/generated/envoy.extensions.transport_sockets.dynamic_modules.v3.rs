@@ -14,6 +14,7 @@
 /// dynamic_module_config:
 /// name: my_module
 /// transport_socket_name: my_transport_socket
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleTransportSocket {
     /// Dynamic module configuration. See :ref:`dynamic module configuration  <envoy_v3_api_msg_extensions.dynamic_modules.v3.DynamicModuleConfig>` for details.

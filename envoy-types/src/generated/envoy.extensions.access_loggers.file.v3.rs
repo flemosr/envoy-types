@@ -3,6 +3,7 @@
 /// that writes log entries directly to a file. Configures the built-in `envoy.access_loggers.file`
 /// AccessLog.
 /// \[\#next-free-field: 6\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FileAccessLog {
     /// A path to a local file to which to write the access log entries.
@@ -13,6 +14,7 @@ pub struct FileAccessLog {
 }
 /// Nested message and enum types in `FileAccessLog`.
 pub mod file_access_log {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum AccessLogFormat {
         ///

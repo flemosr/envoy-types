@@ -25,6 +25,7 @@
 /// rejected. In the ext_proc filter, that counter is named
 /// `rejected_header_mutations`.
 /// \[\#next-free-field: 8\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct HeaderMutationRules {
     /// By default, certain headers that could affect processing of subsequent
@@ -97,6 +98,7 @@ impl ::prost::Name for HeaderMutationRules {
 }
 /// The HeaderMutation structure specifies an action that may be taken on HTTP
 /// headers.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct HeaderMutation {
     #[prost(oneof = "header_mutation::Action", tags = "1, 2, 3")]
@@ -104,6 +106,7 @@ pub struct HeaderMutation {
 }
 /// Nested message and enum types in `HeaderMutation`.
 pub mod header_mutation {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct RemoveOnMatch {
         /// A string matcher that will be applied to the header key. If the header key
@@ -124,6 +127,7 @@ pub mod header_mutation {
                 .into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum Action {
         /// Remove the specified header if it exists.

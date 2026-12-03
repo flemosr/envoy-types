@@ -12,6 +12,7 @@
 /// By using the filter's processing mode, you can selectively choose which data
 /// directions to process (read, write or both), allowing for efficient processing.
 /// \[\#next-free-field: 8\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct NetworkExternalProcessor {
     /// The gRPC service that will process network traffic.
@@ -67,6 +68,7 @@ impl ::prost::Name for NetworkExternalProcessor {
 }
 /// Options for controlling processing behavior.
 /// Filter will reject the config if both read and write are SKIP mode.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ProcessingMode {
     /// Controls whether inbound (read) data from the client is sent to the external processor.
@@ -81,6 +83,7 @@ pub struct ProcessingMode {
 /// Nested message and enum types in `ProcessingMode`.
 pub mod processing_mode {
     /// Defines how traffic should be handled by the external processor.
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -133,6 +136,7 @@ impl ::prost::Name for ProcessingMode {
 }
 /// The MetadataOptions structure defines options for sending dynamic metadata. Specifically,
 /// which namespaces to send to the server.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct MetadataOptions {
     /// Describes which typed or untyped dynamic metadata namespaces to forward to
@@ -152,9 +156,19 @@ pub struct MetadataOptions {
     pub receiving_namespaces: ::core::option::Option<
         metadata_options::MetadataNamespaces,
     >,
+    /// When set to `true`, dynamic metadata specified in `forwarding_namespaces`
+    /// is forwarded only on the first `ProcessingRequest` of the connection.
+    ///
+    /// If unset, defaults to `false` (dynamic metadata is forwarded on every
+    /// `ProcessingRequest`).
+    #[prost(message, optional, tag = "3")]
+    pub send_once: ::core::option::Option<
+        super::super::super::super::super::super::google::protobuf::BoolValue,
+    >,
 }
 /// Nested message and enum types in `MetadataOptions`.
 pub mod metadata_options {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct MetadataNamespaces {
         /// Specifies a list of metadata namespaces whose values, if present,

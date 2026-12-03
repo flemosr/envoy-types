@@ -13,6 +13,7 @@
 /// See the :ref:`load balancing architecture  overview<arch_overview_load_balancing_types>` for more information.
 ///
 /// \[\#not-implemented-hide:\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RandomSubsetting {
     /// subset_size indicates how many backends every client will be connected to.

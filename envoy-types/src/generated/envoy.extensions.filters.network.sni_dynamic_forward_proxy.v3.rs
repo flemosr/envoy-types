@@ -6,6 +6,7 @@
 /// : ref:`TLS inspector listener filter <config_listener_filters_tls_inspector>`
 ///   to work.
 ///   \[\#extension: envoy.filters.network.sni_dynamic_forward_proxy\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FilterConfig {
     /// The DNS cache configuration that the filter will attach to. Note this
@@ -26,6 +27,7 @@ pub struct FilterConfig {
 }
 /// Nested message and enum types in `FilterConfig`.
 pub mod filter_config {
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum PortSpecifier {
         /// The port number to connect to the upstream.

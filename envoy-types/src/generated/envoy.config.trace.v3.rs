@@ -9,6 +9,7 @@
 ///
 /// Use of this message type has been deprecated in favor of direct use of
 /// : ref:`Tracing.Http <envoy_v3_api_msg_config.trace.v3.Tracing.Http>`.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Tracing {
     /// Provides configuration for the HTTP tracer.
@@ -24,6 +25,7 @@ pub mod tracing {
     /// : ref:`HttpConnectionManager.Tracing <envoy_v3_api_msg_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.Tracing>`
     /// : ref:`provider <envoy_v3_api_field_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.Tracing.provider>`
     ///   field.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Http {
         /// The name of the HTTP trace driver to instantiate. The name must match a
@@ -40,6 +42,7 @@ pub mod tracing {
     pub mod http {
         /// Trace driver specific configuration which must be set according to the driver being instantiated.
         /// \[\#extension-category: envoy.tracers\]
+        #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
         pub enum ConfigType {
             #[prost(message, tag = "3")]
@@ -68,6 +71,7 @@ impl ::prost::Name for Tracing {
     }
 }
 /// Configuration for the Remote Configuration feature.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct DatadogRemoteConfig {
     /// Frequency at which new configuration updates are queried.
@@ -89,6 +93,7 @@ impl ::prost::Name for DatadogRemoteConfig {
 }
 /// Configuration for the Datadog tracer.
 /// \[\#extension: envoy.tracers.datadog\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct DatadogConfig {
     /// The cluster to use for submitting traces to the Datadog agent.
@@ -122,6 +127,7 @@ impl ::prost::Name for DatadogConfig {
 /// DynamicOtConfig was used to dynamically load a tracer from a shared library
 /// that implements the `OpenTracing dynamic loading API  <<https://github.com/opentracing/opentracing-cpp>`\_.>
 /// \[\#not-implemented-hide:\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicOtConfig {
     /// Dynamic library implementing the `OpenTracing API  <<https://github.com/opentracing/opentracing-cpp>`\_.>
@@ -149,6 +155,7 @@ impl ::prost::Name for DynamicOtConfig {
 /// Configuration for the LightStep tracer.
 /// \[\#extension: envoy.tracers.lightstep\]
 /// \[\#not-implemented-hide:\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct LightstepConfig {
     /// The cluster manager cluster that hosts the LightStep collectors.
@@ -162,17 +169,13 @@ pub struct LightstepConfig {
     #[prost(message, optional, tag = "4")]
     pub access_token: ::core::option::Option<super::super::core::v3::DataSource>,
     /// Propagation modes to use by LightStep's tracer.
-    #[prost(
-        enumeration = "lightstep_config::PropagationMode",
-        repeated,
-        packed = "false",
-        tag = "3"
-    )]
+    #[prost(enumeration = "lightstep_config::PropagationMode", repeated, tag = "3")]
     pub propagation_modes: ::prost::alloc::vec::Vec<i32>,
 }
 /// Nested message and enum types in `LightstepConfig`.
 pub mod lightstep_config {
     /// Available propagation modes
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -232,7 +235,8 @@ impl ::prost::Name for LightstepConfig {
 }
 /// Configuration for the OpenTelemetry tracer.
 /// \[\#extension: envoy.tracers.opentelemetry\]
-/// \[\#next-free-field: 11\]
+/// \[\#next-free-field: 13\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct OpenTelemetryConfig {
     /// The upstream gRPC cluster that will receive OTLP traces.
@@ -308,6 +312,99 @@ pub struct OpenTelemetryConfig {
     pub set_instrumentation_scope: ::core::option::Option<
         super::super::super::super::google::protobuf::BoolValue,
     >,
+    /// The trace context formats to extract from downstream requests, in order of precedence.
+    /// The first format whose headers are present and valid is used as the parent of the span; the
+    /// remaining formats are ignored. A format whose headers are malformed is skipped. If headers
+    /// were present but none of them could be extracted, the request is not traced.
+    ///
+    /// B3 trace context without a sampling decision joins the trace, and the span's sampling
+    /// decision is made by Envoy as if it were the first span in the trace.
+    ///
+    /// B3 headers that carry a decision not to sample but no trace context, such as `b3: 0` or
+    /// `x-b3-sampled: 0` without `x-b3-traceid` and `x-b3-spanid`, start a new trace that is
+    /// not sampled, regardless of Envoy's tracing decision or the configured sampler. A decision to
+    /// sample without trace context is ignored.
+    ///
+    /// Each format may be listed at most once. If not specified, the default is `\[TRACE_CONTEXT\]`.
+    #[prost(
+        enumeration = "open_telemetry_config::TraceContextFormat",
+        repeated,
+        tag = "11"
+    )]
+    pub incoming_trace_context: ::prost::alloc::vec::Vec<i32>,
+    /// The trace context formats to inject into upstream requests. Headers of formats that are not
+    /// listed are left unchanged, except that injecting either B3 encoding also rewrites headers of
+    /// the other B3 encoding that are already on the request.
+    ///
+    /// Each format may be listed at most once. If not specified, the default is `\[TRACE_CONTEXT\]`.
+    #[prost(
+        enumeration = "open_telemetry_config::TraceContextFormat",
+        repeated,
+        tag = "12"
+    )]
+    pub outgoing_trace_context: ::prost::alloc::vec::Vec<i32>,
+}
+/// Nested message and enum types in `OpenTelemetryConfig`.
+pub mod open_telemetry_config {
+    /// Trace context formats that can be extracted from downstream requests and injected into
+    /// upstream requests.
+    #[allow(clippy::all)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum TraceContextFormat {
+        /// W3C Trace Context: the :ref:`traceparent <config_http_conn_man_headers_traceparent>` and
+        /// `tracestate` headers.
+        /// See `W3C Trace Context <<https://www.w3.org/TR/trace-context/>`\_.>
+        TraceContext = 0,
+        /// B3 single header: the :ref:`b3 <config_http_conn_man_headers_b3>` header.
+        /// See `B3 propagation <<https://github.com/openzipkin/b3-propagation>`\_.>
+        ///
+        /// When extracting, both the single header and the multiple header encodings are accepted, with
+        /// the single header taking precedence. When injecting, the single header is written, and any
+        /// `x-b3-*` headers already on the request are rewritten so that they describe the same span.
+        B3 = 1,
+        /// B3 multiple headers: the :ref:`x-b3-traceid <config_http_conn_man_headers_x-b3-traceid>`,
+        /// `x-b3-spanid`, `x-b3-sampled` and `x-b3-flags` headers.
+        /// See `B3 propagation <<https://github.com/openzipkin/b3-propagation>`\_.>
+        ///
+        /// When extracting, both the single header and the multiple header encodings are accepted, with
+        /// the single header taking precedence. When injecting, `x-b3-traceid`, `x-b3-spanid` and
+        /// `x-b3-sampled` are written, and a `b3` header already on the request is rewritten so that
+        /// it describes the same span.
+        B3Multi = 2,
+    }
+    impl TraceContextFormat {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::TraceContext => "TRACE_CONTEXT",
+                Self::B3 => "B3",
+                Self::B3Multi => "B3_MULTI",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "TRACE_CONTEXT" => Some(Self::TraceContext),
+                "B3" => Some(Self::B3),
+                "B3_MULTI" => Some(Self::B3Multi),
+                _ => None,
+            }
+        }
+    }
 }
 impl ::prost::Name for OpenTelemetryConfig {
     const NAME: &'static str = "OpenTelemetryConfig";
@@ -320,6 +417,7 @@ impl ::prost::Name for OpenTelemetryConfig {
     }
 }
 /// Configuration structure.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct TraceServiceConfig {
     /// The upstream gRPC cluster that hosts the metrics service.
@@ -343,6 +441,7 @@ impl ::prost::Name for TraceServiceConfig {
 ///   in the tracing config must be set to true to get the correct topology and tracing data. Moreover, SkyWalking
 ///   Tracer does not support SkyWalking extension header (`sw8-x`) temporarily.
 ///   \[\#extension: envoy.tracers.skywalking\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct SkyWalkingConfig {
     /// SkyWalking collector service.
@@ -362,6 +461,7 @@ impl ::prost::Name for SkyWalkingConfig {
     }
 }
 /// Client config for SkyWalking tracer.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ClientConfig {
     /// Service name for SkyWalking tracer. If this field is empty, then local service cluster name
@@ -401,6 +501,7 @@ pub mod client_config {
     /// that monitoring application data can be trusted. In current version, Token is considered as a
     /// simple string.
     /// \[\#comment:TODO(wbpcode): Get backend token through the SDS API.\]
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum BackendTokenSpecifier {
         /// Inline authentication token string.
@@ -421,6 +522,7 @@ impl ::prost::Name for ClientConfig {
 /// Configuration for the Zipkin tracer.
 /// \[\#extension: envoy.tracers.zipkin\]
 /// \[\#next-free-field: 11\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ZipkinConfig {
     /// The cluster manager cluster that hosts the Zipkin collectors.
@@ -553,6 +655,7 @@ pub struct ZipkinConfig {
 /// Nested message and enum types in `ZipkinConfig`.
 pub mod zipkin_config {
     /// Available trace context options for handling different trace header formats.
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -596,6 +699,7 @@ pub mod zipkin_config {
         }
     }
     /// Available Zipkin collector endpoint versions.
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -666,6 +770,7 @@ impl ::prost::Name for ZipkinConfig {
     }
 }
 /// \[\#extension: envoy.tracers.xray\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct XRayConfig {
     /// The UDP endpoint of the X-Ray Daemon where the spans will be sent.
@@ -689,6 +794,7 @@ pub struct XRayConfig {
 }
 /// Nested message and enum types in `XRayConfig`.
 pub mod x_ray_config {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct SegmentFields {
         /// The type of AWS resource, e.g. "AWS::AppMesh::Proxy".

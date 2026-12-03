@@ -2,6 +2,7 @@
 /// Proto representation of certificate details. Admin endpoint uses this wrapper for `/certs` to
 /// display certificate information. See :ref:`/certs <operations_admin_interface_certs>` for more
 /// information.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Certificates {
     /// List of certificates known to an Envoy.
@@ -18,6 +19,7 @@ impl ::prost::Name for Certificates {
         "type.googleapis.com/envoy.admin.v3.Certificates".into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Certificate {
     /// Details of CA certificate.
@@ -38,6 +40,7 @@ impl ::prost::Name for Certificate {
     }
 }
 /// \[\#next-free-field: 8\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct CertificateDetails {
     /// Path of the certificate.
@@ -68,6 +71,7 @@ pub struct CertificateDetails {
 }
 /// Nested message and enum types in `CertificateDetails`.
 pub mod certificate_details {
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct OcspDetails {
         /// Indicates the time from which the OCSP response is valid.
@@ -102,6 +106,7 @@ impl ::prost::Name for CertificateDetails {
         "type.googleapis.com/envoy.admin.v3.CertificateDetails".into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct SubjectAlternateName {
     /// Subject Alternate Name.
@@ -111,6 +116,7 @@ pub struct SubjectAlternateName {
 /// Nested message and enum types in `SubjectAlternateName`.
 pub mod subject_alternate_name {
     /// Subject Alternate Name.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum Name {
         #[prost(string, tag = "1")]
@@ -132,6 +138,7 @@ impl ::prost::Name for SubjectAlternateName {
     }
 }
 /// Proto representation of an Envoy Counter or Gauge value.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct SimpleMetric {
     /// Type of the metric represented.
@@ -146,6 +153,7 @@ pub struct SimpleMetric {
 }
 /// Nested message and enum types in `SimpleMetric`.
 pub mod simple_metric {
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -195,6 +203,7 @@ impl ::prost::Name for SimpleMetric {
 }
 /// Admin endpoint uses this wrapper for `/clusters` to display cluster status information.
 /// See :ref:`/clusters <operations_admin_interface_clusters>` for more information.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Clusters {
     /// Mapping from cluster name to each cluster's status.
@@ -213,6 +222,7 @@ impl ::prost::Name for Clusters {
 }
 /// Details an individual cluster's current status.
 /// \[\#next-free-field: 9\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ClusterStatus {
     /// Name of the cluster.
@@ -294,6 +304,7 @@ impl ::prost::Name for ClusterStatus {
 }
 /// Current state of a particular host.
 /// \[\#next-free-field: 10\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HostStatus {
     /// Address of this host.
@@ -364,6 +375,7 @@ impl ::prost::Name for HostStatus {
 }
 /// Health status for a host.
 /// \[\#next-free-field: 10\]
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct HostHealthStatus {
     /// The host is currently failing active health checks.
@@ -412,6 +424,7 @@ impl ::prost::Name for HostHealthStatus {
         "type.googleapis.com/envoy.admin.v3.HostHealthStatus".into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct UpdateFailureState {
     /// What the component configuration would have been if the update had succeeded.
@@ -446,6 +459,7 @@ impl ::prost::Name for UpdateFailureState {
 /// Envoy's listener manager fills this message with all currently known listeners. Listener
 /// configuration information can be used to recreate an Envoy configuration by populating all
 /// listeners as static listeners or by returning them in a LDS response.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ListenersConfigDump {
     /// This is the :ref:`version_info <envoy_v3_api_field_service.discovery.v3.DiscoveryResponse.version_info>` in the
@@ -467,6 +481,7 @@ pub struct ListenersConfigDump {
 /// Nested message and enum types in `ListenersConfigDump`.
 pub mod listeners_config_dump {
     /// Describes a statically loaded listener.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct StaticListener {
         /// The listener config.
@@ -491,6 +506,7 @@ pub mod listeners_config_dump {
                 .into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct DynamicListenerState {
         ///
@@ -524,6 +540,7 @@ pub mod listeners_config_dump {
     }
     /// Describes a dynamically loaded listener via the LDS API.
     /// \[\#next-free-field: 7\]
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct DynamicListener {
         /// The name or unique id of this listener, pulled from the DynamicListenerState config.
@@ -581,6 +598,7 @@ impl ::prost::Name for ListenersConfigDump {
 /// Envoy's cluster manager fills this message with all currently known clusters. Cluster
 /// configuration information can be used to recreate an Envoy configuration by populating all
 /// clusters as static clusters or by returning them in a CDS response.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ClustersConfigDump {
     /// This is the :ref:`version_info <envoy_v3_api_field_service.discovery.v3.DiscoveryResponse.version_info>` in the
@@ -609,6 +627,7 @@ pub struct ClustersConfigDump {
 /// Nested message and enum types in `ClustersConfigDump`.
 pub mod clusters_config_dump {
     /// Describes a statically loaded cluster.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct StaticCluster {
         /// The cluster config.
@@ -634,6 +653,7 @@ pub mod clusters_config_dump {
     }
     /// Describes a dynamically loaded cluster via the CDS API.
     /// \[\#next-free-field: 6\]
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct DynamicCluster {
         ///
@@ -691,6 +711,7 @@ impl ::prost::Name for ClustersConfigDump {
 /// or defined inline while configuring listeners are separated from those configured dynamically via RDS.
 /// Route configuration information can be used to recreate an Envoy configuration by populating all routes
 /// as static routes or by returning them in RDS responses.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RoutesConfigDump {
     /// The statically loaded route configs.
@@ -706,6 +727,7 @@ pub struct RoutesConfigDump {
 }
 /// Nested message and enum types in `RoutesConfigDump`.
 pub mod routes_config_dump {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct StaticRouteConfig {
         /// The route config.
@@ -731,6 +753,7 @@ pub mod routes_config_dump {
         }
     }
     /// \[\#next-free-field: 6\]
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct DynamicRouteConfig {
         ///
@@ -787,6 +810,7 @@ impl ::prost::Name for RoutesConfigDump {
 /// configuration scopes (defined via ScopedRouteConfigurationsSet protos). This message lists both
 /// the scopes defined inline with the higher order object (i.e., the HttpConnectionManager) and the
 /// dynamically obtained scopes via the SRDS API.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ScopedRoutesConfigDump {
     /// The statically loaded scoped route configs.
@@ -802,6 +826,7 @@ pub struct ScopedRoutesConfigDump {
 }
 /// Nested message and enum types in `ScopedRoutesConfigDump`.
 pub mod scoped_routes_config_dump {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct InlineScopedRouteConfigs {
         /// The name assigned to the scoped route configurations.
@@ -830,6 +855,7 @@ pub mod scoped_routes_config_dump {
         }
     }
     /// \[\#next-free-field: 7\]
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct DynamicScopedRouteConfigs {
         /// The name assigned to the scoped route configurations.
@@ -888,6 +914,7 @@ impl ::prost::Name for ScopedRoutesConfigDump {
 /// Envoy's admin fill this message with all currently known endpoints. Endpoint
 /// configuration information can be used to recreate an Envoy configuration by populating all
 /// endpoints as static endpoints or by returning them in an EDS response.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct EndpointsConfigDump {
     /// The statically loaded endpoint configs.
@@ -903,6 +930,7 @@ pub struct EndpointsConfigDump {
 }
 /// Nested message and enum types in `EndpointsConfigDump`.
 pub mod endpoints_config_dump {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct StaticEndpointConfig {
         /// The endpoint config.
@@ -928,6 +956,7 @@ pub mod endpoints_config_dump {
         }
     }
     /// \[\#next-free-field: 6\]
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct DynamicEndpointConfig {
         ///
@@ -984,6 +1013,7 @@ impl ::prost::Name for EndpointsConfigDump {
 /// configuration. Extension configuration information can be used to recreate
 /// an Envoy ECDS listener and HTTP filters as static filters or by returning
 /// them in ECDS response.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct EcdsConfigDump {
     /// The ECDS filter configs.
@@ -993,6 +1023,7 @@ pub struct EcdsConfigDump {
 /// Nested message and enum types in `EcdsConfigDump`.
 pub mod ecds_config_dump {
     /// \[\#next-free-field: 6\]
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct EcdsFilterConfig {
         /// This is the per-resource version information. This version is currently
@@ -1045,6 +1076,7 @@ impl ::prost::Name for EcdsConfigDump {
 }
 /// Resource status from the view of a xDS client, which tells the synchronization
 /// status between the xDS client and the xDS server.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
 pub enum ClientResourceStatus {
@@ -1102,6 +1134,7 @@ impl ClientResourceStatus {
 }
 /// The :ref:`/config_dump <operations_admin_interface_config_dump>` admin endpoint uses this wrapper
 /// message to maintain and serve arbitrary configuration information from any component in Envoy.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ConfigDump {
     ///
@@ -1117,6 +1150,7 @@ pub struct ConfigDump {
     /// * `ecds_filter_http`: :ref:`EcdsConfigDump <envoy_v3_api_msg_admin.v3.EcdsConfigDump>`
     /// * `ecds_filter_quic_listener`: :ref:`EcdsConfigDump <envoy_v3_api_msg_admin.v3.EcdsConfigDump>`
     /// * `ecds_filter_tcp_listener`: :ref:`EcdsConfigDump <envoy_v3_api_msg_admin.v3.EcdsConfigDump>`
+    /// * `ecds_modules`: :ref:`EcdsConfigDump <envoy_v3_api_msg_admin.v3.EcdsConfigDump>` for bootstrap dynamic modules
     /// * `endpoints`:  :ref:`EndpointsConfigDump <envoy_v3_api_msg_admin.v3.EndpointsConfigDump>`
     /// * `listeners`: :ref:`ListenersConfigDump <envoy_v3_api_msg_admin.v3.ListenersConfigDump>`
     /// * `scoped_routes`: :ref:`ScopedRoutesConfigDump <envoy_v3_api_msg_admin.v3.ScopedRoutesConfigDump>`
@@ -1125,8 +1159,7 @@ pub struct ConfigDump {
     ///
     /// EDS Configuration will only be dumped by using parameter `?include_eds`
     ///
-    /// Currently ECDS is supported in HTTP and listener filters. Note, ECDS configuration for
-    /// either HTTP or listener filter will only be dumped if it is actually configured.
+    /// ECDS configurations are dumped only when configured.
     ///
     ///
     /// You can filter output with the resource and mask query parameters.
@@ -1150,6 +1183,7 @@ impl ::prost::Name for ConfigDump {
 /// any CLI overrides that were merged. Bootstrap configuration information can be used to recreate
 /// the static portions of an Envoy configuration by reusing the output as the bootstrap
 /// configuration for another Envoy.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct BootstrapConfigDump {
     #[prost(message, optional, tag = "1")]
@@ -1173,6 +1207,7 @@ impl ::prost::Name for BootstrapConfigDump {
     }
 }
 /// Envoys SDS implementation fills this message with all secrets fetched dynamically via SDS.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct SecretsConfigDump {
     /// The statically loaded secrets.
@@ -1195,6 +1230,7 @@ pub struct SecretsConfigDump {
 pub mod secrets_config_dump {
     /// DynamicSecret contains secret information fetched via SDS.
     /// \[\#next-free-field: 7\]
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct DynamicSecret {
         /// The name assigned to the secret.
@@ -1238,6 +1274,7 @@ pub mod secrets_config_dump {
         }
     }
     /// StaticSecret specifies statically loaded secret in bootstrap.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct StaticSecret {
         /// The name assigned to the secret.
@@ -1280,6 +1317,7 @@ impl ::prost::Name for SecretsConfigDump {
 /// Dumps of unready targets of envoy init managers. Envoy's admin fills this message with init managers,
 /// which provides the information of their unready targets.
 /// The :ref:`/init_dump <operations_admin_interface_init_dump>` will dump all unready targets information.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct UnreadyTargetsDumps {
     /// You can choose specific component to dump unready targets with mask query parameter.
@@ -1293,6 +1331,7 @@ pub struct UnreadyTargetsDumps {
 /// Nested message and enum types in `UnreadyTargetsDumps`.
 pub mod unready_targets_dumps {
     /// Message of unready targets information of an init manager.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct UnreadyTargetsDump {
         /// Name of the init manager. Example: "init_manager_xxx".
@@ -1326,6 +1365,7 @@ impl ::prost::Name for UnreadyTargetsDumps {
 }
 /// Admin endpoint uses this wrapper for `/listeners` to display listener status information.
 /// See :ref:`/listeners <operations_admin_interface_listeners>` for more information.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Listeners {
     /// List of listener statuses.
@@ -1343,6 +1383,7 @@ impl ::prost::Name for Listeners {
     }
 }
 /// Details an individual listener's current status.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ListenerStatus {
     /// Name of the listener
@@ -1373,6 +1414,7 @@ impl ::prost::Name for ListenerStatus {
 /// values extracted from an internal TCMalloc instance. For more information, see the section of the
 /// docs entitled `"Generic Tcmalloc Status" <<https://gperftools.github.io/gperftools/tcmalloc.html>`\_.>
 /// \[\#next-free-field: 7\]
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Memory {
     /// The number of bytes allocated by the heap for Envoy. This is an alias for
@@ -1419,6 +1461,7 @@ impl ::prost::Name for Memory {
 /// *NB*: The wait cycles below are measured by `absl::base_internal::CycleClock`, and may not
 /// correspond to core clock frequency. For more information, see the `CycleClock`
 /// `docs <<https://github.com/abseil/abseil-cpp/blob/master/absl/base/internal/cycleclock.h>`\_\_.>
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct MutexStats {
     /// The number of individual mutex contentions which have occurred since startup.
@@ -1444,6 +1487,7 @@ impl ::prost::Name for MutexStats {
 /// Proto representation of the value returned by /server_info, containing
 /// server version/server status information.
 /// \[\#next-free-field: 9\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ServerInfo {
     /// Server version.
@@ -1477,6 +1521,7 @@ pub struct ServerInfo {
 }
 /// Nested message and enum types in `ServerInfo`.
 pub mod server_info {
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -1535,6 +1580,7 @@ impl ::prost::Name for ServerInfo {
     }
 }
 /// \[\#next-free-field: 44\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct CommandLineOptions {
     /// See :option:`--base-id` for details.
@@ -1663,6 +1709,7 @@ pub struct CommandLineOptions {
 }
 /// Nested message and enum types in `CommandLineOptions`.
 pub mod command_line_options {
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -1699,6 +1746,7 @@ pub mod command_line_options {
             }
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -1741,6 +1789,7 @@ pub mod command_line_options {
             }
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -1791,6 +1840,7 @@ impl ::prost::Name for CommandLineOptions {
     }
 }
 /// The /tap admin request body that is used to configure an active tap session.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct TapRequest {
     /// The opaque configuration ID used to match the configuration to a loaded extension.

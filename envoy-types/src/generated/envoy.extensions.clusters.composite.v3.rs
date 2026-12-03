@@ -29,6 +29,7 @@
 /// ```
 ///
 /// \[\#extension: envoy.clusters.composite\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ClusterConfig {
     /// List of clusters to use for request routing. The first cluster is used for the
@@ -43,6 +44,7 @@ pub struct ClusterConfig {
 /// Nested message and enum types in `ClusterConfig`.
 pub mod cluster_config {
     /// Configuration for an individual cluster entry.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct ClusterEntry {
         /// Name of the cluster. This cluster must be defined elsewhere in the configuration.

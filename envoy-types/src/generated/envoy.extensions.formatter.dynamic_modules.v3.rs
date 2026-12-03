@@ -7,6 +7,7 @@
 /// multiple command parser instances. Each parsed command produces a provider that is invoked on the
 /// worker threads to compute the substitution value, with access to request and response headers,
 /// stream info attributes, dynamic metadata, and the local reply body.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleFormatter {
     /// Specifies the shared-object level configuration. This field is required.

@@ -8,6 +8,7 @@
 /// `Enrich ingested data with Dynatrace-specific dimensions <<https://docs.dynatrace.com/docs/shortlink/enrichment-files>`\_>
 ///
 /// \[\#extension: envoy.tracers.opentelemetry.resource_detectors.dynatrace\]
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct DynatraceResourceDetectorConfig {}
 impl ::prost::Name for DynatraceResourceDetectorConfig {
@@ -31,6 +32,7 @@ impl ::prost::Name for DynatraceResourceDetectorConfig {
 /// `OpenTelemetry specification <<https://github.com/open-telemetry/opentelemetry-specification/blob/v1.24.0/specification/resource/sdk.md#detecting-resource-information-from-the-environment>`\_>
 ///
 /// \[\#extension: envoy.tracers.opentelemetry.resource_detectors.environment\]
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct EnvironmentResourceDetectorConfig {}
 impl ::prost::Name for EnvironmentResourceDetectorConfig {
@@ -50,6 +52,7 @@ impl ::prost::Name for EnvironmentResourceDetectorConfig {
 /// as per the OpenTelemetry specification.
 ///
 /// \[\#extension: envoy.tracers.opentelemetry.resource_detectors.static_config\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct StaticConfigResourceDetectorConfig {
     /// Custom Resource attributes to be included.

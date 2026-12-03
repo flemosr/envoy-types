@@ -98,6 +98,7 @@
 /// [`strftime`](<https://docs.python.org/2/library/time.html#time.strftime>) with
 /// the time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use
 /// the Joda Time's [`ISODateTimeFormat.dateTime()`](<http://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime(>)) to obtain a formatter capable of generating timestamps in this format.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Timestamp {
     /// Represents seconds of UTC time since Unix epoch 1970-01-01T00:00:00Z. Must
@@ -125,6 +126,7 @@ impl ::prost::Name for Timestamp {
 }
 /// The protocol compiler can output a FileDescriptorSet containing the .proto
 /// files it parses.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FileDescriptorSet {
     #[prost(message, repeated, tag = "1")]
@@ -141,6 +143,7 @@ impl ::prost::Name for FileDescriptorSet {
     }
 }
 /// Describes a complete .proto file.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FileDescriptorProto {
     /// file name, relative to root of source tree
@@ -207,6 +210,7 @@ impl ::prost::Name for FileDescriptorProto {
     }
 }
 /// Describes a message type.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DescriptorProto {
     #[prost(string, optional, tag = "1")]
@@ -237,6 +241,7 @@ pub struct DescriptorProto {
 }
 /// Nested message and enum types in `DescriptorProto`.
 pub mod descriptor_proto {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct ExtensionRange {
         /// Inclusive.
@@ -261,6 +266,7 @@ pub mod descriptor_proto {
     /// Range of reserved tag numbers. Reserved tag numbers may not be used by
     /// fields or extension ranges in the same message. Reserved ranges may
     /// not overlap.
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct ReservedRange {
         /// Inclusive.
@@ -291,6 +297,7 @@ impl ::prost::Name for DescriptorProto {
         "type.googleapis.com/google.protobuf.DescriptorProto".into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ExtensionRangeOptions {
     /// The parser stores options it doesn't recognize here. See above.
@@ -317,6 +324,7 @@ pub struct ExtensionRangeOptions {
 }
 /// Nested message and enum types in `ExtensionRangeOptions`.
 pub mod extension_range_options {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Declaration {
         /// The extension number declared within the extension range.
@@ -353,6 +361,7 @@ pub mod extension_range_options {
         }
     }
     /// The verification state of the extension range.
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -402,6 +411,7 @@ impl ::prost::Name for ExtensionRangeOptions {
     }
 }
 /// Describes a field within a message.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FieldDescriptorProto {
     #[prost(string, optional, tag = "1")]
@@ -469,6 +479,7 @@ pub struct FieldDescriptorProto {
 }
 /// Nested message and enum types in `FieldDescriptorProto`.
 pub mod field_descriptor_proto {
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -568,6 +579,7 @@ pub mod field_descriptor_proto {
             }
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -623,6 +635,7 @@ impl ::prost::Name for FieldDescriptorProto {
     }
 }
 /// Describes a oneof.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct OneofDescriptorProto {
     #[prost(string, optional, tag = "1")]
@@ -641,6 +654,7 @@ impl ::prost::Name for OneofDescriptorProto {
     }
 }
 /// Describes an enum type.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct EnumDescriptorProto {
     #[prost(string, optional, tag = "1")]
@@ -672,6 +686,7 @@ pub mod enum_descriptor_proto {
     /// Note that this is distinct from DescriptorProto.ReservedRange in that it
     /// is inclusive such that it can appropriately represent the entire int32
     /// domain.
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct EnumReservedRange {
         /// Inclusive.
@@ -704,6 +719,7 @@ impl ::prost::Name for EnumDescriptorProto {
     }
 }
 /// Describes a value within an enum.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct EnumValueDescriptorProto {
     #[prost(string, optional, tag = "1")]
@@ -724,6 +740,7 @@ impl ::prost::Name for EnumValueDescriptorProto {
     }
 }
 /// Describes a service.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ServiceDescriptorProto {
     #[prost(string, optional, tag = "1")]
@@ -744,6 +761,7 @@ impl ::prost::Name for ServiceDescriptorProto {
     }
 }
 /// Describes a method of a service.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MethodDescriptorProto {
     #[prost(string, optional, tag = "1")]
@@ -773,6 +791,7 @@ impl ::prost::Name for MethodDescriptorProto {
         "type.googleapis.com/google.protobuf.MethodDescriptorProto".into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FileOptions {
     /// Sets the Java package where classes generated from this .proto will be
@@ -899,6 +918,7 @@ pub struct FileOptions {
 /// Nested message and enum types in `FileOptions`.
 pub mod file_options {
     /// Generated classes can be optimized for speed or code size.
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -954,6 +974,7 @@ impl ::prost::Name for FileOptions {
         "type.googleapis.com/google.protobuf.FileOptions".into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MessageOptions {
     /// Set true to use the old proto1 MessageSet wire format for extensions.
@@ -1043,6 +1064,7 @@ impl ::prost::Name for MessageOptions {
         "type.googleapis.com/google.protobuf.MessageOptions".into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FieldOptions {
     /// NOTE: ctype is deprecated. Use `features.(pb.cpp).string_type` instead.
@@ -1155,6 +1177,7 @@ pub struct FieldOptions {
 }
 /// Nested message and enum types in `FieldOptions`.
 pub mod field_options {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct EditionDefault {
         #[prost(enumeration = "super::Edition", optional, tag = "3")]
@@ -1174,6 +1197,7 @@ pub mod field_options {
         }
     }
     /// Information about the support window of a feature.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct FeatureSupport {
         /// The edition that this feature was first available in.  In editions
@@ -1209,6 +1233,7 @@ pub mod field_options {
             "type.googleapis.com/google.protobuf.FieldOptions.FeatureSupport".into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -1255,6 +1280,7 @@ pub mod field_options {
             }
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -1298,6 +1324,7 @@ pub mod field_options {
         }
     }
     /// If set to RETENTION_SOURCE, the option will be omitted from the binary.
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -1340,6 +1367,7 @@ pub mod field_options {
     /// This indicates the types of entities that the field may apply to when used
     /// as an option. If it is unset, then the field may be freely used as an
     /// option on any kind of entity.
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -1411,6 +1439,7 @@ impl ::prost::Name for FieldOptions {
         "type.googleapis.com/google.protobuf.FieldOptions".into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct OneofOptions {
     /// Any features defined in the specific edition.
@@ -1433,6 +1462,7 @@ impl ::prost::Name for OneofOptions {
         "type.googleapis.com/google.protobuf.OneofOptions".into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct EnumOptions {
     /// Set this option to true to allow mapping different tag names to the same
@@ -1474,6 +1504,7 @@ impl ::prost::Name for EnumOptions {
         "type.googleapis.com/google.protobuf.EnumOptions".into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct EnumValueOptions {
     /// Is this enum value deprecated?
@@ -1510,6 +1541,7 @@ impl ::prost::Name for EnumValueOptions {
         "type.googleapis.com/google.protobuf.EnumValueOptions".into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ServiceOptions {
     /// Any features defined in the specific edition.
@@ -1538,6 +1570,7 @@ impl ::prost::Name for ServiceOptions {
         "type.googleapis.com/google.protobuf.ServiceOptions".into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MethodOptions {
     /// Is this method deprecated?
@@ -1568,6 +1601,7 @@ pub mod method_options {
     /// Is this method side-effect-free (or safe in HTTP parlance), or idempotent,
     /// or neither? HTTP based RPC implementation may choose GET verb for safe
     /// methods, and PUT verb for idempotent methods instead of the default POST.
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -1626,6 +1660,7 @@ impl ::prost::Name for MethodOptions {
 /// options protos in descriptor objects (e.g. returned by Descriptor::options(),
 /// or produced by Descriptor::CopyTo()) will never have UninterpretedOptions
 /// in them.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct UninterpretedOption {
     #[prost(message, repeated, tag = "2")]
@@ -1652,6 +1687,7 @@ pub mod uninterpreted_option {
     /// extension (denoted with parentheses in options specs in .proto files).
     /// E.g.,{ \["foo", false\], \["bar.baz", true\], \["moo", false\] } represents
     /// "foo.(bar.baz).moo".
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct NamePart {
         #[prost(string, required, tag = "1")]
@@ -1686,6 +1722,7 @@ impl ::prost::Name for UninterpretedOption {
 /// readability, but leave us very open to this scenario.  A future feature will
 /// be designed and implemented to handle this, hopefully before we ever hit a
 /// conflict here.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct FeatureSet {
     #[prost(enumeration = "feature_set::FieldPresence", optional, tag = "1")]
@@ -1717,10 +1754,12 @@ pub struct FeatureSet {
 }
 /// Nested message and enum types in `FeatureSet`.
 pub mod feature_set {
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct VisibilityFeature {}
     /// Nested message and enum types in `VisibilityFeature`.
     pub mod visibility_feature {
+        #[allow(clippy::all)]
         #[derive(
             Clone,
             Copy,
@@ -1783,10 +1822,12 @@ pub mod feature_set {
             "type.googleapis.com/google.protobuf.FeatureSet.VisibilityFeature".into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct ProtoLimitsFeature {}
     /// Nested message and enum types in `ProtoLimitsFeature`.
     pub mod proto_limits_feature {
+        #[allow(clippy::all)]
         #[derive(
             Clone,
             Copy,
@@ -1843,6 +1884,7 @@ pub mod feature_set {
             "type.googleapis.com/google.protobuf.FeatureSet.ProtoLimitsFeature".into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -1885,6 +1927,7 @@ pub mod feature_set {
             }
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -1924,6 +1967,7 @@ pub mod feature_set {
             }
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -1963,6 +2007,7 @@ pub mod feature_set {
             }
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -2002,6 +2047,7 @@ pub mod feature_set {
             }
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -2041,6 +2087,7 @@ pub mod feature_set {
             }
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -2080,6 +2127,7 @@ pub mod feature_set {
             }
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -2137,6 +2185,7 @@ impl ::prost::Name for FeatureSet {
 /// messages are generated from FeatureSet extensions and can be used to seed
 /// feature resolution. The resolution with this object becomes a simple search
 /// for the closest matching edition, followed by proto merges.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FeatureSetDefaults {
     #[prost(message, repeated, tag = "1")]
@@ -2158,6 +2207,7 @@ pub mod feature_set_defaults {
     /// defaults. Not all editions may be contained here.  For a given edition,
     /// the defaults at the closest matching edition ordered at or before it should
     /// be used.  This field must be in strict ascending order by edition.
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct FeatureSetEditionDefault {
         #[prost(enumeration = "super::Edition", optional, tag = "3")]
@@ -2193,6 +2243,7 @@ impl ::prost::Name for FeatureSetDefaults {
 }
 /// Encapsulates information about the original source file from which a
 /// FileDescriptorProto was generated.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct SourceCodeInfo {
     /// A Location identifies a piece of source code in a .proto file which
@@ -2244,6 +2295,7 @@ pub struct SourceCodeInfo {
 }
 /// Nested message and enum types in `SourceCodeInfo`.
 pub mod source_code_info {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Location {
         /// Identifies which part of the FileDescriptorProto was defined at this
@@ -2375,6 +2427,7 @@ impl ::prost::Name for SourceCodeInfo {
 /// Describes the relationship between generated code and its original source
 /// file. A GeneratedCodeInfo message is associated with only one generated
 /// source file, but may contain references to different source .proto files.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct GeneratedCodeInfo {
     /// An Annotation connects some span of text in generated code to an element
@@ -2384,6 +2437,7 @@ pub struct GeneratedCodeInfo {
 }
 /// Nested message and enum types in `GeneratedCodeInfo`.
 pub mod generated_code_info {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Annotation {
         /// Identifies the element in the original source .proto file. This field
@@ -2409,6 +2463,7 @@ pub mod generated_code_info {
     pub mod annotation {
         /// Represents the identified object's effect on the element in the original
         /// .proto file.
+        #[allow(clippy::all)]
         #[derive(
             Clone,
             Copy,
@@ -2474,6 +2529,7 @@ impl ::prost::Name for GeneratedCodeInfo {
     }
 }
 /// The full set of known editions.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
 pub enum Edition {
@@ -2557,6 +2613,7 @@ impl Edition {
 /// it (ex: local symbols cannot be imported).  Visibility modifiers can only set
 /// on `message` and `enum` as they are the only types available to be referenced
 /// from other files.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
 pub enum SymbolVisibility {
@@ -2616,6 +2673,7 @@ impl SymbolVisibility {
 /// The text format representation of an `Any` is like a message with one field
 /// whose name is the type URL in brackets. For example, an `Any` containing a
 /// `foo.Bar` message may be written `\[type.googleapis.com/foo.Bar\] { a: 2 }`.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Any {
     /// Identifies the type of the serialized Protobuf message with a URI reference
@@ -2727,6 +2785,7 @@ impl ::prost::Name for Any {
 /// encoded in JSON format as "3s", while 3 seconds and 1 nanosecond should
 /// be expressed in JSON format as "3.000000001s", and 3 seconds and 1
 /// microsecond should be expressed in JSON format as "3.000001s".
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Duration {
     /// Signed seconds of the span of time. Must be from -315,576,000,000
@@ -2759,6 +2818,7 @@ impl ::prost::Name for Duration {
 ///
 /// Not recommended for use in new APIs, but still useful for legacy APIs and
 /// has no plan to be removed.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
 pub struct DoubleValue {
     /// The double value.
@@ -2781,6 +2841,7 @@ impl ::prost::Name for DoubleValue {
 ///
 /// Not recommended for use in new APIs, but still useful for legacy APIs and
 /// has no plan to be removed.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
 pub struct FloatValue {
     /// The float value.
@@ -2803,6 +2864,7 @@ impl ::prost::Name for FloatValue {
 ///
 /// Not recommended for use in new APIs, but still useful for legacy APIs and
 /// has no plan to be removed.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Int64Value {
     /// The int64 value.
@@ -2825,6 +2887,7 @@ impl ::prost::Name for Int64Value {
 ///
 /// Not recommended for use in new APIs, but still useful for legacy APIs and
 /// has no plan to be removed.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct UInt64Value {
     /// The uint64 value.
@@ -2847,6 +2910,7 @@ impl ::prost::Name for UInt64Value {
 ///
 /// Not recommended for use in new APIs, but still useful for legacy APIs and
 /// has no plan to be removed.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Int32Value {
     /// The int32 value.
@@ -2869,6 +2933,7 @@ impl ::prost::Name for Int32Value {
 ///
 /// Not recommended for use in new APIs, but still useful for legacy APIs and
 /// has no plan to be removed.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct UInt32Value {
     /// The uint32 value.
@@ -2891,6 +2956,7 @@ impl ::prost::Name for UInt32Value {
 ///
 /// Not recommended for use in new APIs, but still useful for legacy APIs and
 /// has no plan to be removed.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BoolValue {
     /// The bool value.
@@ -2913,6 +2979,7 @@ impl ::prost::Name for BoolValue {
 ///
 /// Not recommended for use in new APIs, but still useful for legacy APIs and
 /// has no plan to be removed.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct StringValue {
     /// The string value.
@@ -2935,6 +3002,7 @@ impl ::prost::Name for StringValue {
 ///
 /// Not recommended for use in new APIs, but still useful for legacy APIs and
 /// has no plan to be removed.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BytesValue {
     /// The bytes value.
@@ -2964,6 +3032,7 @@ impl ::prost::Name for BytesValue {
 ///
 /// If you do not intend to parse arbitrary JSON into your message, a custom
 /// typed message should be preferred instead of using this type.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Struct {
     /// Unordered map of dynamically typed values.
@@ -2986,6 +3055,7 @@ impl ::prost::Name for Struct {
 /// null, a number, a string, a boolean, a recursive struct value, or a
 /// list of values. A producer of value is expected to set one of these
 /// variants. Absence of any variant is an invalid state.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Value {
     /// The kind of value.
@@ -2995,6 +3065,7 @@ pub struct Value {
 /// Nested message and enum types in `Value`.
 pub mod value {
     /// The kind of value.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum Kind {
         /// Represents a JSON `null`.
@@ -3031,6 +3102,7 @@ impl ::prost::Name for Value {
     }
 }
 /// Represents a JSON array.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ListValue {
     /// Repeated field of dynamically typed values.
@@ -3056,6 +3128,7 @@ impl ::prost::Name for ListValue {
 /// invalid. Most ProtoJSON serializers will emit a `Value` with a `null_value`
 /// set as a JSON `null` regardless of the integer value, and so will round trip
 /// to a `0` value.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
 pub enum NullValue {
@@ -3089,6 +3162,7 @@ impl NullValue {
 ///    rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty);
 /// }
 /// ```
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Empty {}
 impl ::prost::Name for Empty {

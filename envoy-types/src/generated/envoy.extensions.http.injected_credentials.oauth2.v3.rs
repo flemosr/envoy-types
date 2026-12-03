@@ -4,6 +4,7 @@
 /// Currently, only the Client Credentials Grant flow is supported.
 /// The access token will be injected into the request headers using the `Authorization` header as a bearer token.
 /// \[\#next-free-field: 6\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct OAuth2 {
     /// Endpoint on the authorization server to retrieve the access token from.
@@ -33,6 +34,7 @@ pub struct OAuth2 {
 pub mod o_auth2 {
     /// Credentials to authenticate client to the authorization server.
     /// Refer to `RFC 6749: The OAuth 2.0 Authorization Framework <<https://www.rfc-editor.org/rfc/rfc6749#section-2.3>`\_\_> for details.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct ClientCredentials {
         /// Client ID.
@@ -41,6 +43,8 @@ pub mod o_auth2 {
         pub client_id: ::prost::alloc::string::String,
         /// Client secret.
         /// Refer to `RFC 6749: The OAuth 2.0 Authorization Framework <<https://www.rfc-editor.org/rfc/rfc6749#section-2.3.1>`\_\_> for details.
+        /// This field is required unless :ref:`auth_type  <envoy_v3_api_field_extensions.http.injected_credentials.oauth2.v3.OAuth2.ClientCredentials.auth_type>`
+        /// is set to `TLS_CLIENT_AUTH`, in which case authentication is done via the client certificate.
         #[prost(message, optional, tag = "2")]
         pub client_secret: ::core::option::Option<
             super::super::super::super::super::transport_sockets::tls::v3::SdsSecretConfig,
@@ -65,6 +69,7 @@ pub mod o_auth2 {
     /// Optional additional parameters to include in the token endpoint request body.
     /// These parameters will be URL-encoded and added to the request body along with the standard OAuth2 parameters.
     /// Refer to your authorization server's documentation for supported parameters.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct EndpointParameter {
         /// Parameter name.
@@ -86,6 +91,7 @@ pub mod o_auth2 {
                 .into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -104,6 +110,13 @@ pub mod o_auth2 {
         /// The `client_id` and `client_secret` will be sent in the URL encoded request body.
         /// This type should only be used when Auth server does not support Basic authentication.
         UrlEncodedBody = 1,
+        /// The client will be authenticated using mutual TLS (mTLS) with a client certificate.
+        /// The `client_secret` is not required and will not be sent in the request to the
+        /// authorization server.
+        /// The client certificate must be configured in the cluster used by `token_endpoint` via
+        /// transport socket configuration.
+        /// This implements OAuth 2.0 Mutual-TLS Client Authentication as defined in RFC 8705.
+        TlsClientAuth = 2,
     }
     impl AuthType {
         /// String value of the enum field names used in the ProtoBuf definition.
@@ -114,6 +127,7 @@ pub mod o_auth2 {
             match self {
                 Self::BasicAuth => "BASIC_AUTH",
                 Self::UrlEncodedBody => "URL_ENCODED_BODY",
+                Self::TlsClientAuth => "TLS_CLIENT_AUTH",
             }
         }
         /// Creates an enum from field names used in the ProtoBuf definition.
@@ -121,10 +135,12 @@ pub mod o_auth2 {
             match value {
                 "BASIC_AUTH" => Some(Self::BasicAuth),
                 "URL_ENCODED_BODY" => Some(Self::UrlEncodedBody),
+                "TLS_CLIENT_AUTH" => Some(Self::TlsClientAuth),
                 _ => None,
             }
         }
     }
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum FlowType {
         /// Client Credentials Grant.

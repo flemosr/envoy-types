@@ -20,15 +20,19 @@
 ///
 /// The enclosing :ref:`HealthCheck  <envoy_v3_api_msg_config.core.v3.HealthCheck>` controls thresholds, intervals, jitter,
 /// statistics, and event logging.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct UdpHealthCheck {
-    /// Payload sent as exactly one UDP datagram at the start of each health-check attempt.
+    /// Payload sent as exactly one UDP datagram at the start of each health-check attempt. The decoded
+    /// payload must not exceed 65,507 bytes. A smaller payload may be required to avoid IP
+    /// fragmentation along the network path.
     #[prost(message, optional, tag = "1")]
     pub send: ::core::option::Option<
         super::super::super::super::config::core::v3::health_check::Payload,
     >,
     /// Expected response payload. A response datagram must match the entire payload exactly to make
-    /// the health-check attempt successful.
+    /// the health-check attempt successful. The decoded payload must not exceed 65,507 bytes. A
+    /// smaller payload may be required to avoid IP fragmentation along the network path.
     #[prost(message, optional, tag = "2")]
     pub receive: ::core::option::Option<
         super::super::super::super::config::core::v3::health_check::Payload,

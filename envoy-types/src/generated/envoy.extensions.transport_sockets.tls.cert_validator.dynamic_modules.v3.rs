@@ -15,6 +15,7 @@
 /// dynamic_module_config:
 /// name: my_module
 /// validator_name: my_validator
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleCertValidatorConfig {
     /// Dynamic module configuration. See :ref:`dynamic module configuration  <envoy_v3_api_msg_extensions.dynamic_modules.v3.DynamicModuleConfig>` for details.

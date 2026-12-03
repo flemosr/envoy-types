@@ -21,6 +21,7 @@
 /// update the cookie (via the `set-cookie` response header).
 ///
 /// \[\#extension: envoy.http.stateful_session.cookie\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct CookieBasedSessionState {
     /// The cookie configuration used to track session state.

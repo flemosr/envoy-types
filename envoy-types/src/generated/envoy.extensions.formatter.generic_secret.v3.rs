@@ -27,6 +27,7 @@
 ///   name: bearer-token
 ///   sds_config:
 ///   ads: {}
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct GenericSecret {
     /// Map from formatter lookup name to SDS secret configuration. The map key is the name used

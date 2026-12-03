@@ -9,6 +9,7 @@
 /// When the programs cannot be loaded or attached, the interface logs the failure and every socket
 /// falls back to the standard datapath, so traffic is never interrupted.
 /// \[\#next-free-field: 6\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Sockmap {
     /// Filesystem path to the compiled eBPF object that holds the `sock_ops` and `sk_msg`

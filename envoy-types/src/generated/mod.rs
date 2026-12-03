@@ -196,6 +196,15 @@ pub mod envoy {
                 }
             }
         }
+        pub mod ai_protocol_manager {
+            pub mod external_buffer {
+                pub mod in_memory {
+                    pub mod v3 {
+                        include!("envoy.extensions.ai_protocol_manager.external_buffer.in_memory.v3.rs");
+                    }
+                }
+            }
+        }
         pub mod bootstrap {
             pub mod dynamic_modules {
                 pub mod v3 {
@@ -696,6 +705,11 @@ pub mod envoy {
                         include!("envoy.extensions.filters.http.original_src.v3.rs");
                     }
                 }
+                pub mod priority_load_shed {
+                    pub mod v3 {
+                        include!("envoy.extensions.filters.http.priority_load_shed.v3.rs");
+                    }
+                }
                 pub mod proto_api_scrubber {
                     pub mod v3 {
                         include!("envoy.extensions.filters.http.proto_api_scrubber.v3.rs");
@@ -853,6 +867,11 @@ pub mod envoy {
                 pub mod ext_proc {
                     pub mod v3 {
                         include!("envoy.extensions.filters.network.ext_proc.v3.rs");
+                    }
+                }
+                pub mod fault {
+                    pub mod v3 {
+                        include!("envoy.extensions.filters.network.fault.v3.rs");
                     }
                 }
                 pub mod generic_proxy {
@@ -1168,9 +1187,29 @@ pub mod envoy {
         }
         pub mod http {
             pub mod ai_filters {
+                pub mod model_router {
+                    pub mod v3 {
+                        include!("envoy.extensions.http.ai_filters.model_router.v3.rs");
+                    }
+                }
                 pub mod request_info {
                     pub mod v3 {
                         include!("envoy.extensions.http.ai_filters.request_info.v3.rs");
+                    }
+                }
+                pub mod route_selector {
+                    pub mod v3 {
+                        include!("envoy.extensions.http.ai_filters.route_selector.v3.rs");
+                    }
+                }
+                pub mod schema_validation {
+                    pub mod v3 {
+                        include!("envoy.extensions.http.ai_filters.schema_validation.v3.rs");
+                    }
+                }
+                pub mod transcoder {
+                    pub mod v3 {
+                        include!("envoy.extensions.http.ai_filters.transcoder.v3.rs");
                     }
                 }
             }
@@ -1329,6 +1368,11 @@ pub mod envoy {
             }
         }
         pub mod load_balancing_policies {
+            pub mod autosharding {
+                pub mod v3 {
+                    include!("envoy.extensions.load_balancing_policies.autosharding.v3.rs");
+                }
+            }
             pub mod client_side_weighted_round_robin {
                 pub mod v3 {
                     include!("envoy.extensions.load_balancing_policies.client_side_weighted_round_robin.v3.rs");
@@ -1347,6 +1391,11 @@ pub mod envoy {
             pub mod dynamic_modules {
                 pub mod v3 {
                     include!("envoy.extensions.load_balancing_policies.dynamic_modules.v3.rs");
+                }
+            }
+            pub mod host_allowlist {
+                pub mod v3 {
+                    include!("envoy.extensions.load_balancing_policies.host_allowlist.v3.rs");
                 }
             }
             pub mod least_request {
@@ -1406,6 +1455,11 @@ pub mod envoy {
             }
         }
         pub mod local_address_selectors {
+            pub mod dynamic_modules {
+                pub mod v3 {
+                    include!("envoy.extensions.local_address_selectors.dynamic_modules.v3.rs");
+                }
+            }
             pub mod filter_state_override {
                 pub mod v3 {
                     include!("envoy.extensions.local_address_selectors.filter_state_override.v3.rs");
@@ -1480,6 +1534,11 @@ pub mod envoy {
                         include!("envoy.extensions.matching.input_matchers.runtime_fraction.v3.rs");
                     }
                 }
+                pub mod uri_template {
+                    pub mod v3 {
+                        include!("envoy.extensions.matching.input_matchers.uri_template.v3.rs");
+                    }
+                }
             }
         }
         pub mod network {
@@ -1545,6 +1604,11 @@ pub mod envoy {
             }
         }
         pub mod queue_policy {
+            pub mod adaptive_lifo {
+                pub mod v3 {
+                    include!("envoy.extensions.queue_policy.adaptive_lifo.v3.rs");
+                }
+            }
             pub mod fifo {
                 pub mod v3 {
                     include!("envoy.extensions.queue_policy.fifo.v3.rs");
@@ -1656,6 +1720,11 @@ pub mod envoy {
                     include!("envoy.extensions.resource_monitors.downstream_connections.v3.rs");
                 }
             }
+            pub mod dynamic_modules {
+                pub mod v3 {
+                    include!("envoy.extensions.resource_monitors.dynamic_modules.v3.rs");
+                }
+            }
             pub mod fixed_heap {
                 pub mod v3 {
                     include!("envoy.extensions.resource_monitors.fixed_heap.v3.rs");
@@ -1708,6 +1777,18 @@ pub mod envoy {
                 pub mod matcher {
                     pub mod v3 {
                         include!("envoy.extensions.router.cluster_specifiers.matcher.v3.rs");
+                    }
+                }
+                pub mod priority_group {
+                    pub mod v3 {
+                        include!("envoy.extensions.router.cluster_specifiers.priority_group.v3.rs");
+                    }
+                }
+            }
+            pub mod route_specifiers {
+                pub mod dynamic_modules {
+                    pub mod v3 {
+                        include!("envoy.extensions.router.route_specifiers.dynamic_modules.v3.rs");
                     }
                 }
             }
@@ -1840,6 +1921,11 @@ pub mod envoy {
                     }
                 }
                 pub mod cert_selectors {
+                    pub mod dynamic_modules {
+                        pub mod v3 {
+                            include!("envoy.extensions.transport_sockets.tls.cert_selectors.dynamic_modules.v3.rs");
+                        }
+                    }
                     pub mod on_demand_secret {
                         pub mod v3 {
                             include!("envoy.extensions.transport_sockets.tls.cert_selectors.on_demand_secret.v3.rs");
@@ -1850,6 +1936,13 @@ pub mod envoy {
                     pub mod dynamic_modules {
                         pub mod v3 {
                             include!("envoy.extensions.transport_sockets.tls.cert_validator.dynamic_modules.v3.rs");
+                        }
+                    }
+                }
+                pub mod handshakers {
+                    pub mod dynamic_modules {
+                        pub mod v3 {
+                            include!("envoy.extensions.transport_sockets.tls.handshakers.dynamic_modules.v3.rs");
                         }
                     }
                 }

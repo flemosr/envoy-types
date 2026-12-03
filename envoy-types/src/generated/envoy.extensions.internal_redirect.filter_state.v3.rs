@@ -15,6 +15,7 @@
 /// rollout %) belongs in the filter that *sets* the boolean value; this predicate
 /// is a thin reader.
 /// \[\#extension: envoy.internal_redirect_predicates.filter_state\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct FilterStateConfig {
     /// Name of the filter-state boolean object to read. If true, the redirect is

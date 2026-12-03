@@ -2,6 +2,7 @@
 /// Tap configuration.
 ///
 /// \[\#comment:TODO(mattklein123): Rate limiting\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct TapConfig {
     ///
@@ -53,6 +54,7 @@ impl ::prost::Name for TapConfig {
 /// Tap match configuration. This is a recursive structure which allows complex nested match
 /// configurations to be built using various logical operators.
 /// \[\#next-free-field: 11\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MatchPredicate {
     #[prost(oneof = "match_predicate::Rule", tags = "1, 2, 3, 4, 5, 6, 7, 8, 9, 10")]
@@ -61,6 +63,7 @@ pub struct MatchPredicate {
 /// Nested message and enum types in `MatchPredicate`.
 pub mod match_predicate {
     /// A set of match configurations used for logical operations.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct MatchSet {
         /// The list of rules that make up the set.
@@ -77,6 +80,7 @@ pub mod match_predicate {
             "type.googleapis.com/envoy.config.tap.v3.MatchPredicate.MatchSet".into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum Rule {
         /// A set that describes a logical OR. If any member of the set matches, the match configuration
@@ -124,6 +128,7 @@ impl ::prost::Name for MatchPredicate {
     }
 }
 /// HTTP headers match configuration.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HttpHeadersMatch {
     /// HTTP headers to match.
@@ -150,6 +155,7 @@ impl ::prost::Name for HttpHeadersMatch {
 /// Searching for patterns in HTTP body is potentially cpu intensive. For each specified pattern, http body is scanned byte by byte to find a match.
 /// If multiple patterns are specified, the process is repeated for each pattern. If location of a pattern is known, `bytes_limit` should be specified
 /// to scan only part of the http body.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HttpGenericBodyMatch {
     /// Limits search to specified number of bytes - default zero (no limit - match entire captured buffer).
@@ -161,6 +167,7 @@ pub struct HttpGenericBodyMatch {
 }
 /// Nested message and enum types in `HttpGenericBodyMatch`.
 pub mod http_generic_body_match {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct GenericTextMatch {
         #[prost(oneof = "generic_text_match::Rule", tags = "1, 2")]
@@ -168,6 +175,7 @@ pub mod http_generic_body_match {
     }
     /// Nested message and enum types in `GenericTextMatch`.
     pub mod generic_text_match {
+        #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
         pub enum Rule {
             /// Text string to be located in HTTP body.
@@ -202,22 +210,37 @@ impl ::prost::Name for HttpGenericBodyMatch {
 }
 /// Tap output configuration.
 /// \[\#next-free-field: 6\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct OutputConfig {
     /// Output sinks for tap data. Currently a single sink is allowed in the list. Once multiple
     /// sink types are supported this constraint will be relaxed.
     #[prost(message, repeated, tag = "1")]
     pub sinks: ::prost::alloc::vec::Vec<OutputSink>,
-    /// For buffered tapping, the maximum amount of received body that will be buffered prior to
-    /// truncation. If truncation occurs, the :ref:`truncated  <envoy_v3_api_field_data.tap.v3.Body.truncated>` field will be set. If not specified, the
-    /// default is 1KiB.
+    /// The maximum amount of received data that will be captured prior to truncation. If truncation
+    /// occurs, the :ref:`truncated <envoy_v3_api_field_data.tap.v3.Body.truncated>` field will be set.
+    /// If not specified, the default is 1KiB.
+    ///
+    /// For buffered tapping, this limit applies to the total amount of received data in the trace.
+    /// For :ref:`streaming <envoy_v3_api_field_config.tap.v3.OutputConfig.streaming>` tapping, this
+    /// limit applies to each individual streamed body chunk or socket event, as well as to any data
+    /// buffered while a match cannot yet be determined. To avoid truncating streamed data, set this
+    /// to a value at least as large as the largest expected chunk. This limit does not apply to
+    /// transport socket streamed tapping when :ref:`min_streamed_sent_bytes  <envoy_v3_api_field_config.tap.v3.OutputConfig.min_streamed_sent_bytes>` is set.
     #[prost(message, optional, tag = "2")]
     pub max_buffered_rx_bytes: ::core::option::Option<
         super::super::super::super::google::protobuf::UInt32Value,
     >,
-    /// For buffered tapping, the maximum amount of transmitted body that will be buffered prior to
-    /// truncation. If truncation occurs, the :ref:`truncated  <envoy_v3_api_field_data.tap.v3.Body.truncated>` field will be set. If not specified, the
-    /// default is 1KiB.
+    /// The maximum amount of transmitted data that will be captured prior to truncation. If truncation
+    /// occurs, the :ref:`truncated <envoy_v3_api_field_data.tap.v3.Body.truncated>` field will be set.
+    /// If not specified, the default is 1KiB.
+    ///
+    /// For buffered tapping, this limit applies to the total amount of transmitted data in the trace.
+    /// For :ref:`streaming <envoy_v3_api_field_config.tap.v3.OutputConfig.streaming>` tapping, this
+    /// limit applies to each individual streamed body chunk or socket event, as well as to any data
+    /// buffered while a match cannot yet be determined. To avoid truncating streamed data, set this
+    /// to a value at least as large as the largest expected chunk. This limit does not apply to
+    /// transport socket streamed tapping when :ref:`min_streamed_sent_bytes  <envoy_v3_api_field_config.tap.v3.OutputConfig.min_streamed_sent_bytes>` is set.
     #[prost(message, optional, tag = "3")]
     pub max_buffered_tx_bytes: ::core::option::Option<
         super::super::super::super::google::protobuf::UInt32Value,
@@ -249,6 +272,7 @@ impl ::prost::Name for OutputConfig {
 }
 /// Tap output sink configuration.
 /// \[\#next-free-field: 7\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct OutputSink {
     /// Sink output format.
@@ -262,6 +286,7 @@ pub mod output_sink {
     /// Output format. All output is in the form of one or more :ref:`TraceWrapper  <envoy_v3_api_msg_data.tap.v3.TraceWrapper>` messages. This enumeration indicates
     /// how those messages are written. Note that not all sinks support all output formats. See
     /// individual sink documentation for more information.
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -324,6 +349,7 @@ pub mod output_sink {
             }
         }
     }
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum OutputSinkType {
         /// Tap output will be streamed out the :http:post:`/tap` admin endpoint.
@@ -370,6 +396,7 @@ impl ::prost::Name for OutputSink {
     }
 }
 /// Streaming admin sink configuration.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct StreamingAdminSink {}
 impl ::prost::Name for StreamingAdminSink {
@@ -386,6 +413,7 @@ impl ::prost::Name for StreamingAdminSink {
 /// one of multiple criteria are satisfied.
 /// Similar to StreamingAdminSink, it is only allowed to specify the buffered admin output
 /// sink if the tap is being configured from the `/tap` admin endpoint.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BufferedAdminSink {
     /// Stop collecting traces when the specified number are collected.
@@ -413,6 +441,7 @@ impl ::prost::Name for BufferedAdminSink {
     }
 }
 /// The file per tap sink outputs a discrete file for every tapped stream.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct FilePerTapSink {
     /// Path prefix. The output file will be of the form \<path_prefix>\_<id>.pb, where <id> is an
@@ -433,6 +462,7 @@ impl ::prost::Name for FilePerTapSink {
 }
 /// \[\#not-implemented-hide:\] Streaming gRPC sink configuration sends the taps to an external gRPC
 /// server.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct StreamingGrpcSink {
     /// Opaque identifier, that will be sent back to the streaming grpc server.

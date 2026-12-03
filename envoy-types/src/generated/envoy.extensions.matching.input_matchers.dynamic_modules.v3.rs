@@ -6,6 +6,7 @@
 /// attributes during the match evaluation. This is useful for scenarios that require complex
 /// matching beyond what built-in matchers provide, such as JWT/OAuth token analysis, custom
 /// routing decisions, or integration with external data sources.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleMatcher {
     /// Specifies the shared-object level configuration. This field is required.
@@ -53,6 +54,7 @@ pub struct DynamicModuleMatcher {
 pub mod dynamic_module_matcher {
     /// The policy applied when the module cannot evaluate a match, for example after a panic in the
     /// module's match hook.
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,

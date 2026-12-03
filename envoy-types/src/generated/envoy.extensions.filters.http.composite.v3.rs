@@ -10,6 +10,7 @@
 ///   where a match tree is specified that indicates (via
 /// : ref:`ExecuteFilterAction <envoy_v3_api_msg_extensions.filters.http.composite.v3.ExecuteFilterAction>`)
 ///   which filter configuration to create and delegate to.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Composite {
     ///
@@ -48,6 +49,7 @@ impl ::prost::Name for Composite {
     }
 }
 /// Per-route configuration for the Composite filter.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct CompositePerRoute {
     /// Override of the match tree for this route.
@@ -76,6 +78,7 @@ impl ::prost::Name for CompositePerRoute {
 /// inside of an ECDS :ref:`TypedExtensionConfig  <envoy_v3_api_msg_config.core.v3.TypedExtensionConfig>` extension, which allows a chain of
 /// filters to be configured dynamically. In that case, the types of all filters in the chain must
 /// be present in the :ref:`ExtensionConfigSource.type_urls  <envoy_v3_api_field_config.core.v3.ExtensionConfigSource.type_urls>` field.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FilterChainConfiguration {
     #[prost(message, repeated, tag = "1")]
@@ -95,6 +98,7 @@ impl ::prost::Name for FilterChainConfiguration {
     }
 }
 /// Configuration for an extension configuration discovery service with name.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicConfig {
     /// The name of the extension configuration. It also serves as a resource name in ExtensionConfigDS.
@@ -123,6 +127,7 @@ impl ::prost::Name for DynamicConfig {
 /// Composite match action (see :ref:`matching docs <arch_overview_matching_api>` for more info on match actions).
 /// This specifies the filter configuration of the filter that the composite filter should delegate filter interactions to.
 /// \[\#next-free-field: 6\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ExecuteFilterAction {
     /// Filter specific configuration which depends on the filter being

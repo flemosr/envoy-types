@@ -31,6 +31,7 @@
 /// See the :ref:`load balancing architecture  overview<arch_overview_load_balancing_types>` for more information.
 ///
 /// \[\#next-free-field: 10\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ClientSideWeightedRoundRobin {
     /// Whether to enable out-of-band utilization reporting collection from

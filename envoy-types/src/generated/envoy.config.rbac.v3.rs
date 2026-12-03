@@ -47,6 +47,7 @@
 /// - destination_port: 443
 /// principals:
 /// - any: true
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Rbac {
     /// The action to take if a policy matches. Every action either allows or denies a request,
@@ -77,6 +78,7 @@ pub struct Rbac {
 }
 /// Nested message and enum types in `RBAC`.
 pub mod rbac {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct AuditLoggingOptions {
         /// Condition for the audit logging to happen.
@@ -96,6 +98,7 @@ pub mod rbac {
     /// Nested message and enum types in `AuditLoggingOptions`.
     pub mod audit_logging_options {
         /// \[\#not-implemented-hide:\]
+        #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct AuditLoggerConfig {
             /// Typed logger configuration.
@@ -121,6 +124,7 @@ pub mod rbac {
             }
         }
         /// Deny and allow here refer to RBAC decisions, not actions.
+        #[allow(clippy::all)]
         #[derive(
             Clone,
             Copy,
@@ -179,6 +183,7 @@ pub mod rbac {
         }
     }
     /// Should we do safe-list or block-list style access control?
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -240,6 +245,7 @@ impl ::prost::Name for Rbac {
 /// action taking place AND at least one of its principals match the downstream
 /// AND the condition is true if specified.
 /// \[\#next-free-field: 6\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Policy {
     /// Required. The set of permissions that define a role. Each permission is
@@ -294,6 +300,7 @@ impl ::prost::Name for Policy {
 ///
 /// * Dynamic metadata: Runtime metadata added by filters during request processing
 /// * Route metadata: Static metadata configured on the route entry
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct SourcedMetadata {
     /// Metadata matcher configuration that defines what metadata to match against. This includes the filter name,
@@ -320,6 +327,7 @@ impl ::prost::Name for SourcedMetadata {
 }
 /// Permission defines an action (or actions) that a principal can take.
 /// \[\#next-free-field: 15\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Permission {
     #[prost(
@@ -332,6 +340,7 @@ pub struct Permission {
 pub mod permission {
     /// Used in the `and_rules` and `or_rules` fields in the `rule` oneof. Depending on the context,
     /// each are applied with the associated behavior.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct Set {
         #[prost(message, repeated, tag = "1")]
@@ -347,6 +356,7 @@ pub mod permission {
             "type.googleapis.com/envoy.config.rbac.v3.Permission.Set".into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum Rule {
         /// A set of rules that all must match in order to define the action.
@@ -438,6 +448,7 @@ impl ::prost::Name for Permission {
 /// Principal defines an identity or a group of identities for a downstream
 /// subject.
 /// \[\#next-free-field: 15\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Principal {
     #[prost(
@@ -450,6 +461,7 @@ pub struct Principal {
 pub mod principal {
     /// Used in the `and_ids` and `or_ids` fields in the `identifier` oneof.
     /// Depending on the context, each are applied with the associated behavior.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct Set {
         #[prost(message, repeated, tag = "1")]
@@ -471,11 +483,13 @@ pub mod principal {
     /// : ref:`MTlsAuthenticated <envoy_v3_api_msg_extensions.rbac.principals.mtls_authenticated.v3.Config>`,
     ///   configured via :ref:`custom <envoy_v3_api_field_config.rbac.v3.Principal.custom>`,
     ///   which should be used for most use cases due to its improved security.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Authenticated {
-        /// The name of the principal. If set, The URI SAN or DNS SAN in that order
-        /// is used from the certificate, otherwise the subject field is used. If
-        /// unset, it applies to any user that is allowed by the downstream TLS configuration.
+        /// The name of the principal. If set, it matches if any URI SAN, any DNS SAN, or the subject
+        /// field (in RFC 2253 format) of the peer certificate matches. All three are always checked,
+        /// so a certificate whose URI SANs do not match can still match on a DNS SAN or its subject.
+        /// If unset, it applies to any user that is allowed by the downstream TLS configuration.
         /// If :ref:`require_client_certificate <envoy_v3_api_field_extensions.transport_sockets.tls.v3.DownstreamTlsContext.require_client_certificate>`
         /// is false or :ref:`trust_chain_verification <envoy_v3_api_field_extensions.transport_sockets.tls.v3.CertificateValidationContext.trust_chain_verification>`
         /// is set to :ref:`ACCEPT_UNTRUSTED <envoy_v3_api_enum_value_extensions.transport_sockets.tls.v3.CertificateValidationContext.TrustChainVerification.ACCEPT_UNTRUSTED>`,
@@ -495,6 +509,7 @@ pub mod principal {
             "type.googleapis.com/envoy.config.rbac.v3.Principal.Authenticated".into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum Identifier {
         /// A set of identifiers that all must match in order to define the downstream.
@@ -589,6 +604,7 @@ impl ::prost::Name for Principal {
     }
 }
 /// Action defines the result of allowance or denial when a request matches the matcher.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Action {
     /// The name indicates the policy name.
@@ -624,6 +640,7 @@ impl ::prost::Name for Action {
         "type.googleapis.com/envoy.config.rbac.v3.Action".into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
 pub enum MetadataSource {

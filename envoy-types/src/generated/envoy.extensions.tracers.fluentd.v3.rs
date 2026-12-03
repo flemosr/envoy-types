@@ -4,6 +4,7 @@
 /// the Fluentd Forward Protocol as described in: `Fluentd Forward Protocol Specification  <<https://github.com/fluent/fluentd/wiki/Forward-Protocol-Specification-v1>`\_.>
 /// \[\#extension: envoy.tracers.fluentd\]
 /// \[\#next-free-field: 7\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FluentdConfig {
     /// The upstream cluster to connect to for streaming the Fluentd messages.

@@ -8,6 +8,7 @@
 /// filter is applied. It matters when specifying the route configuration and paths to match the
 /// request - for per-route grpc transcoder configs, the original path should be matched, while
 /// in other cases, the grpc-like path is expected (the one AFTER the filter is applied).
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct GrpcJsonTranscoder {
     /// A list of strings that
@@ -174,6 +175,7 @@ pub struct GrpcJsonTranscoder {
     pub case_insensitive_enum_parsing: bool,
     /// The maximum size of a request body to be transcoded, in bytes. A body exceeding this size will
     /// provoke a `HTTP 413 Request Entity Too Large` response.
+    /// Streamed `HttpBody` requests are exempt from this limit.
     ///
     /// Large values may cause envoy to use a lot of memory if there are many concurrent requests.
     ///
@@ -184,6 +186,7 @@ pub struct GrpcJsonTranscoder {
     >,
     /// The maximum size of a response body to be transcoded, in bytes. A body exceeding this size will
     /// provoke a `HTTP 500 Internal Server Error` response.
+    /// Streamed `HttpBody` responses are exempt from this limit.
     ///
     /// Large values may cause envoy to use a lot of memory if there are many concurrent requests.
     ///
@@ -202,6 +205,7 @@ pub struct GrpcJsonTranscoder {
 /// Nested message and enum types in `GrpcJsonTranscoder`.
 pub mod grpc_json_transcoder {
     /// \[\#next-free-field: 7\]
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct PrintOptions {
         /// Whether to add spaces, line breaks and indentation to make the JSON
@@ -244,6 +248,7 @@ pub mod grpc_json_transcoder {
                 .into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct RequestValidationOptions {
         ///
@@ -285,6 +290,7 @@ pub mod grpc_json_transcoder {
                 .into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -334,6 +340,7 @@ pub mod grpc_json_transcoder {
             }
         }
     }
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum DescriptorSet {
         ///
@@ -364,6 +371,7 @@ impl ::prost::Name for GrpcJsonTranscoder {
 /// `UnknownQueryParams` is added as an extension field in `HttpBody` if
 /// `GrpcJsonTranscoder::capture_unknown_query_parameters` is true and unknown query
 /// parameters were present in the request.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct UnknownQueryParams {
     /// A map from unrecognized query parameter keys, to the values associated with those keys.
@@ -375,6 +383,7 @@ pub struct UnknownQueryParams {
 }
 /// Nested message and enum types in `UnknownQueryParams`.
 pub mod unknown_query_params {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Values {
         #[prost(string, repeated, tag = "1")]

@@ -6,6 +6,7 @@
 /// are provided, the server will limit on *ALL* of them and return an OVER_LIMIT response if any
 /// of them are over limit. This enables more complex application level rate limiting scenarios
 /// if desired.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RateLimitRequest {
     /// All rate limit requests must specify a domain. This enables the configuration to be per
@@ -38,6 +39,7 @@ impl ::prost::Name for RateLimitRequest {
 }
 /// A response from a ShouldRateLimit call.
 /// \[\#next-free-field: 8\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RateLimitResponse {
     /// The overall response code which takes into account all of the descriptors that were passed
@@ -94,6 +96,7 @@ pub struct RateLimitResponse {
 /// Nested message and enum types in `RateLimitResponse`.
 pub mod rate_limit_response {
     /// Defines an actual rate limit in terms of requests per unit of time and the unit itself.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct RateLimit {
         /// A name or description of this limit.
@@ -105,11 +108,18 @@ pub mod rate_limit_response {
         /// The unit of time.
         #[prost(enumeration = "rate_limit::Unit", tag = "2")]
         pub unit: i32,
+        /// The number of units in the rate limit period. For example, a value of `10` with a unit
+        /// of `MINUTE` specifies a 10-minute rate limit period. If not specified, defaults to `1`.
+        #[prost(message, optional, tag = "4")]
+        pub unit_multiplier: ::core::option::Option<
+            super::super::super::super::super::google::protobuf::UInt32Value,
+        >,
     }
     /// Nested message and enum types in `RateLimit`.
     pub mod rate_limit {
         /// Identifies the unit of of time for rate limit.
         /// \[\#comment: replace by envoy/type/v3/ratelimit_unit.proto in v4\]
+        #[allow(clippy::all)]
         #[derive(
             Clone,
             Copy,
@@ -194,6 +204,7 @@ pub mod rate_limit_response {
     /// The implementation may choose to preemptively query the rate limit server for more quota on or
     /// before expiration or before the available quota runs out.
     /// \[\#not-implemented-hide:\]
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Quota {
         /// Number of matching requests granted in quota. Must be 1 or more.
@@ -213,6 +224,7 @@ pub mod rate_limit_response {
     }
     /// Nested message and enum types in `Quota`.
     pub mod quota {
+        #[allow(clippy::all)]
         #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Oneof)]
         pub enum ExpirationSpecifier {
             /// Point in time at which the quota expires.
@@ -233,7 +245,8 @@ pub mod rate_limit_response {
                 .into()
         }
     }
-    /// \[\#next-free-field: 6\]
+    /// \[\#next-free-field: 7\]
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct DescriptorStatus {
         /// The response code for an individual descriptor.
@@ -270,7 +283,6 @@ pub mod rate_limit_response {
         ///    the descriptors, then the request admission is determined by the
         ///    : ref:`overall_code <envoy_v3_api_field_service.ratelimit.v3.RateLimitResponse.overall_code>`.
         ///
-        ///
         /// 1.
         ///    All RLS descriptors lack a cached entry, this will trigger a new RLS request,
         ///    When the result is returned, a single unit will be consumed from the quota for all
@@ -282,6 +294,12 @@ pub mod rate_limit_response {
         ///
         #[prost(message, optional, tag = "5")]
         pub quota: ::core::option::Option<Quota>,
+        /// Whether the descriptor exceeded its limit but the server did not enforce it because the
+        /// limit is in shadow mode. When this is set, `code` is `OK`. Informational only: the
+        /// client increments the `shadow_over_limit` stat and does not change how it handles the
+        /// request.
+        #[prost(bool, tag = "6")]
+        pub shadow_over_limit: bool,
     }
     impl ::prost::Name for DescriptorStatus {
         const NAME: &'static str = "DescriptorStatus";
@@ -294,6 +312,7 @@ pub mod rate_limit_response {
                 .into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,

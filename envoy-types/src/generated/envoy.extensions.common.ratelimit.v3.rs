@@ -44,6 +44,7 @@
 /// Optionally the descriptor can contain a limit override under a "limit" key, that specifies
 /// the number of requests per unit to use instead of the number configured in the
 /// rate limiting service.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RateLimitDescriptor {
     /// Descriptor entries.
@@ -66,6 +67,7 @@ pub struct RateLimitDescriptor {
 }
 /// Nested message and enum types in `RateLimitDescriptor`.
 pub mod rate_limit_descriptor {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Entry {
         /// Descriptor key.
@@ -90,6 +92,7 @@ pub mod rate_limit_descriptor {
     }
     /// Override rate limit to apply to this descriptor instead of the limit
     /// configured in the rate limit service. See :ref:`rate limit override  <config_http_filters_rate_limit_rate_limit_override>` for more information.
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct RateLimitOverride {
         /// The number of requests per unit of time.
@@ -101,6 +104,12 @@ pub mod rate_limit_descriptor {
             tag = "2"
         )]
         pub unit: i32,
+        /// The number of units in the rate limit period. For example, a value of `30` with a unit
+        /// of `SECOND` specifies a 30-second rate limit period. If not specified, defaults to `1`.
+        #[prost(message, optional, tag = "3")]
+        pub unit_multiplier: ::core::option::Option<
+            super::super::super::super::super::super::google::protobuf::UInt32Value,
+        >,
     }
     impl ::prost::Name for RateLimitOverride {
         const NAME: &'static str = "RateLimitOverride";
@@ -132,6 +141,7 @@ impl ::prost::Name for RateLimitDescriptor {
 /// The `LocalRateLimitDescriptor` is used to configure a local rate limit rule with a token
 /// bucket algorithm. The `RateLimitDescriptor` is used to represent a list of symbols that
 /// are used to match against the rate limit rule.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct LocalRateLimitDescriptor {
     /// Descriptor entries.
@@ -165,6 +175,7 @@ impl ::prost::Name for LocalRateLimitDescriptor {
 ///
 /// See :ref:`local cluster name  <envoy_v3_api_field_config.bootstrap.v3.ClusterManager.local_cluster_name>` for more context
 /// about local cluster.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct LocalClusterRateLimit {}
 impl ::prost::Name for LocalClusterRateLimit {
@@ -179,6 +190,7 @@ impl ::prost::Name for LocalClusterRateLimit {
     }
 }
 /// Defines the version of the standard to use for X-RateLimit headers.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
 pub enum XRateLimitHeadersRfcVersion {
@@ -215,6 +227,10 @@ impl XRateLimitHeadersRfcVersion {
         }
     }
 }
+/// .. attention::
+///
+/// This enum is deprecated. It is only used by the deprecated :ref:`LocalRateLimit.vh_rate_limits    <envoy_v3_api_field_extensions.filters.http.local_ratelimit.v3.LocalRateLimit.vh_rate_limits>`.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
 pub enum VhRateLimitsOptions {
@@ -243,6 +259,44 @@ impl VhRateLimitsOptions {
             "OVERRIDE" => Some(Self::Override),
             "INCLUDE" => Some(Self::Include),
             "IGNORE" => Some(Self::Ignore),
+            _ => None,
+        }
+    }
+}
+/// Determines how the embedded `rate_limits` of the filter configs at different levels (from least
+/// to most specific: filter level, route configuration, virtual host, route, weighted cluster) are
+/// applied.
+#[allow(clippy::all)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum RateLimitsOverrideOption {
+    /// Not specified. The behavior is determined by the filter. See the documentation of the
+    /// filter's `rate_limits_override_option`.
+    Unspecified = 0,
+    /// Only the `rate_limits` of the most specific filter config are applied.
+    MostSpecificOnly = 1,
+    /// The `rate_limits` of the filter configs at all levels are applied. How they are applied is
+    /// determined by the filter. See the documentation of the filter's `rate_limits_override_option`.
+    AllLevels = 2,
+}
+impl RateLimitsOverrideOption {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::Unspecified => "RATE_LIMITS_OVERRIDE_OPTION_UNSPECIFIED",
+            Self::MostSpecificOnly => "MOST_SPECIFIC_ONLY",
+            Self::AllLevels => "ALL_LEVELS",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "RATE_LIMITS_OVERRIDE_OPTION_UNSPECIFIED" => Some(Self::Unspecified),
+            "MOST_SPECIFIC_ONLY" => Some(Self::MostSpecificOnly),
+            "ALL_LEVELS" => Some(Self::AllLevels),
             _ => None,
         }
     }

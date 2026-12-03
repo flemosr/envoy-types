@@ -6,6 +6,7 @@
 /// converts raw TCP response data back into HTTP responses for the downstream client.
 ///
 /// \[\#extension: envoy.upstreams.http.dynamic_modules\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Config {
     /// The dynamic module configuration.

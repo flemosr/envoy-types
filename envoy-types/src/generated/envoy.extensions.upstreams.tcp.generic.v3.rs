@@ -2,6 +2,7 @@
 /// A connection pool which forwards downstream TCP as TCP or HTTP to upstream,
 /// based on CONNECT configuration.
 /// \[\#extension: envoy.upstreams.tcp.generic\]
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct GenericConnectionPoolProto {}
 impl ::prost::Name for GenericConnectionPoolProto {
