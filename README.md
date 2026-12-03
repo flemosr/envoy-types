@@ -54,7 +54,9 @@ wildcard_enum_match_arm = "warn"
 
 ## Examples
 
-The example bellow covers a bare-bones implementation of an Envoy ExtAuthz gRPC
+### ExtAuthz gRPC server
+
+The example below covers a bare-bones implementation of an Envoy ExtAuthz gRPC
 `AuthorizationServer`, with [`tonic`](https://github.com/hyperium/tonic). A more complete
 implementation, including query parameters and header manipulation, can be found at the
 [examples](https://github.com/flemosr/envoy-types/tree/main/examples) directory.
@@ -111,6 +113,29 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 ```
+
+### Dynamic `Any` decoding
+
+With `features = ["reflection"]` on your `envoy-types` dependency, you can use
+[`unpack_any`](https://docs.rs/envoy-types/latest/envoy_types/util/fn.unpack_any.html) to decode an
+`Any` whose payload type is in the crate's shipped descriptor set. You don't need to know that type
+at compile time:
+
+```rust,ignore
+use envoy_types::pb::google::protobuf::Any;
+use envoy_types::util::{unpack_any, UnpackAnyError};
+
+fn print_payload(any: &Any) -> Result<(), UnpackAnyError> {
+    let payload = unpack_any(any)?;
+    println!("{payload:#}");
+    Ok(())
+}
+```
+
+See the runnable
+[`dynamic-any-decoding` example](https://github.com/flemosr/envoy-types/blob/main/examples/src/reflection/dynamic_any_decoding.rs).
+To include payload types outside the shipped descriptor set, pass your own descriptor pool to
+[`unpack_any_with_pool`](https://docs.rs/envoy-types/latest/envoy_types/util/fn.unpack_any_with_pool.html).
 
 ## Compatibility
 
