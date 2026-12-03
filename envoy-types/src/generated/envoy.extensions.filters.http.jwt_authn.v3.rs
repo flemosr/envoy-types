@@ -31,7 +31,8 @@
 ///      seconds: 300
 /// ```
 ///
-/// \[\#next-free-field: 22\]
+/// \[\#next-free-field: 23\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct JwtProvider {
     /// Specify the `principal <<https://tools.ietf.org/html/rfc7519#section-4.1.1>`\_> that issued
@@ -123,6 +124,21 @@ pub struct JwtProvider {
     pub max_lifetime: ::core::option::Option<
         super::super::super::super::super::super::google::protobuf::Duration,
     >,
+    /// If not empty, a JWT is only accepted if the `alg` in its header is one of these algorithms.
+    /// Other JWTs are rejected before any key is tried. If empty, any algorithm a key in the JWKS
+    /// can verify is accepted.
+    ///
+    /// Example:
+    ///
+    /// .. code-block:: yaml
+    ///
+    /// ```text
+    /// allowed_algorithms:
+    /// - RS256
+    /// - ES256
+    /// ```
+    #[prost(enumeration = "jwt_provider::Algorithm", repeated, tag = "22")]
+    pub allowed_algorithms: ::prost::alloc::vec::Vec<i32>,
     /// If false, the JWT is removed in the request after a success verification. If true, the JWT is
     /// not removed in the request. Default value is false.
     /// caveat: only works for from_header/from_params & has no effect for JWTs extracted through from_cookies.
@@ -324,6 +340,7 @@ pub struct JwtProvider {
 /// Nested message and enum types in `JwtProvider`.
 pub mod jwt_provider {
     /// Alters the payload representation in the request dynamic metadata to facilitate its use in matching.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct NormalizePayload {
         /// Each claim in this list will be interpreted as a space-delimited string
@@ -349,8 +366,93 @@ pub mod jwt_provider {
                 .into()
         }
     }
+    /// JWS signing algorithms, named as in the JWT `alg` header.
+    #[allow(clippy::all)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum Algorithm {
+        /// `RSASSA-PKCS1-v1_5` using SHA-256.
+        Rs256 = 0,
+        /// `RSASSA-PKCS1-v1_5` using SHA-384.
+        Rs384 = 1,
+        /// `RSASSA-PKCS1-v1_5` using SHA-512.
+        Rs512 = 2,
+        /// ECDSA using P-256 and SHA-256.
+        Es256 = 3,
+        /// ECDSA using P-384 and SHA-384.
+        Es384 = 4,
+        /// ECDSA using P-521 and SHA-512.
+        Es512 = 5,
+        /// `RSASSA-PSS` using SHA-256.
+        Ps256 = 6,
+        /// `RSASSA-PSS` using SHA-384.
+        Ps384 = 7,
+        /// `RSASSA-PSS` using SHA-512.
+        Ps512 = 8,
+        /// HMAC using SHA-256.
+        Hs256 = 9,
+        /// HMAC using SHA-384.
+        Hs384 = 10,
+        /// HMAC using SHA-512.
+        Hs512 = 11,
+        /// EdDSA using Ed25519. Matches `EdDSA` in the JWT header.
+        Eddsa = 12,
+    }
+    impl Algorithm {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::Rs256 => "RS256",
+                Self::Rs384 => "RS384",
+                Self::Rs512 => "RS512",
+                Self::Es256 => "ES256",
+                Self::Es384 => "ES384",
+                Self::Es512 => "ES512",
+                Self::Ps256 => "PS256",
+                Self::Ps384 => "PS384",
+                Self::Ps512 => "PS512",
+                Self::Hs256 => "HS256",
+                Self::Hs384 => "HS384",
+                Self::Hs512 => "HS512",
+                Self::Eddsa => "EDDSA",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "RS256" => Some(Self::Rs256),
+                "RS384" => Some(Self::Rs384),
+                "RS512" => Some(Self::Rs512),
+                "ES256" => Some(Self::Es256),
+                "ES384" => Some(Self::Es384),
+                "ES512" => Some(Self::Es512),
+                "PS256" => Some(Self::Ps256),
+                "PS384" => Some(Self::Ps384),
+                "PS512" => Some(Self::Ps512),
+                "HS256" => Some(Self::Hs256),
+                "HS384" => Some(Self::Hs384),
+                "HS512" => Some(Self::Hs512),
+                "EDDSA" => Some(Self::Eddsa),
+                _ => None,
+            }
+        }
+    }
     /// `JSON Web Key Set (JWKS) <<https://tools.ietf.org/html/rfc7517#appendix-A>`\_> is needed to
     /// validate signature of a JWT. This field specifies where to fetch JWKS.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum JwksSourceSpecifier {
         /// JWKS can be fetched from remote server via HTTP/HTTPS. This field specifies the remote HTTP
@@ -409,6 +511,7 @@ impl ::prost::Name for JwtProvider {
     }
 }
 /// This message specifies JWT Cache configuration.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct JwtCacheConfig {
     /// The unit is number of JWTs, default to 100.
@@ -432,6 +535,7 @@ impl ::prost::Name for JwtCacheConfig {
     }
 }
 /// This message specifies how to fetch JWKS from remote and how to cache it.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RemoteJwks {
     /// The HTTP URI to fetch the JWKS. For example:
@@ -516,6 +620,7 @@ impl ::prost::Name for RemoteJwks {
 /// The listener is activated only after the Jwks is fetched.
 /// When the Jwks is expired in the cache, it is fetched again in the main thread.
 /// The fetched Jwks from the main thread can be used by all worker threads.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct JwksAsyncFetch {
     /// If false, the listener is activated after the initial fetch is completed.
@@ -542,6 +647,7 @@ impl ::prost::Name for JwksAsyncFetch {
     }
 }
 /// This message specifies a header location to extract the JWT.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct JwtHeader {
     /// The HTTP header name.
@@ -564,6 +670,7 @@ impl ::prost::Name for JwtHeader {
     }
 }
 /// Specify a required provider with audiences.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ProviderWithAudiences {
     /// Specify a required provider name.
@@ -648,6 +755,7 @@ impl ::prost::Name for ProviderWithAudiences {
 /// - provider_name: provider-B
 ///
 /// \[\#next-free-field: 8\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct JwtRequirement {
     #[prost(oneof = "jwt_requirement::RequiresType", tags = "1, 2, 3, 4, 5, 6, 7")]
@@ -655,6 +763,7 @@ pub struct JwtRequirement {
 }
 /// Nested message and enum types in `JwtRequirement`.
 pub mod jwt_requirement {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum RequiresType {
         /// Specify a required provider name.
@@ -730,6 +839,7 @@ impl ::prost::Name for JwtRequirement {
 /// to signal to downstream filters (RBAC, ext_authz) that the JWT claims were
 /// NOT cryptographically verified. The header is not set when the JWT is valid
 /// or when no JWT is present.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ExtractOnlyWithoutValidation {
     /// Name of the HTTP header set to "false" when a JWT is present but fails
@@ -779,6 +889,7 @@ impl ::prost::Name for ExtractOnlyWithoutValidation {
 }
 /// This message specifies a list of RequiredProvider.
 /// Their results are OR-ed; if any one of them passes, the result is passed
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct JwtRequirementOrList {
     /// Specify a list of JwtRequirement.
@@ -798,6 +909,7 @@ impl ::prost::Name for JwtRequirementOrList {
 }
 /// This message specifies a list of RequiredProvider.
 /// Their results are AND-ed; all of them must pass, if one of them fails or missing, it fails.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct JwtRequirementAndList {
     /// Specify a list of JwtRequirement.
@@ -840,6 +952,7 @@ impl ::prost::Name for JwtRequirementAndList {
 ///
 /// In above example, all requests matched the path prefix require jwt authentication
 /// from "provider-A".
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RequirementRule {
     /// The route matching parameter. Only when the match is satisfied, the "requires" field will
@@ -866,6 +979,7 @@ pub struct RequirementRule {
 pub mod requirement_rule {
     /// Specify a Jwt requirement.
     /// If not specified, Jwt verification is disabled.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum RequirementType {
         /// Specify a Jwt requirement. Please see detail comment in message JwtRequirement.
@@ -910,6 +1024,7 @@ impl ::prost::Name for RequirementRule {
 ///
 /// If a filter set "jwt_selector" with "issuer_1" to FilterState for a request,
 /// jwt_authn filter will use JwtRequirement{"provider_name": "issuer1"} to verify.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FilterStateRule {
     /// The filter state name to retrieve the `Router::StringAccessor` object.
@@ -979,6 +1094,7 @@ impl ::prost::Name for FilterStateRule {
 /// ```
 ///
 /// \[\#next-free-field: 8\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct JwtAuthentication {
     /// Map of provider names to JwtProviders.
@@ -1075,6 +1191,7 @@ impl ::prost::Name for JwtAuthentication {
     }
 }
 /// Specify per-route config.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct PerRouteConfig {
     #[prost(oneof = "per_route_config::RequirementSpecifier", tags = "1, 2")]
@@ -1084,6 +1201,7 @@ pub struct PerRouteConfig {
 }
 /// Nested message and enum types in `PerRouteConfig`.
 pub mod per_route_config {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum RequirementSpecifier {
         /// Disable Jwt Authentication for this route.
@@ -1110,6 +1228,7 @@ impl ::prost::Name for PerRouteConfig {
     }
 }
 /// This message specifies a combination of header name and claim name.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct JwtClaimToHeader {
     /// The HTTP header name to copy the claim to.
@@ -1166,6 +1285,7 @@ pub struct JwtClaimToHeader {
 /// Nested message and enum types in `JwtClaimToHeader`.
 pub mod jwt_claim_to_header {
     /// Specifies a segment in a path for retrieving a claim from the JWT payload.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct PathSegment {
         /// The key to retrieve the value with in the enclosing JSON object. The key is matched in

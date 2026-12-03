@@ -4,6 +4,7 @@
 /// of the request/response. The request and response transformations are independent and could
 /// be configured separately.
 /// Only JSON body transformation is supported for now.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct TransformConfig {
     /// Configuration for transforming request.
@@ -51,6 +52,7 @@ impl ::prost::Name for TransformConfig {
             .into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Transformation {
     /// The header mutations to perform.
@@ -80,6 +82,7 @@ impl ::prost::Name for Transformation {
             .into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct BodyTransformation {
     /// Body transformation configuration. The substitution format string is used as the template
@@ -101,6 +104,7 @@ pub struct BodyTransformation {
 }
 /// Nested message and enum types in `BodyTransformation`.
 pub mod body_transformation {
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,

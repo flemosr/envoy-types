@@ -6,6 +6,7 @@
 ///   sets the 'envoy.upstream.dynamic_host' and the 'envoy.upstream.dynamic_port' filter
 ///   state keys for the required upstream UDP session.
 ///   \[\#extension: envoy.filters.udp.session.dynamic_forward_proxy\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FilterConfig {
     /// The prefix to use when emitting :ref:`statistics <config_udp_session_filters_dynamic_forward_proxy_stats>`.
@@ -25,6 +26,7 @@ pub struct FilterConfig {
 /// Nested message and enum types in `FilterConfig`.
 pub mod filter_config {
     /// Configuration for UDP datagrams buffering.
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct BufferOptions {
         /// If set, the filter will only buffer datagrams up to the requested limit, and will drop
@@ -54,6 +56,7 @@ pub mod filter_config {
                 .into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum ImplementationSpecifier {
         /// The DNS cache configuration that the filter will attach to. Note this

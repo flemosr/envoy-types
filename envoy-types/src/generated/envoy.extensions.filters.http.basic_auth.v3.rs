@@ -10,7 +10,8 @@
 /// user1:{SHA}hashed_user1_password
 /// user2:{SHA}hashed_user2_password
 ///
-/// \[\#next-free-field: 6\]
+/// \[\#next-free-field: 7\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BasicAuth {
     /// Username-password pairs used to verify user credentials in the "Authorization" header.
@@ -54,6 +55,16 @@ pub struct BasicAuth {
     /// OR semantics.
     #[prost(bool, tag = "5")]
     pub emit_dynamic_metadata: bool,
+    /// The realm to use in the `WWW-Authenticate` response header when authentication fails.
+    /// The value is placed verbatim into `WWW-Authenticate: Basic realm="<value>"`.
+    ///
+    /// If not specified, Envoy falls back to using the full request URI
+    /// (scheme + authority + path, truncated to 256 characters), which differs per path and
+    /// prevents browsers from reusing cached credentials across paths on the same origin.
+    /// Set a fixed realm to enable correct credential caching. The realm pattern dose not
+    /// allow DEL, 32 C0 control chars including CRLF injection chars.
+    #[prost(string, tag = "6")]
+    pub realm: ::prost::alloc::string::String,
 }
 impl ::prost::Name for BasicAuth {
     const NAME: &'static str = "BasicAuth";
@@ -68,6 +79,7 @@ impl ::prost::Name for BasicAuth {
 }
 /// Extra settings that may be added to per-route configuration for
 /// a virtual host or a cluster.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BasicAuthPerRoute {
     /// Username-password pairs for this route.
@@ -75,6 +87,13 @@ pub struct BasicAuthPerRoute {
     pub users: ::core::option::Option<
         super::super::super::super::super::config::core::v3::DataSource,
     >,
+    /// Per-route realm override for the `WWW-Authenticate` response header. If set, takes
+    /// precedence over the filter-level `BasicAuth.realm`. Same escaping semantics apply.
+    /// If neither this nor the filter-level realm is set, the full request URI is used.
+    /// Set a fixed realm to enable correct credential caching. The realm pattern dose not
+    /// allow DEL, 32 C0 control chars including CRLF injection chars.
+    #[prost(string, tag = "2")]
+    pub realm: ::prost::alloc::string::String,
 }
 impl ::prost::Name for BasicAuthPerRoute {
     const NAME: &'static str = "BasicAuthPerRoute";

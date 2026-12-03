@@ -6,6 +6,7 @@
 ///
 /// `xds.resource.listening_address`: The value is "IP:port" (e.g. "10.1.1.3:8080") which is
 /// the listening address of a Listener. Used in a Listener resource query.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ContextParams {
     #[prost(map = "string, string", tag = "1")]
@@ -25,6 +26,7 @@ impl ::prost::Name for ContextParams {
     }
 }
 /// Message type for extension configuration.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct TypedExtensionConfig {
     /// The name of an extension. This is not used to select the extension, instead
@@ -52,6 +54,7 @@ impl ::prost::Name for TypedExtensionConfig {
 }
 /// CidrRange specifies an IP Address and a prefix length to construct
 /// the subnet mask for a `CIDR <<https://tools.ietf.org/html/rfc4632>`\_> range.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct CidrRange {
     /// IPv4 or IPv6 address, e.g. `192.0.0.0` or `2001:db8::`.
@@ -74,6 +77,7 @@ impl ::prost::Name for CidrRange {
     }
 }
 /// xDS authority information.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Authority {
     #[prost(string, tag = "1")]
@@ -105,6 +109,7 @@ impl ::prost::Name for Authority {
 /// Resource locators also have a simplified file:// URI representation:
 ///
 /// file:///{id}{#directive,\*}
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ResourceLocator {
     /// URI scheme.
@@ -159,6 +164,7 @@ pub mod resource_locator {
     /// of the xDS scheme specific ','. See
     /// <https://tools.ietf.org/html/rfc3986#page-49> for further details on URI ABNF
     /// and reserved characters.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct Directive {
         #[prost(oneof = "directive::Directive", tags = "1, 2")]
@@ -166,6 +172,7 @@ pub mod resource_locator {
     }
     /// Nested message and enum types in `Directive`.
     pub mod directive {
+        #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Oneof)]
         pub enum Directive {
             /// An alternative resource locator for fallback if the resource is
@@ -197,6 +204,7 @@ pub mod resource_locator {
             "type.googleapis.com/xds.core.v3.ResourceLocator.Directive".into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -236,6 +244,7 @@ pub mod resource_locator {
             }
         }
     }
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum ContextParamSpecifier {
         /// Additional parameters that can be used to select resource variants.
@@ -265,6 +274,7 @@ impl ::prost::Name for ResourceLocator {
 /// message <T>Collection {
 /// repeated CollectionEntry resources = 1;
 /// }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct CollectionEntry {
     #[prost(oneof = "collection_entry::ResourceSpecifier", tags = "1, 2")]
@@ -273,6 +283,7 @@ pub struct CollectionEntry {
 /// Nested message and enum types in `CollectionEntry`.
 pub mod collection_entry {
     /// Inlined resource entry.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct InlineEntry {
         /// Optional name to describe the inlined resource. Resource names must match
@@ -301,6 +312,7 @@ pub mod collection_entry {
             "type.googleapis.com/xds.core.v3.CollectionEntry.InlineEntry".into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum ResourceSpecifier {
         /// A resource locator describing how the member resource is to be located.

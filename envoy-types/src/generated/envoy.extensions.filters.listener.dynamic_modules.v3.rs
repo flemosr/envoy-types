@@ -14,6 +14,7 @@
 /// * Modify connection addresses (original destination restoration).
 /// * Set dynamic metadata and filter state for downstream filters.
 /// * Rate limit incoming connections.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleListenerFilter {
     /// Specifies the shared-object level configuration.

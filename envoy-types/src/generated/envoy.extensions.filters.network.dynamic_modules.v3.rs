@@ -11,6 +11,8 @@
 /// * Inspect, modify, or inject data into the downstream connection.
 /// * Access connection-level information such as addresses and TLS status.
 /// * Control connection lifecycle (e.g., close the connection).
+///   \[\#next-free-field: 7\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleNetworkFilter {
     /// Specifies the shared-object level configuration.
@@ -66,6 +68,58 @@ pub struct DynamicModuleNetworkFilter {
     /// Defaults to `false`.
     #[prost(bool, tag = "4")]
     pub terminal_filter: bool,
+    /// Configuration for :ref:`access logs <arch_overview_access_logs>` emitted by this filter. The
+    /// filter flushes them with the access log type `TcpConnectionEnd` when the connection is
+    /// closed, and the module can flush them with the types `TcpUpstreamConnected` and
+    /// `TcpPeriodic` at its own events, such as once it has connected to its upstream. The filter
+    /// records the time the connection ends, and gives the connection a stream ID if it has none. A
+    /// TCP proxy later in the chain replaces that stream ID when it sees the connection. If empty, the
+    /// filter does none of this, and `access_log_options` has no effect. Access logs are not
+    /// supported on QUIC listeners.
+    ///
+    /// A terminal module that reaches its upstream itself can report the upstream, the timing, the
+    /// bytes and the outcome of the connection through the dynamic module ABI, so that access logs
+    /// show them as they do for the TCP proxy.
+    #[prost(message, repeated, tag = "5")]
+    pub access_log: ::prost::alloc::vec::Vec<
+        super::super::super::super::super::config::accesslog::v3::AccessLog,
+    >,
+    /// Additional options for the access logs in `access_log`.
+    #[prost(message, optional, tag = "6")]
+    pub access_log_options: ::core::option::Option<
+        dynamic_module_network_filter::AccessLogOptions,
+    >,
+}
+/// Nested message and enum types in `DynamicModuleNetworkFilter`.
+pub mod dynamic_module_network_filter {
+    #[allow(clippy::all)]
+    #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+    pub struct AccessLogOptions {
+        /// The interval at which the filter flushes access logs of type `TcpPeriodic`. If not
+        /// specified, the filter does not flush them periodically. The interval must be at least 1ms.
+        #[prost(message, optional, tag = "1")]
+        pub access_log_flush_interval: ::core::option::Option<
+            super::super::super::super::super::super::super::google::protobuf::Duration,
+        >,
+        /// If set to `true`, the filter flushes an access log of type `TcpConnectionStart` when it
+        /// receives a new connection, before the module's new connection hook runs.
+        ///
+        /// Defaults to `false`.
+        #[prost(bool, tag = "2")]
+        pub flush_access_log_on_start: bool,
+    }
+    impl ::prost::Name for AccessLogOptions {
+        const NAME: &'static str = "AccessLogOptions";
+        const PACKAGE: &'static str = "envoy.extensions.filters.network.dynamic_modules.v3";
+        fn full_name() -> ::prost::alloc::string::String {
+            "envoy.extensions.filters.network.dynamic_modules.v3.DynamicModuleNetworkFilter.AccessLogOptions"
+                .into()
+        }
+        fn type_url() -> ::prost::alloc::string::String {
+            "type.googleapis.com/envoy.extensions.filters.network.dynamic_modules.v3.DynamicModuleNetworkFilter.AccessLogOptions"
+                .into()
+        }
+    }
 }
 impl ::prost::Name for DynamicModuleNetworkFilter {
     const NAME: &'static str = "DynamicModuleNetworkFilter";

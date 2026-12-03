@@ -5,6 +5,7 @@
 /// This extension is treated as a built-in extension and is enabled by default.
 /// It is unnecessary to configure this extension unless overriding the CEL expression runtime
 /// via `cel_config`.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Cel {
     /// Configuration for the CEL expression runtime used by this formatter.

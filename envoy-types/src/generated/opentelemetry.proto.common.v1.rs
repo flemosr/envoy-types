@@ -2,6 +2,7 @@
 /// Represents any type of attribute value. AnyValue may contain a
 /// primitive value such as a string or integer or it may contain an arbitrary nested
 /// object containing arrays, key-value lists and primitives.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct AnyValue {
     /// The value is one of the listed fields. It is valid for all values to be unspecified
@@ -13,6 +14,7 @@ pub struct AnyValue {
 pub mod any_value {
     /// The value is one of the listed fields. It is valid for all values to be unspecified
     /// in which case this AnyValue is considered to be "empty".
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum Value {
         #[prost(string, tag = "1")]
@@ -57,6 +59,7 @@ impl ::prost::Name for AnyValue {
 }
 /// ArrayValue is a list of AnyValue messages. We need ArrayValue as a message
 /// since oneof in AnyValue does not allow repeated fields.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ArrayValue {
     /// Array of values. The array may be empty (contain 0 elements).
@@ -78,6 +81,7 @@ impl ::prost::Name for ArrayValue {
 /// a list of KeyValue messages (e.g. in Span) we use `repeated KeyValue` directly to
 /// avoid unnecessary extra wrapping (which slows down the protocol). The 2 approaches
 /// are semantically equivalent.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct KeyValueList {
     /// A collection of key/value pairs of key-value pairs. The list may be empty (may
@@ -101,17 +105,18 @@ impl ::prost::Name for KeyValueList {
 }
 /// Represents a key-value pair that is used to store Span attributes, Link
 /// attributes, etc.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct KeyValue {
     /// The key name of the pair.
-    /// key_strindex MUST NOT be set if key is used.
+    /// key_strindex MUST be zero if key is non-empty.
     #[prost(string, tag = "1")]
     pub key: ::prost::alloc::string::String,
     /// The value of the pair.
     #[prost(message, optional, tag = "2")]
     pub value: ::core::option::Option<AnyValue>,
     /// Reference to the string key in ProfilesDictionary.string_table.
-    /// key MUST NOT be set if key_strindex is used.
+    /// key MUST be empty if key_strindex is non-zero.
     ///
     /// Note: This is currently used exclusively in the Profiling signal.
     /// Implementers of OTLP receivers for signals other than Profiling should
@@ -138,6 +143,7 @@ impl ::prost::Name for KeyValue {
 }
 /// InstrumentationScope is a message representing the instrumentation scope information
 /// such as the fully qualified name and version.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct InstrumentationScope {
     /// A name denoting the Instrumentation scope.
@@ -176,6 +182,7 @@ impl ::prost::Name for InstrumentationScope {
 /// Status: \[Development\]
 ///
 /// \[Since v1.6.0\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct EntityRef {
     /// The Schema URL, if known. This is the identifier of the Schema that the entity data

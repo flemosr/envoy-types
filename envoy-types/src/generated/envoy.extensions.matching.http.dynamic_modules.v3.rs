@@ -6,6 +6,7 @@
 ///
 /// This data input should be used together with the
 /// : ref:`dynamic modules input matcher  <envoy_v3_api_msg_extensions.matching.input_matchers.dynamic_modules.v3.DynamicModuleMatcher>`.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct HttpDynamicModuleMatchInput {}
 impl ::prost::Name for HttpDynamicModuleMatchInput {
@@ -28,6 +29,7 @@ impl ::prost::Name for HttpDynamicModuleMatchInput {
 /// Unlike :ref:`HttpDynamicModuleMatchInput  <envoy_v3_api_msg_extensions.matching.http.dynamic_modules.v3.HttpDynamicModuleMatchInput>`, the
 /// module produces the value directly rather than pairing with the dynamic modules input matcher.
 /// \[\#extension: envoy.matching.inputs.dynamic_module_string_data_input\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleDataInput {
     /// Specifies the shared-object level configuration. This field is required. Remote module sources

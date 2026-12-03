@@ -17,6 +17,7 @@
 /// When multiple early header mutation extensions are configured, they run in order and the module
 /// controls whether the ones after it run: see
 /// : ref:`early_header_mutation_extensions  <envoy_v3_api_field_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.early_header_mutation_extensions>`.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleEarlyHeaderMutation {
     /// Specifies the shared-object level configuration. This field is required.

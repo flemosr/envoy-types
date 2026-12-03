@@ -2,6 +2,7 @@
 /// ExpressionFilter is an access logging filter that evaluates configured
 /// symbolic Common Expression Language expressions to inform the decision
 /// to generate an access log.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ExpressionFilter {
     /// Expression that, when evaluated, will be used to filter access logs.

@@ -3,9 +3,9 @@
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
-// 
+//
 //     http://www.apache.org/licenses/LICENSE-2.0
-// 
+//
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -50,6 +50,10 @@ enum XRateLimitHeadersRFCVersion {
   DRAFT_VERSION_03 = 1;
 }
 
+// .. attention::
+//
+//   This enum is deprecated. It is only used by the deprecated :ref:`LocalRateLimit.vh_rate_limits
+//   <envoy_v3_api_field_extensions.filters.http.local_ratelimit.v3.LocalRateLimit.vh_rate_limits>`.
 enum VhRateLimitsOptions {
   // Use the virtual host rate limits unless the route has a rate limit policy.
   OVERRIDE = 0;
@@ -59,6 +63,22 @@ enum VhRateLimitsOptions {
 
   // Ignore the virtual host rate limits even if the route does not have a rate limit policy.
   IGNORE = 2;
+}
+
+// Determines how the embedded ``rate_limits`` of the filter configs at different levels (from least
+// to most specific: filter level, route configuration, virtual host, route, weighted cluster) are
+// applied.
+enum RateLimitsOverrideOption {
+  // Not specified. The behavior is determined by the filter. See the documentation of the
+  // filter's ``rate_limits_override_option``.
+  RATE_LIMITS_OVERRIDE_OPTION_UNSPECIFIED = 0;
+
+  // Only the ``rate_limits`` of the most specific filter config are applied.
+  MOST_SPECIFIC_ONLY = 1;
+
+  // The ``rate_limits`` of the filter configs at all levels are applied. How they are applied is
+  // determined by the filter. See the documentation of the filter's ``rate_limits_override_option``.
+  ALL_LEVELS = 2;
 }
 
 // A RateLimitDescriptor is a list of hierarchical entries that are used by the service to
@@ -132,6 +152,10 @@ message RateLimitDescriptor {
 
     // The unit of time.
     type.v3.RateLimitUnit unit = 2 [(validate.rules).enum = {defined_only: true}];
+
+    // The number of units in the rate limit period. For example, a value of ``30`` with a unit
+    // of ``SECOND`` specifies a 30-second rate limit period. If not specified, defaults to ``1``.
+    google.protobuf.UInt32Value unit_multiplier = 3 [(validate.rules).uint32 = {gt: 0}];
   }
 
   // Descriptor entries.

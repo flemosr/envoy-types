@@ -6,6 +6,7 @@
 ///
 /// See :ref:`well known filter state <well_known_filter_state>` for details on accessing
 /// the geolocation data.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Geoip {
     /// The prefix to use when emitting statistics. This is useful when there are multiple

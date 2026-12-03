@@ -3,6 +3,7 @@
 /// via a text file, which must contain a floating-point number in the range \[0..1\] representing
 /// the resource pressure and be updated atomically by a symbolic link swap.
 /// This is intended primarily for integration tests to force Envoy into an overloaded state.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct InjectedResourceConfig {
     #[prost(string, tag = "1")]

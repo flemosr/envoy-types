@@ -2,6 +2,7 @@
 ///
 /// External authorization for UDP proxy sessions over the gRPC
 /// : ref:`CheckRequest <envoy_v3_api_msg_service.auth.v3.CheckRequest>` API.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FilterConfig {
     /// The prefix to use when emitting :ref:`statistics  <config_udp_session_filters_ext_authz_stats>`.
@@ -28,6 +29,7 @@ pub struct FilterConfig {
 /// Nested message and enum types in `FilterConfig`.
 pub mod filter_config {
     /// Configuration for UDP datagrams buffering while the authorization call is in flight.
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct BufferOptions {
         /// If set, the filter will only buffer datagrams up to the requested limit, and will drop

@@ -3,9 +3,9 @@
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
-// 
+//
 //     http://www.apache.org/licenses/LICENSE-2.0
-// 
+//
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -30,6 +30,12 @@ option (udpa.annotations.file_status).package_version_status = ACTIVE;
 // [#protodoc-title: Alternate Protocols Cache]
 
 // Configuration for the alternate protocols cache HTTP filter.
+// The filter can run in the HTTP connection manager's filter chain or as an upstream HTTP filter,
+// either in a cluster's :ref:`http_filters <envoy_v3_api_field_extensions.upstreams.http.v3.HttpProtocolOptions.http_filters>`
+// or in the router's :ref:`upstream_http_filters <envoy_v3_api_field_extensions.filters.http.router.v3.Router.upstream_http_filters>`.
+// Running it in a cluster learns alternate protocols only for that cluster, without changing any listener.
+// As an upstream filter it also caches ``alt-svc`` from responses the router discards and retries.
+// In the HTTP connection manager's filter chain it only sees the final response.
 // [#extension: envoy.filters.http.alternate_protocols_cache]
 message FilterConfig {
   // This field is ignored: the alternate protocols cache filter will use the

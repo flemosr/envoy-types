@@ -2,6 +2,7 @@
 /// Optionally divide the endpoints in this cluster into subsets defined by
 /// endpoint metadata and selected by route and weighted cluster metadata.
 /// \[\#next-free-field: 11\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Subset {
     ///
@@ -127,6 +128,7 @@ pub struct Subset {
 /// Nested message and enum types in `Subset`.
 pub mod subset {
     /// Specifications for subsets.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct LbSubsetSelector {
         /// List of keys to match with the weighted cluster metadata.
@@ -169,6 +171,7 @@ pub mod subset {
     /// Nested message and enum types in `LbSubsetSelector`.
     pub mod lb_subset_selector {
         /// Allows to override top level fallback policy per selector.
+        #[allow(clippy::all)]
         #[derive(
             Clone,
             Copy,
@@ -244,6 +247,7 @@ pub mod subset {
     /// any cluster endpoint may be returned (subject to policy, health checks,
     /// etc). If DEFAULT_SUBSET is selected, load balancing is performed over the
     /// endpoints matching the values from the default_subset field.
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -283,6 +287,7 @@ pub mod subset {
             }
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,

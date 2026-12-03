@@ -3,6 +3,7 @@
 /// This interface initiates reverse connections to upstream Envoys and provides
 /// them as socket connections for downstream requests.
 /// \[\#next-free-field: 7\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DownstreamReverseConnectionSocketInterface {
     /// Stat prefix to be used for downstream reverse connection socket interface stats.
@@ -20,9 +21,10 @@ pub struct DownstreamReverseConnectionSocketInterface {
         downstream_reverse_connection_socket_interface::HttpHandshakeConfig,
     >,
     /// Access log configuration for reverse tunnel initiator lifecycle events.
-    /// Logs are emitted on handshake success, handshake failure, and connection close.
-    /// Reverse tunnel metadata (`node_id`, `cluster_id`, `tenant_id`, upstream cluster, etc.)
-    /// is available via `%DYNAMIC_METADATA(envoy.reverse_tunnel.initiator:*)%` substitutions.
+    /// Logs are emitted on handshake success, handshake failure, connection draining, and
+    /// connection close. Reverse tunnel metadata (`node_id`, `cluster_id`, `tenant_id`,
+    /// upstream cluster, `connection_key`, `connection_id`, etc.) is available via
+    /// `%DYNAMIC_METADATA(envoy.reverse_tunnel.initiator:*)%` substitutions.
     #[prost(message, repeated, tag = "4")]
     pub access_log: ::prost::alloc::vec::Vec<
         super::super::super::super::super::config::accesslog::v3::AccessLog,
@@ -45,6 +47,8 @@ pub struct DownstreamReverseConnectionSocketInterface {
 /// Nested message and enum types in `DownstreamReverseConnectionSocketInterface`.
 pub mod downstream_reverse_connection_socket_interface {
     /// HTTP handshake settings for initiator envoy initiated reverse tunnels.
+    /// \[\#next-free-field: 6\]
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct HttpHandshakeConfig {
         /// Request path used when issuing the HTTP reverse-connection handshake. Defaults to
@@ -69,6 +73,13 @@ pub mod downstream_reverse_connection_socket_interface {
         #[prost(message, repeated, tag = "4")]
         pub formatters: ::prost::alloc::vec::Vec<
             super::super::super::super::super::super::config::core::v3::TypedExtensionConfig,
+        >,
+        /// Maximum time to receive the handshake response after the connection opens. If not specified,
+        /// defaults to `15s`. On expiry the attempt is closed, recorded with failure reason
+        /// `timeout`, and normal backoff applies.
+        #[prost(message, optional, tag = "5")]
+        pub handshake_timeout: ::core::option::Option<
+            super::super::super::super::super::super::super::google::protobuf::Duration,
         >,
     }
     impl ::prost::Name for HttpHandshakeConfig {

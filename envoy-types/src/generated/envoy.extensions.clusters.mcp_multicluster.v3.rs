@@ -33,6 +33,7 @@
 /// ```
 ///
 /// \[\#extension: envoy.clusters.mcp_multicluster\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ClusterConfig {
     /// A list of remote MCP servers.
@@ -46,6 +47,7 @@ pub struct ClusterConfig {
 /// Nested message and enum types in `ClusterConfig`.
 pub mod cluster_config {
     /// Cluster-based backend configuration.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct McpCluster {
         /// Cluster name to route requests to.
@@ -77,8 +79,63 @@ pub mod cluster_config {
                 .into()
         }
     }
+    ///
+    /// Specifies which downstream request headers are allowed to be forwarded to an MCP
+    /// backend. Modeled after
+    /// : ref:`ext_proc's HeaderForwardingRules <envoy_v3_api_msg_extensions.filters.http.ext_proc.v3.ExternalProcessor>`,
+    ///   but MCP-local and secure-by-default: unlike ext_proc, an unset/empty policy
+    ///   forwards nothing rather than everything, because MCP requires audience-bound
+    ///   tokens and prohibits implicit token passthrough between a client and a backend it
+    ///   did not authenticate to.
+    ///
+    ///
+    /// Evaluation order per header:
+    ///
+    /// 1. If the header matches `disallowed_headers`, it is never forwarded — this
+    ///    takes precedence over everything below, including `forward_all`.
+    /// 1. Otherwise, if `forward_all` is true, the header is forwarded.
+    /// 1. Otherwise, if the header matches `allowed_headers`, it is forwarded.
+    /// 1. Otherwise, the header is not forwarded.
+    ///
+    /// This does not cover header *mutation* or credential injection, which remain a
+    /// separate concern from this policy.
+    #[allow(clippy::all)]
+    #[derive(Clone, PartialEq, ::prost::Message)]
+    pub struct HeaderForwarding {
+        /// If true, forward all downstream request headers to this backend (subject to
+        /// `disallowed_headers` above), matching the legacy forward-everything behavior.
+        /// Defaults to false. Users relying on the legacy behavior must set this explicitly.
+        #[prost(bool, tag = "1")]
+        pub forward_all: bool,
+        /// If set, specifically allow any header in this list to be forwarded. Ignored for a
+        /// header that also matches `disallowed_headers`, and redundant (but harmless) for
+        /// any header covered by `forward_all`.
+        #[prost(message, optional, tag = "2")]
+        pub allowed_headers: ::core::option::Option<
+            super::super::super::super::super::r#type::matcher::v3::ListStringMatcher,
+        >,
+        /// If set, specifically disallow any header in this list from being forwarded. This
+        /// takes precedence over both `forward_all` and `allowed_headers`.
+        #[prost(message, optional, tag = "3")]
+        pub disallowed_headers: ::core::option::Option<
+            super::super::super::super::super::r#type::matcher::v3::ListStringMatcher,
+        >,
+    }
+    impl ::prost::Name for HeaderForwarding {
+        const NAME: &'static str = "HeaderForwarding";
+        const PACKAGE: &'static str = "envoy.extensions.clusters.mcp_multicluster.v3";
+        fn full_name() -> ::prost::alloc::string::String {
+            "envoy.extensions.clusters.mcp_multicluster.v3.ClusterConfig.HeaderForwarding"
+                .into()
+        }
+        fn type_url() -> ::prost::alloc::string::String {
+            "type.googleapis.com/envoy.extensions.clusters.mcp_multicluster.v3.ClusterConfig.HeaderForwarding"
+                .into()
+        }
+    }
     /// Specification of the MCP server.
-    #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+    #[allow(clippy::all)]
+    #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct McpBackend {
         /// Unique name for this backend. Used for:
         ///
@@ -91,6 +148,15 @@ pub mod cluster_config {
         /// Backend target specification.
         #[prost(message, optional, tag = "2")]
         pub mcp_cluster: ::core::option::Option<McpCluster>,
+        /// Controls which downstream request headers are forwarded to this backend.
+        /// If not set, no downstream-controlled headers are forwarded beyond those the
+        /// router itself must synthesize (e.g. `content-type`, `accept`, the session
+        /// header) — in particular, a client's `authorization` header is NOT forwarded
+        /// by default. Router-owned, framing, session, and hop-by-hop headers are never
+        /// affected by this policy; they are handled separately and can never be forwarded
+        /// via this mechanism.
+        #[prost(message, optional, tag = "3")]
+        pub header_forwarding: ::core::option::Option<HeaderForwarding>,
     }
     impl ::prost::Name for McpBackend {
         const NAME: &'static str = "McpBackend";

@@ -4,6 +4,7 @@
 ///
 /// A module can be loaded by multiple UDP listener filters; the module is loaded only once and shared
 /// across multiple filters.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleUdpListenerFilter {
     /// Specifies the shared-object level configuration.

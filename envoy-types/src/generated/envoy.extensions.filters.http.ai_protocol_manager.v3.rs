@@ -9,8 +9,11 @@
 ///
 /// Request and response processing are independently enabled by the presence
 /// of `request_handling` and `response_handling`. Which routes are AI
-/// endpoints — and which :ref:`wire API <envoy_v3_api_enum_type.ai.v3.ApiProtocol>`
-/// each speaks — is declared with the :ref:`per-route configuration  <envoy_v3_api_msg_extensions.filters.http.ai_protocol_manager.v3.AiProtocolManagerPerRoute>`.
+/// endpoints — and which :ref:`wire API <envoy_v3_api_enum_type.ai.v3.LLMProtocol>`
+/// each speaks — is declared with the :ref:`per-route configuration  <envoy_v3_api_msg_extensions.filters.http.ai_protocol_manager.v3.AiProtocolManagerPerRoute>`,
+/// or per request by a filter ahead naming the API in the
+/// `envoy.ai.llm_protocol.request` filter state object.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct AiProtocolManager {
     /// Request-side AI protocol processing. When unset, the decode path is a
@@ -21,11 +24,20 @@ pub struct AiProtocolManager {
     /// pure passthrough.
     #[prost(message, optional, tag = "2")]
     pub response_handling: ::core::option::Option<ResponseHandling>,
-    /// AI filters, in order. They run over a declared AI endpoint's parsed request payload
-    /// before it continues down the HTTP filter chain, and require `request_handling`.
+    /// AI filters, in order. They run over every parsed request payload before it continues down the
+    /// HTTP filter chain, and require `request_handling`.
     /// \[\#extension-category: envoy.http.ai_filters\]
     #[prost(message, repeated, tag = "3")]
     pub filters: ::prost::alloc::vec::Vec<
+        super::super::super::super::super::config::core::v3::TypedExtensionConfig,
+    >,
+    ///
+    /// External buffer implementation configuration. When unset, the
+    /// : ref:`in-memory buffer <envoy_v3_api_msg_extensions.ai_protocol_manager.external_buffer.in_memory.v3.InMemory>`
+    ///   is used, which does not bound the size of the payload it holds.
+    ///   \[\#extension-category: envoy.ai_protocol_manager.external_buffer\]
+    #[prost(message, optional, tag = "4")]
+    pub external_buffer_config: ::core::option::Option<
         super::super::super::super::super::config::core::v3::TypedExtensionConfig,
     >,
 }
@@ -46,6 +58,7 @@ impl ::prost::Name for AiProtocolManager {
 ///   has its payload held, offloaded, and parsed strictly: a body that is not
 ///   well-formed JSON is rejected with a 400 rather than forwarded for the
 ///   upstream to interpret differently.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct RequestHandling {
     /// Attempt best-effort JSON parsing on routes without a per-route
@@ -55,6 +68,10 @@ pub struct RequestHandling {
     /// When `true`, such routes are parsed too, but never failed over it — a
     /// route that declared no AI wire contract has nothing to hold its payload
     /// to, so a body that fails to parse is forwarded unchanged.
+    ///
+    /// A body that parses runs the :ref:`AI filters  <envoy_v3_api_field_extensions.filters.http.ai_protocol_manager.v3.AiProtocolManager.filters>`
+    /// with no API declared, and one of them may reject the request. The response runs them only
+    /// if one of them detected the request's API.
     ///
     /// Only requests that can be held to end of stream are taken: the request must
     /// carry a JSON content type (`application/json` or a `+json` suffix) and
@@ -66,6 +83,55 @@ pub struct RequestHandling {
     /// Request-path parsing limits. Defaults apply when unset.
     #[prost(message, optional, tag = "2")]
     pub limits: ::core::option::Option<RequestParsingLimits>,
+    /// Whether the parsed request is re-serialized once the AI filters finish. Defaults to `ALWAYS`.
+    /// Requests that run no AI filters are forwarded as received either way.
+    #[prost(enumeration = "request_handling::BodyReserialization", tag = "3")]
+    pub reserialize_body: i32,
+}
+/// Nested message and enum types in `RequestHandling`.
+pub mod request_handling {
+    /// How the request body is written out once the :ref:`AI filters  <envoy_v3_api_field_extensions.filters.http.ai_protocol_manager.v3.AiProtocolManager.filters>`
+    /// finish.
+    #[allow(clippy::all)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum BodyReserialization {
+        /// Re-serialize the parsed document, so the edits AI filters make to it reach the upstream.
+        Always = 0,
+        /// Forward the received body byte for byte. Edits AI filters make to the parsed document are
+        /// not sent, so use this only with AI filters that read the request, such as request info.
+        Disable = 1,
+    }
+    impl BodyReserialization {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::Always => "ALWAYS",
+                Self::Disable => "DISABLE",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "ALWAYS" => Some(Self::Always),
+                "DISABLE" => Some(Self::Disable),
+                _ => None,
+            }
+        }
+    }
 }
 impl ::prost::Name for RequestHandling {
     const NAME: &'static str = "RequestHandling";
@@ -79,6 +145,7 @@ impl ::prost::Name for RequestHandling {
     }
 }
 /// Per-stream limits for request payload parsing.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct RequestParsingLimits {
     /// Maximum size, in bytes, of a decoded string value kept inline in the
@@ -91,8 +158,8 @@ pub struct RequestParsingLimits {
     /// conversation content goes to the buffer.
     ///
     /// Keep it above the longest `model` name in use. Values over the threshold
-    /// are offloaded, and on a declared AI endpoint the payload schema requires
-    /// `model` inline, so an offloaded one is rejected with a 400.
+    /// are offloaded, and the :ref:`schema validation AI filter  <envoy_v3_api_msg_extensions.http.ai_filters.schema_validation.v3.SchemaValidation>`
+    /// requires `model` inline, so it rejects an offloaded one with a 400.
     #[prost(message, optional, tag = "1")]
     pub inline_string_threshold_bytes: ::core::option::Option<
         super::super::super::super::super::super::google::protobuf::UInt32Value,
@@ -112,6 +179,7 @@ impl ::prost::Name for RequestParsingLimits {
 }
 /// Response-side processing configuration. Individual response features are
 /// enabled by the presence of their corresponding messages.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ResponseHandling {
     /// Extract canonical token usage from eligible AI responses. When unset,
@@ -140,6 +208,7 @@ impl ::prost::Name for ResponseHandling {
 /// metadata readers such as ext_proc typed forwarding. No untyped `Struct`
 /// mirror is emitted.
 /// \[\#next-free-field: 6\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct TokenUsageExtraction {
     /// Also inspect responses on routes without per-route configuration.
@@ -147,25 +216,27 @@ pub struct TokenUsageExtraction {
     ///
     /// Defaults to `false`: only routes carrying an
     /// : ref:`AiProtocolManagerPerRoute  <envoy_v3_api_msg_extensions.filters.http.ai_protocol_manager.v3.AiProtocolManagerPerRoute>`
-    ///   configuration are inspected, so enabling token usage on a mixed listener
-    ///   does not silently parse unrelated JSON/SSE responses. Enable this for
-    ///   response-only installations whose routes cannot be declared — for
-    ///   example an upstream installation on a dynamic-forward-proxy cluster.
+    ///   configuration, and requests whose `envoy.ai.llm_protocol.request` filter
+    ///   state object names an API, are inspected, so enabling token usage on a
+    ///   mixed listener does not silently parse unrelated JSON/SSE responses.
+    ///   Enable this for response-only installations whose routes cannot be
+    ///   declared — for example an upstream installation on a
+    ///   dynamic-forward-proxy cluster.
     #[prost(bool, tag = "1")]
     pub include_unconfigured_routes: bool,
     /// Fallback wire API used when the route does not identify a response API.
     ///
-    /// `API_PROTOCOL_UNSPECIFIED`
-    /// means auto-detect from the response shape
+    ///
+    /// `LLM_PROTOCOL_UNSPECIFIED` means auto-detect from the response shape
     /// (only strongly shaped, value-validated markers lock a stream). This is a
     /// fallback, not an override of per-route response configuration; see the
     /// : ref:`per-route configuration  <envoy_v3_api_msg_extensions.filters.http.ai_protocol_manager.v3.AiProtocolManagerPerRoute>`
     ///   for the full precedence.
     #[prost(
-        enumeration = "super::super::super::super::super::r#type::ai::v3::ApiProtocol",
+        enumeration = "super::super::super::super::super::r#type::ai::v3::LlmProtocol",
         tag = "2"
     )]
-    pub default_api_protocol: i32,
+    pub default_llm_protocol: i32,
     /// Namespace for the emitted typed dynamic metadata.
     /// Defaults to `envoy.ai.token_usage`.
     #[prost(string, tag = "3")]
@@ -180,6 +251,7 @@ pub struct TokenUsageExtraction {
 /// Nested message and enum types in `TokenUsageExtraction`.
 pub mod token_usage_extraction {
     /// Stream signals emitted upon publishing token usage metadata.
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -236,6 +308,7 @@ impl ::prost::Name for TokenUsageExtraction {
 /// Per-stream memory and work limits for token-usage extraction. The response
 /// itself always streams through unaffected; on any limit only extraction
 /// state is dropped and the published record is flagged.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct TokenUsageExtractionLimits {
     /// Maximum size of one SSE event inspected for token usage. This is a hard
@@ -295,10 +368,11 @@ impl ::prost::Name for TokenUsageExtractionLimits {
 /// protocol translation can make the client-facing request API differ from
 /// the provider's response API. For response token-usage extraction the
 /// effective wire API is resolved in precedence order: per-route
-/// `response.api_protocol`, then per-route `request.api_protocol`, then
-/// : ref:`default_api_protocol  <envoy_v3_api_field_extensions.filters.http.ai_protocol_manager.v3.TokenUsageExtraction.default_api_protocol>`,
+/// `response.llm_protocol`, then per-route `request.llm_protocol`, then
+/// : ref:`default_llm_protocol  <envoy_v3_api_field_extensions.filters.http.ai_protocol_manager.v3.TokenUsageExtraction.default_llm_protocol>`,
 ///   then auto-detection.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, ::prost::Message)]
 pub struct AiProtocolManagerPerRoute {
     /// Request-side route configuration. Its presence hands the request payload
     /// to the filter to hold and validate (when :ref:`request_handling  <envoy_v3_api_field_extensions.filters.http.ai_protocol_manager.v3.AiProtocolManager.request_handling>`
@@ -306,7 +380,7 @@ pub struct AiProtocolManagerPerRoute {
     #[prost(message, optional, tag = "1")]
     pub request: ::core::option::Option<RequestPerRoute>,
     /// Optional response-side route configuration. When absent, response
-    /// processing inherits `request.api_protocol` when available, then the
+    /// processing inherits `request.llm_protocol` when available, then the
     /// global fallback.
     #[prost(message, optional, tag = "2")]
     pub response: ::core::option::Option<ResponsePerRoute>,
@@ -324,24 +398,39 @@ impl ::prost::Name for AiProtocolManagerPerRoute {
     }
 }
 /// Per-route request-side behavior.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RequestPerRoute {
     /// The wire API a request payload on this route follows.
-    /// `API_PROTOCOL_UNSPECIFIED` declares the endpoint without naming its
-    /// API.
+    /// `LLM_PROTOCOL_UNSPECIFIED` declares the endpoint without naming its
+    /// API. The `envoy.ai.llm_protocol.request` filter state object, when it
+    /// names one, takes precedence.
     ///
-    /// Payloads are validated against the declared API's schema when one is
-    /// defined (currently OpenAI Chat Completions); a schema-invalid payload is
-    /// rejected with a 400.
+    /// The :ref:`schema validation AI filter  <envoy_v3_api_msg_extensions.http.ai_filters.schema_validation.v3.SchemaValidation>`
+    /// holds a payload to its API's schema.
     ///
     /// \[\#comment: Normalization is not implemented yet; a normalization knob
     /// will be added here once the transformation and its output contract
     /// exist.\]
     #[prost(
-        enumeration = "super::super::super::super::super::r#type::ai::v3::ApiProtocol",
+        enumeration = "super::super::super::super::super::r#type::ai::v3::LlmProtocol",
         tag = "1"
     )]
-    pub api_protocol: i32,
+    pub llm_protocol: i32,
+    ///
+    /// How clients on this route carry `llm_protocol` on HTTP: the
+    /// : ref:`binding <config_http_ai_filters_transcoder_instructions>`
+    ///   the transcoder reads the client's path and body under. When unset, the
+    ///   client's path is read under the API's own binding and the bindings Envoy
+    ///   defines for it, so one route takes clients of the Anthropic API and of
+    ///   Claude on Vertex AI alike. It needs `llm_protocol`, and lapses for a
+    ///   request that the `envoy.ai.llm_protocol.request` filter state object
+    ///   names another API for. The `envoy.ai.binding.request` filter state
+    ///   object replaces it for one request.
+    #[prost(message, optional, tag = "2")]
+    pub binding: ::core::option::Option<
+        super::super::super::super::super::r#type::ai::v3::LlmBinding,
+    >,
 }
 impl ::prost::Name for RequestPerRoute {
     const NAME: &'static str = "RequestPerRoute";
@@ -355,16 +444,31 @@ impl ::prost::Name for RequestPerRoute {
     }
 }
 /// Per-route response-side behavior.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ResponsePerRoute {
     /// The wire API the response on this route follows. This can differ from
-    /// `request.api_protocol` when the gateway performs protocol translation.
-    /// `API_PROTOCOL_UNSPECIFIED` falls through the precedence chain above.
+    /// `request.llm_protocol` when the gateway performs protocol translation.
+    /// `LLM_PROTOCOL_UNSPECIFIED` falls through the precedence chain above.
     #[prost(
-        enumeration = "super::super::super::super::super::r#type::ai::v3::ApiProtocol",
+        enumeration = "super::super::super::super::super::r#type::ai::v3::LlmProtocol",
         tag = "1"
     )]
-    pub api_protocol: i32,
+    pub llm_protocol: i32,
+    ///
+    /// How the backend carries its API on HTTP: the
+    /// : ref:`binding <config_http_ai_filters_transcoder_instructions>`
+    ///   the transcoder renders the request's path from and applies to its body.
+    ///   When unset, a request whose backend speaks the client's API leaves in the
+    ///   binding it arrived in, and any other request in the backend API's own.
+    ///   It needs `llm_protocol`, and lapses for a request that the
+    ///   `envoy.ai.llm_protocol.response` filter state object names another API
+    ///   for. The `envoy.ai.binding.response` filter state object replaces it for
+    ///   one request.
+    #[prost(message, optional, tag = "2")]
+    pub binding: ::core::option::Option<
+        super::super::super::super::super::r#type::ai::v3::LlmBinding,
+    >,
 }
 impl ::prost::Name for ResponsePerRoute {
     const NAME: &'static str = "ResponsePerRoute";

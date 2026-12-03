@@ -18,6 +18,7 @@
 /// ```
 ///
 /// \[\#next-free-field: 7\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct SaveProcessingResponse {
     /// The default filter state name is
@@ -72,6 +73,7 @@ pub struct SaveProcessingResponse {
 /// Nested message and enum types in `SaveProcessingResponse`.
 pub mod save_processing_response {
     /// Options for saving the processing response.
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct SaveOptions {
         /// When set to `true`, saves the response for the corresponding response type.

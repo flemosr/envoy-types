@@ -3,9 +3,9 @@
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
-// 
+//
 //     http://www.apache.org/licenses/LICENSE-2.0
-// 
+//
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -136,6 +136,11 @@ message EndpointHealth {
   //   returned by the upstream endpoint during the most recent health check,
   //   e.g. ``200``, ``503``. Only present when the health check received a
   //   complete HTTP response; absent on connection failures or timeouts.
+  //
+  // Any other key (string)
+  //   Set by a :ref:`dynamic module health checker
+  //   <envoy_v3_api_msg_extensions.health_checkers.dynamic_modules.v3.DynamicModuleHealthCheck>`.
+  //   Contains the string key/value pairs the module attached to its most recent health check.
   google.protobuf.Struct health_metadata = 3;
 }
 

@@ -2,6 +2,7 @@
 /// Configuration for the preserve case header formatter.
 /// See the :ref:`header casing <config_http_conn_man_header_casing>` configuration guide for more
 /// information.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct PreserveCaseFormatterConfig {
     /// Allows forwarding reason phrase text.
@@ -18,6 +19,7 @@ pub struct PreserveCaseFormatterConfig {
 }
 /// Nested message and enum types in `PreserveCaseFormatterConfig`.
 pub mod preserve_case_formatter_config {
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,

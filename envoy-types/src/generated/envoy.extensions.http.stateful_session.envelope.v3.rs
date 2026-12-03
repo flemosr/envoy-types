@@ -13,6 +13,7 @@
 /// upstream host from the session context.
 ///
 /// \[\#extension: envoy.http.stateful_session.envelope\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct EnvelopeSessionState {
     /// Set the header config to track the session state.
@@ -21,6 +22,7 @@ pub struct EnvelopeSessionState {
 }
 /// Nested message and enum types in `EnvelopeSessionState`.
 pub mod envelope_session_state {
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Header {
         /// Iff the header specified by the `name` field is present in the response (assume the `name`

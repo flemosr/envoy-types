@@ -2,6 +2,7 @@
 /// Configuration for the backtrace watchdog action.
 ///
 /// This action is currently only supported on Linux.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BacktraceActionConfig {
     /// Minimum time between backtrace logs per thread. Defaults to 10 seconds if not set.
@@ -10,6 +11,62 @@ pub struct BacktraceActionConfig {
     pub cooldown_duration: ::core::option::Option<
         super::super::super::super::super::google::protobuf::Duration,
     >,
+    /// Log level used for the emitted backtrace. Defaults to critical.
+    #[prost(enumeration = "backtrace_action_config::LogLevel", tag = "2")]
+    pub log_level: i32,
+}
+/// Nested message and enum types in `BacktraceActionConfig`.
+pub mod backtrace_action_config {
+    /// Log levels at which the backtrace can be logged.
+    #[allow(clippy::all)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum LogLevel {
+        Critical = 0,
+        Trace = 1,
+        Debug = 2,
+        Info = 3,
+        Warn = 4,
+        Error = 5,
+    }
+    impl LogLevel {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::Critical => "CRITICAL",
+                Self::Trace => "TRACE",
+                Self::Debug => "DEBUG",
+                Self::Info => "INFO",
+                Self::Warn => "WARN",
+                Self::Error => "ERROR",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "CRITICAL" => Some(Self::Critical),
+                "TRACE" => Some(Self::Trace),
+                "DEBUG" => Some(Self::Debug),
+                "INFO" => Some(Self::Info),
+                "WARN" => Some(Self::Warn),
+                "ERROR" => Some(Self::Error),
+                _ => None,
+            }
+        }
+    }
 }
 impl ::prost::Name for BacktraceActionConfig {
     const NAME: &'static str = "BacktraceActionConfig";

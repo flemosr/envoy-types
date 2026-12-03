@@ -9,6 +9,7 @@
 /// `interval`, `timeout`, `healthy_threshold` and `unhealthy_threshold` settings. On each
 /// interval the module is asked to check the host; it may perform the work on its own thread and
 /// reports the host's health status back to Envoy.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleHealthCheck {
     /// Specifies the shared-object level configuration. This field is required.

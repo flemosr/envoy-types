@@ -18,6 +18,7 @@
 ///   header: "x-client-id"
 ///   hide_credentials: false
 /// ```
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ApiKeyAuth {
     /// The credentials that are used to authenticate the clients.
@@ -42,6 +43,7 @@ impl ::prost::Name for ApiKeyAuth {
     }
 }
 /// API key auth configuration of per route or per virtual host or per route configuration.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ApiKeyAuthPerRoute {
     /// The credentials that are used to authenticate the clients. If this field is non-empty, then the
@@ -86,6 +88,7 @@ impl ::prost::Name for ApiKeyAuthPerRoute {
     }
 }
 /// Single credential entry that contains the API key and the related client id.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Credential {
     /// The value of the unique API key.
@@ -106,6 +109,7 @@ impl ::prost::Name for Credential {
             .into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct KeySource {
     /// The header name to fetch the key. If multiple header values are present, the first one will be
@@ -138,6 +142,7 @@ impl ::prost::Name for KeySource {
             .into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Forwarding {
     /// The header name in which to store the client information. If this field is non-empty,

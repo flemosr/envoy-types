@@ -3,6 +3,7 @@
 /// retrieved from the environment or AWS configuration files by following the default credential
 /// provider chain. However, this configuration can be used to override the default behavior.
 /// \[\#next-free-field: 11\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct AwsCredentialProvider {
     /// The option to use `AssumeRoleWithWebIdentity <<https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html>`\_.>
@@ -67,6 +68,7 @@ impl ::prost::Name for AwsCredentialProvider {
 }
 /// Configuration to use an inline AWS credential. This is an equivalent to setting the well-known
 /// environment variables `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and the optional `AWS_SESSION_TOKEN`.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct InlineCredentialProvider {
     /// The AWS access key ID.
@@ -92,6 +94,7 @@ impl ::prost::Name for InlineCredentialProvider {
 }
 /// Configuration to use `AssumeRoleWithWebIdentity <<https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html>`\_>
 /// to retrieve AWS credentials.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct AssumeRoleWithWebIdentityCredentialProvider {
     /// Data source for a web identity token that is provided by the identity provider to assume the role.
@@ -122,6 +125,7 @@ impl ::prost::Name for AssumeRoleWithWebIdentityCredentialProvider {
             .into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct CredentialsFileCredentialProvider {
     /// Data source from which to retrieve AWS credentials
@@ -149,6 +153,7 @@ impl ::prost::Name for CredentialsFileCredentialProvider {
 /// Configuration to use `IAM Roles Anywhere <<https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html>`\_>
 /// to retrieve AWS credentials.
 /// \[\#next-free-field: 9\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct IamRolesAnywhereCredentialProvider {
     /// The ARN of the role to assume via the IAM Roles Anywhere sessions API. See `Configure Roles <<https://docs.aws.amazon.com/rolesanywhere/latest/userguide/getting-started.html#getting-started-step2>`\_> for more details.
@@ -202,6 +207,7 @@ impl ::prost::Name for IamRolesAnywhereCredentialProvider {
 }
 /// The Config Credential Provider has no configurable parameters, but listing it in a custom credential provider chain will enable this
 /// credential provider.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ConfigCredentialProvider {}
 impl ::prost::Name for ConfigCredentialProvider {
@@ -217,6 +223,7 @@ impl ::prost::Name for ConfigCredentialProvider {
 }
 /// The Container Credential Provider has no configurable parameters, but listing it in a custom credential provider chain will enable this
 /// credential provider.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ContainerCredentialProvider {}
 impl ::prost::Name for ContainerCredentialProvider {
@@ -232,6 +239,7 @@ impl ::prost::Name for ContainerCredentialProvider {
 }
 /// The Environment Credential Provider has no configurable parameters, but listing it in a custom credential provider chain will enable this
 /// credential provider.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct EnvironmentCredentialProvider {}
 impl ::prost::Name for EnvironmentCredentialProvider {
@@ -247,6 +255,7 @@ impl ::prost::Name for EnvironmentCredentialProvider {
 }
 /// The Instance Profile Credential Provider has no configurable parameters, but listing it in a custom credential provider chain will enable this
 /// credential provider.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct InstanceProfileCredentialProvider {}
 impl ::prost::Name for InstanceProfileCredentialProvider {
@@ -262,6 +271,7 @@ impl ::prost::Name for InstanceProfileCredentialProvider {
 }
 /// Configuration to use `AssumeRole <<https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html>`\_> for retrieving new credentials, via role chaining.
 /// \[\#next-free-field: 6\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct AssumeRoleCredentialProvider {
     /// The ARN of the role to assume.

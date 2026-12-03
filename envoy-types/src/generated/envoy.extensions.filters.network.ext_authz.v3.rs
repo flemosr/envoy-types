@@ -5,7 +5,8 @@
 /// : ref:`CheckRequest <envoy_v3_api_msg_service.auth.v3.CheckRequest>`.
 ///   A failed check will cause this filter to close the TCP connection, unless `shadow_mode` is
 ///   enabled.
-///   \[\#next-free-field: 13\]
+///   \[\#next-free-field: 14\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ExtAuthz {
     /// The prefix to use when emitting statistics.
@@ -101,6 +102,21 @@ pub struct ExtAuthz {
     /// Defaults to `false`.
     #[prost(bool, tag = "12")]
     pub shadow_mode: bool,
+    /// Start authorization on a new connection without waiting for downstream data, blocking
+    /// subsequent network filters until the check allows the connection to continue. This supports
+    /// server-first protocols when this filter precedes a TCP proxy in IMMEDIATE mode.
+    ///
+    /// Authorization does not wait for the downstream TLS handshake to complete, even when
+    /// `include_peer_certificate` is enabled. Do not use this option with policies that require
+    /// authenticated client certificate attributes, such as the source principal or peer certificate.
+    /// Metadata from subsequent network filters is also unavailable.
+    ///
+    /// Sets `envoy.tcp_proxy.receive_before_connect` to true if absent. An existing boolean true
+    /// is preserved; false or an incorrectly typed value closes the connection.
+    ///
+    /// Defaults to false, which starts authorization when downstream data is received.
+    #[prost(bool, tag = "13")]
+    pub check_on_new_connection: bool,
 }
 impl ::prost::Name for ExtAuthz {
     const NAME: &'static str = "ExtAuthz";

@@ -74,6 +74,7 @@
 ///   (Only the "payload" field from arguments is used as the body. Other arguments not in the
 ///   path, like 'resource_id', become query parameters.)
 ///   \[\#next-free-field: 9\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct McpJsonRestBridge {
     /// General server information.
@@ -130,6 +131,7 @@ pub struct McpJsonRestBridge {
 /// Nested message and enum types in `McpJsonRestBridge`.
 pub mod mcp_json_rest_bridge {
     /// Where to store parsed MCP request attributes.
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -184,6 +186,7 @@ impl ::prost::Name for McpJsonRestBridge {
     }
 }
 /// Options for trace context extraction.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct TraceContextExtractionOptions {}
 impl ::prost::Name for TraceContextExtractionOptions {
@@ -198,7 +201,36 @@ impl ::prost::Name for TraceContextExtractionOptions {
             .into()
     }
 }
+/// Cache configuration for a locally-generated, cacheable MCP result.
+#[allow(clippy::all)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CacheConfig {
+    /// How long the result may be reused, emitted as the MCP `ttlMs` result field.
+    ///
+    /// If not provided: Defaults to 0, meaning clients should revalidate before reusing the result.
+    #[prost(message, optional, tag = "1")]
+    pub ttl: ::core::option::Option<
+        super::super::super::super::super::super::google::protobuf::Duration,
+    >,
+    /// The cache scope of the result.
+    ///
+    /// If not provided: Defaults to `CACHE_SCOPE_PUBLIC`.
+    #[prost(enumeration = "CacheScope", tag = "2")]
+    pub cache_scope: i32,
+}
+impl ::prost::Name for CacheConfig {
+    const NAME: &'static str = "CacheConfig";
+    const PACKAGE: &'static str = "envoy.extensions.filters.http.mcp_json_rest_bridge.v3";
+    fn full_name() -> ::prost::alloc::string::String {
+        "envoy.extensions.filters.http.mcp_json_rest_bridge.v3.CacheConfig".into()
+    }
+    fn type_url() -> ::prost::alloc::string::String {
+        "type.googleapis.com/envoy.extensions.filters.http.mcp_json_rest_bridge.v3.CacheConfig"
+            .into()
+    }
+}
 /// Configuration for the server metadata.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ServerInfo {
     /// The maximum MCP protocol version supported by this MCP endpoint.
@@ -207,6 +239,27 @@ pub struct ServerInfo {
     /// to `2025-11-25` are rejected because the filter unconditionally supports features
     /// up to `2025-11-25` and does not support downgrading below that baseline.
     /// If not provided: Defaults to `2025-11-25`.
+    ///
+    /// If set to `2026-07-28`, requests with `io.modelcontextprotocol/protocolVersion` in
+    /// `params._meta` are handled as stateless MCP `2026-07-28` requests. Their headers are
+    /// validated before the method is dispatched:
+    ///
+    /// * A missing, duplicated or mismatched `MCP-Protocol-Version` or `Mcp-Method` header is
+    ///   rejected with HTTP `400` and a JSON-RPC `-32020` (`HeaderMismatch`) error, and a
+    ///   protocol version that is not supported for stateless requests is rejected with HTTP `400`
+    ///   and a JSON-RPC `-32022` (`UnsupportedProtocolVersion`) error.
+    /// * A method that this filter does not implement is rejected with HTTP `404` and a JSON-RPC
+    ///   `-32601` (`Method not found`) error only after header validation succeeds. A request
+    ///   with both a header validation error and an unsupported method is rejected with HTTP `400`.
+    ///
+    /// For stateless MCP `2026-07-28` requests, this filter also validates
+    /// the presence of `io.modelcontextprotocol/clientCapabilities` in
+    /// `params._meta`. A missing field is rejected with HTTP `400`.
+    /// This validation takes precedence over unsupported method handling.
+    ///
+    /// All other (legacy) requests keep their existing behavior: the header validation above does
+    /// not apply, and an unsupported method is rejected with HTTP `200` and a JSON-RPC `-32601`
+    /// error.
     ///
     /// Example value: "2026-07-28"
     #[prost(message, optional, tag = "1")]
@@ -229,6 +282,11 @@ pub struct ServerInfo {
     pub fallback_protocol_version: ::core::option::Option<
         super::super::super::super::super::super::google::protobuf::StringValue,
     >,
+    /// Cache configuration advertised in locally-generated `server/discover` responses.
+    ///
+    /// If not provided: the response advertises `ttlMs: 0` and `cacheScope: public`.
+    #[prost(message, optional, tag = "4")]
+    pub server_discovery_cache_config: ::core::option::Option<CacheConfig>,
 }
 impl ::prost::Name for ServerInfo {
     const NAME: &'static str = "ServerInfo";
@@ -242,8 +300,24 @@ impl ::prost::Name for ServerInfo {
     }
 }
 /// Configuration for sending locally-generated responses to tools/list requests.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
-pub struct ToolsListLocal {}
+pub struct ToolsListLocal {
+    /// Cache configuration advertised in locally-generated `tools/list` responses.
+    ///
+    /// When multiple endpoint configurations match a request, the selected policy applies to the
+    /// entire merged `tools/list` response and is resolved by endpoint precedence: exact
+    /// `(host, path)`, host-only `(host, "")`, path-only `("", path)`, and global `("", "")`.
+    /// The first matching `tool_list_local` tier that explicitly sets `cache_config` is used. If a
+    /// higher-precedence tier sets `tool_list_local` without `cache_config` (e.g.,
+    /// `tool_list_local: {}`), it inherits `cache_config` from the next matching tier; an explicit
+    /// empty `cache_config: {}` overrides fallback tiers and resets to defaults.
+    ///
+    /// If no matching tier sets `cache_config`: the response advertises `ttlMs: 0` and
+    /// `cacheScope: public`.
+    #[prost(message, optional, tag = "1")]
+    pub cache_config: ::core::option::Option<CacheConfig>,
+}
 impl ::prost::Name for ToolsListLocal {
     const NAME: &'static str = "ToolsListLocal";
     const PACKAGE: &'static str = "envoy.extensions.filters.http.mcp_json_rest_bridge.v3";
@@ -257,6 +331,7 @@ impl ::prost::Name for ToolsListLocal {
 }
 /// Configuration for the MCP tool capability of the server.
 /// \[\#next-free-field: 6\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ServerToolConfig {
     /// List of MCP tools configurations.
@@ -281,6 +356,7 @@ pub mod server_tool_config {
     /// Optional configuration for tools/list requests. If not set: The `tools/list` request is
     /// passed through. This allows subsequent extension or the backend itself to handle the tools/list
     /// request if they support it.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum ToolListConfig {
         /// Configuration to transcode the tools/list requests to a standard HTTP request. If provided:
@@ -308,6 +384,7 @@ impl ::prost::Name for ServerToolConfig {
     }
 }
 /// Configuration for a tool's entry in tools/list responses.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ToolsListSpecificConfig {
     /// Optional, human-readable name of the tool for display purposes.
@@ -335,6 +412,7 @@ impl ::prost::Name for ToolsListSpecificConfig {
             .into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct McpServerInfo {
     /// The path to the endpoint hosting this tool.
@@ -355,7 +433,8 @@ impl ::prost::Name for McpServerInfo {
             .into()
     }
 }
-/// \[\#next-free-field: 6\]
+/// \[\#next-free-field: 7\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ToolConfig {
     /// Unique identifier of the tool. Used both for tools/list and tools/call transcoding.
@@ -391,6 +470,14 @@ pub struct ToolConfig {
     /// Path and host of the MCP server that hosts this tool.
     #[prost(message, repeated, tag = "5")]
     pub server_info: ::prost::alloc::vec::Vec<McpServerInfo>,
+    /// `Mcp-Param-{name}` request headers to validate against the arguments of a tools/call request
+    /// for this tool. These mappings are the filter's only source for parameter header validation:
+    /// the `x-mcp-header` annotations in `tool_list_config.input_schema` are not inspected.
+    ///
+    /// Validation applies only to requests that use the MCP `2026-07-28` stateless protocol. Request
+    /// headers that are not configured here are not validated.
+    #[prost(message, repeated, tag = "6")]
+    pub mcp_param_headers: ::prost::alloc::vec::Vec<McpParamHeader>,
 }
 impl ::prost::Name for ToolConfig {
     const NAME: &'static str = "ToolConfig";
@@ -400,6 +487,107 @@ impl ::prost::Name for ToolConfig {
     }
     fn type_url() -> ::prost::alloc::string::String {
         "type.googleapis.com/envoy.extensions.filters.http.mcp_json_rest_bridge.v3.ToolConfig"
+            .into()
+    }
+}
+/// Validation of an `Mcp-Param-{name}` request header against a value in the arguments of a
+/// tools/call request.
+///
+/// The header is validated only, never added, removed or modified. A request is rejected with an
+/// HTTP `400` and a JSON-RPC `-32020` (`HeaderMismatch`) error when:
+///
+/// * the argument has a value but the header is missing,
+/// * the header is present but the argument is missing or `null`,
+/// * the header is sent more than once, regardless of the argument,
+/// * the raw header value contains a character other than visible ASCII, space or horizontal tab,
+/// * the header value is not valid `=?base64?...?=` Base64, or
+/// * the decoded header value does not equal the argument value under the configured `type`.
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct McpParamHeader {
+    /// The `{name}` part of the `Mcp-Param-{name}` header name. This is the value of the
+    /// `x-mcp-header` annotation that clients read from the tool's input schema. For example,
+    /// `Region` refers to the `Mcp-Param-Region` header.
+    ///
+    /// Header names are case-insensitive, so names within a tool must be unique ignoring case.
+    #[prost(string, tag = "1")]
+    pub name: ::prost::alloc::string::String,
+    /// The chain of property names from the `arguments` object to the validated value. Each element
+    /// is one literal property name; dots are not separators. For example, `\["user", "region"\]`
+    /// refers to `{"user": {"region": ...}}`, while `\["user.region"\]` refers to
+    /// `{"user.region": ...}`.
+    ///
+    /// The argument is missing when a property on the path is missing, when the value is `null`, or
+    /// when an intermediate value is not an object.
+    #[prost(string, repeated, tag = "2")]
+    pub property_path: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    /// The type of the argument value.
+    #[prost(enumeration = "mcp_param_header::Type", tag = "3")]
+    pub r#type: i32,
+}
+/// Nested message and enum types in `McpParamHeader`.
+pub mod mcp_param_header {
+    /// The type of the argument value.
+    #[allow(clippy::all)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum Type {
+        /// Unspecified type. Not allowed.
+        Unspecified = 0,
+        /// The argument must be a JSON string that is exactly equal to the decoded header value.
+        String = 1,
+        /// The argument must be a JSON number that is integral, e.g. `42` or `42.0` but not `42.5`,
+        /// and within `-(2^53 - 1)` and `2^53 - 1`. The decoded header value must be a decimal number
+        /// that is numerically equal to it, so the header values `42` and `42.0` both match the
+        /// argument `42`, but `+42`, `4.2e1` and `0x2a` do not.
+        Integer = 2,
+        /// The argument must be a JSON boolean, and the decoded header value must be `true` or
+        /// `false`.
+        Boolean = 3,
+    }
+    impl Type {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::Unspecified => "TYPE_UNSPECIFIED",
+                Self::String => "STRING",
+                Self::Integer => "INTEGER",
+                Self::Boolean => "BOOLEAN",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "TYPE_UNSPECIFIED" => Some(Self::Unspecified),
+                "STRING" => Some(Self::String),
+                "INTEGER" => Some(Self::Integer),
+                "BOOLEAN" => Some(Self::Boolean),
+                _ => None,
+            }
+        }
+    }
+}
+impl ::prost::Name for McpParamHeader {
+    const NAME: &'static str = "McpParamHeader";
+    const PACKAGE: &'static str = "envoy.extensions.filters.http.mcp_json_rest_bridge.v3";
+    fn full_name() -> ::prost::alloc::string::String {
+        "envoy.extensions.filters.http.mcp_json_rest_bridge.v3.McpParamHeader".into()
+    }
+    fn type_url() -> ::prost::alloc::string::String {
+        "type.googleapis.com/envoy.extensions.filters.http.mcp_json_rest_bridge.v3.McpParamHeader"
             .into()
     }
 }
@@ -416,6 +604,7 @@ impl ::prost::Name for ToolConfig {
 ///    * If empty: No body is sent.
 /// 1. Query: Any leaf arguments not mapped to Path or Body are added as URL query parameters.
 ///    \[\#next-free-field: 8\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HttpRule {
     /// Determines the HTTP method and the URL path template.
@@ -462,6 +651,7 @@ pub mod http_rule {
     /// Represents a mapping from a request message field to an HTTP element.
     /// If the specified argument is missing from the tools/call request, the binding is silently
     /// ignored and the corresponding HTTP element (header or cookie) is not added.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct ParameterBinding {
         /// The type of the HTTP element to bind to.
@@ -485,6 +675,7 @@ pub mod http_rule {
     /// Nested message and enum types in `ParameterBinding`.
     pub mod parameter_binding {
         /// The target HTTP element type to bind to.
+        #[allow(clippy::all)]
         #[derive(
             Clone,
             Copy,
@@ -555,6 +746,7 @@ impl ::prost::Name for HttpRule {
     }
 }
 /// Per-route override configuration for the MCP JSON REST Bridge filter.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct McpJsonRestBridgePerRoute {
     #[prost(message, repeated, tag = "1")]
@@ -570,5 +762,39 @@ impl ::prost::Name for McpJsonRestBridgePerRoute {
     fn type_url() -> ::prost::alloc::string::String {
         "type.googleapis.com/envoy.extensions.filters.http.mcp_json_rest_bridge.v3.McpJsonRestBridgePerRoute"
             .into()
+    }
+}
+/// The cache scope of a cacheable MCP result, emitted as the `cacheScope` result field.
+#[allow(clippy::all)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum CacheScope {
+    /// Unspecified. Treated as `CACHE_SCOPE_PUBLIC`.
+    Unspecified = 0,
+    /// The result may be stored in a shared cache and reused across clients.
+    Public = 1,
+    /// The result may only be stored in a per-client cache.
+    Private = 2,
+}
+impl CacheScope {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::Unspecified => "CACHE_SCOPE_UNSPECIFIED",
+            Self::Public => "CACHE_SCOPE_PUBLIC",
+            Self::Private => "CACHE_SCOPE_PRIVATE",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "CACHE_SCOPE_UNSPECIFIED" => Some(Self::Unspecified),
+            "CACHE_SCOPE_PUBLIC" => Some(Self::Public),
+            "CACHE_SCOPE_PRIVATE" => Some(Self::Private),
+            _ => None,
+        }
     }
 }

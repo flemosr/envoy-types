@@ -2,6 +2,7 @@
 /// Delay specification is used to inject latency into the
 /// HTTP/Mongo operation.
 /// \[\#next-free-field: 6\]
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct FaultDelay {
     /// The percentage of operations/connections/requests on which the delay will be injected.
@@ -18,6 +19,7 @@ pub mod fault_delay {
     /// Fault delays are controlled via an HTTP header (if applicable). See the
     /// : ref:`HTTP fault filter <config_http_filters_fault_injection_http_header>` documentation for
     ///   more information.
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct HeaderDelay {}
     impl ::prost::Name for HeaderDelay {
@@ -31,6 +33,7 @@ pub mod fault_delay {
                 .into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,
@@ -65,6 +68,7 @@ pub mod fault_delay {
             }
         }
     }
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum FaultDelaySecifier {
         /// Add a fixed delay before forwarding the operation upstream. See
@@ -92,6 +96,7 @@ impl ::prost::Name for FaultDelay {
     }
 }
 /// Describes a rate limit to be applied.
+#[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct FaultRateLimit {
     /// The percentage of operations/connections/requests on which the rate limit will be injected.
@@ -105,6 +110,7 @@ pub struct FaultRateLimit {
 /// Nested message and enum types in `FaultRateLimit`.
 pub mod fault_rate_limit {
     /// Describes a fixed/constant rate limit.
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct FixedLimit {
         /// The limit supplied in KiB/s.
@@ -126,6 +132,7 @@ pub mod fault_rate_limit {
     /// Rate limits are controlled via an HTTP header (if applicable). See the
     /// : ref:`HTTP fault filter <config_http_filters_fault_injection_http_header>` documentation for
     ///   more information.
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct HeaderLimit {}
     impl ::prost::Name for HeaderLimit {
@@ -139,6 +146,7 @@ pub mod fault_rate_limit {
                 .into()
         }
     }
+    #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum LimitType {
         /// A fixed rate limit.

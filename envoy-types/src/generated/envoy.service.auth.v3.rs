@@ -18,6 +18,7 @@
 /// * which return values from request_context are copied back
 /// * which return values are copied into request_headers\]
 ///   \[\#next-free-field: 14\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct AttributeContext {
     /// The source of a network activity, such as starting a TCP connection.
@@ -69,6 +70,7 @@ pub mod attribute_context {
     /// or receives the request. Service peers should fill in the `service`,
     /// `principal`, and `labels` as appropriate.
     /// \[\#next-free-field: 6\]
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct Peer {
         /// The address of the peer, this is typically the IP address.
@@ -119,6 +121,7 @@ pub mod attribute_context {
         }
     }
     /// Represents a network request, such as an HTTP request.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct Request {
         /// The timestamp when the proxy receives the first byte of the request.
@@ -143,6 +146,7 @@ pub mod attribute_context {
     /// This message defines attributes for an HTTP request.
     /// HTTP/1.x, HTTP/2, gRPC are all considered as HTTP requests.
     /// \[\#next-free-field: 14\]
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct HttpRequest {
         /// The unique ID for a request, which can be propagated to downstream
@@ -240,6 +244,7 @@ pub mod attribute_context {
         }
     }
     /// This message defines attributes for the underlying TLS session.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct TlsSession {
         /// SNI used for TLS session.
@@ -268,6 +273,7 @@ impl ::prost::Name for AttributeContext {
         "type.googleapis.com/envoy.service.auth.v3.AttributeContext".into()
     }
 }
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct CheckRequest {
     /// The request attributes.
@@ -285,17 +291,23 @@ impl ::prost::Name for CheckRequest {
     }
 }
 /// HTTP attributes for a denied response.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DeniedHttpResponse {
     /// This field allows the authorization service to send an HTTP response status code to the
     /// downstream client. If not set, Envoy sends `403 Forbidden` HTTP status code by default.
     #[prost(message, optional, tag = "1")]
     pub status: ::core::option::Option<super::super::super::r#type::v3::HttpStatus>,
+    ///
     /// This field allows the authorization service to send HTTP response headers
     /// to the downstream client. Note that the :ref:`append field in HeaderValueOption <envoy_v3_api_field_config.core.v3.HeaderValueOption.append>` defaults to
     /// false when used in this message.
     /// The :ref:`keep_empty_value field in HeaderValueOption <envoy_v3_api_field_config.core.v3.HeaderValueOption.keep_empty_value>`
     /// is not supported.
+    /// When :ref:`read_raw_header_value  <envoy_v3_api_field_extensions.filters.http.ext_authz.v3.ExtAuthz.read_raw_header_value>` is
+    /// set to `true`, each header value is read from :ref:`HeaderValue.raw_value  <envoy_v3_api_field_config.core.v3.HeaderValue.raw_value>` when non-empty, falling back to
+    /// : ref:`HeaderValue.value <envoy_v3_api_field_config.core.v3.HeaderValue.value>` when
+    ///   `raw_value` is empty. Otherwise, only `HeaderValue.value` is read.
     #[prost(message, repeated, tag = "2")]
     pub headers: ::prost::alloc::vec::Vec<
         super::super::super::config::core::v3::HeaderValueOption,
@@ -317,8 +329,10 @@ impl ::prost::Name for DeniedHttpResponse {
 }
 /// HTTP attributes for an OK response.
 /// \[\#next-free-field: 9\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct OkHttpResponse {
+    ///
     /// HTTP entity headers in addition to the original request headers. This allows the authorization
     /// service to append, to add or to override headers from the original request before
     /// dispatching it to the upstream. Note that the :ref:`append field in HeaderValueOption <envoy_v3_api_field_config.core.v3.HeaderValueOption.append>` defaults to
@@ -328,6 +342,10 @@ pub struct OkHttpResponse {
     /// one if there is a match.
     /// The :ref:`keep_empty_value field in HeaderValueOption <envoy_v3_api_field_config.core.v3.HeaderValueOption.keep_empty_value>`
     /// is not supported.
+    /// When :ref:`read_raw_header_value  <envoy_v3_api_field_extensions.filters.http.ext_authz.v3.ExtAuthz.read_raw_header_value>` is
+    /// set to `true`, each header value is read from :ref:`HeaderValue.raw_value  <envoy_v3_api_field_config.core.v3.HeaderValue.raw_value>` when non-empty, falling back to
+    /// : ref:`HeaderValue.value <envoy_v3_api_field_config.core.v3.HeaderValue.value>` when
+    ///   `raw_value` is empty. Otherwise, only `HeaderValue.value` is read.
     #[prost(message, repeated, tag = "2")]
     pub headers: ::prost::alloc::vec::Vec<
         super::super::super::config::core::v3::HeaderValueOption,
@@ -356,11 +374,16 @@ pub struct OkHttpResponse {
     pub dynamic_metadata: ::core::option::Option<
         super::super::super::super::google::protobuf::Struct,
     >,
+    ///
     /// This field allows the authorization service to send HTTP response headers
     /// to the downstream client on success. Note that the :ref:`append field in HeaderValueOption <envoy_v3_api_field_config.core.v3.HeaderValueOption.append>`
     /// defaults to false when used in this message.
     /// The :ref:`keep_empty_value field in HeaderValueOption <envoy_v3_api_field_config.core.v3.HeaderValueOption.keep_empty_value>`
     /// is not supported.
+    /// When :ref:`read_raw_header_value  <envoy_v3_api_field_extensions.filters.http.ext_authz.v3.ExtAuthz.read_raw_header_value>` is
+    /// set to `true`, each header value is read from :ref:`HeaderValue.raw_value  <envoy_v3_api_field_config.core.v3.HeaderValue.raw_value>` when non-empty, falling back to
+    /// : ref:`HeaderValue.value <envoy_v3_api_field_config.core.v3.HeaderValue.value>` when
+    ///   `raw_value` is empty. Otherwise, only `HeaderValue.value` is read.
     #[prost(message, repeated, tag = "6")]
     pub response_headers_to_add: ::prost::alloc::vec::Vec<
         super::super::super::config::core::v3::HeaderValueOption,
@@ -391,6 +414,7 @@ impl ::prost::Name for OkHttpResponse {
 }
 /// Intended for gRPC and Network Authorization servers `only`.
 /// \[\#next-free-field: 6\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct CheckResponse {
     /// Status `OK` allows the request. Any other status indicates the request should be denied, and
@@ -419,6 +443,7 @@ pub mod check_response {
     /// An message that contains HTTP response attributes. This message is
     /// used when the authorization service needs to send custom responses to the
     /// downstream client or, to modify/add request headers being dispatched to the upstream.
+    #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum HttpResponse {
         /// Supplies http attributes for a denied response.
@@ -428,13 +453,15 @@ pub mod check_response {
         #[prost(message, tag = "3")]
         OkResponse(super::OkHttpResponse),
         ///
-        /// Supplies http attributes for an error response. This is used when the authorization
+        /// Supplies HTTP attributes for an error response. This is used when the authorization
         /// service encounters an internal error and wants to return custom headers and body to the
-        /// downstream client. When `error_response` is set, the ext_authz filter increments the
-        /// `ext_authz_error` stat and respects the :ref:`failure_mode_allow  <envoy_v3_api_field_extensions.filters.http.ext_authz.v3.ExtAuthz.failure_mode_allow>`
+        /// downstream client. The top-level :ref:`status  <envoy_v3_api_field_service.auth.v3.CheckResponse.status>` must be non-`OK` for this field
+        /// to be processed. If `status` is `OK` or omitted, the request is allowed and this field
+        /// is ignored. When processed, the ext_authz filter increments the `ext_authz_error` stat and
+        /// respects the :ref:`failure_mode_allow  <envoy_v3_api_field_extensions.filters.http.ext_authz.v3.ExtAuthz.failure_mode_allow>`
         /// configuration. The HTTP status code, headers, and body are taken from the
         /// : ref:`DeniedHttpResponse <envoy_v3_api_msg_service.auth.v3.DeniedHttpResponse>` message.
-        ///   If the status field is not set, Envoy sends the status code configured via
+        ///   If `error_response.status` is not set, Envoy sends the status code configured via
         /// : ref:`status_on_error <envoy_v3_api_field_extensions.filters.http.ext_authz.v3.ExtAuthz.status_on_error>`,
         ///   which defaults to `403 Forbidden`.
         #[prost(message, tag = "5")]

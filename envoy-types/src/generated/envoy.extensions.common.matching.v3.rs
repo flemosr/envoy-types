@@ -2,6 +2,7 @@
 /// Wrapper around an existing extension that provides an associated matcher. This allows
 /// decorating an existing extension with a matcher, which can be used to match against
 /// relevant protocol data.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ExtensionWithMatcher {
     /// The associated matcher. This is deprecated in favor of xds_matcher.
@@ -33,6 +34,7 @@ impl ::prost::Name for ExtensionWithMatcher {
     }
 }
 /// Extra settings on a per virtualhost/route/weighted-cluster level.
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ExtensionWithMatcherPerRoute {
     /// Matcher override.

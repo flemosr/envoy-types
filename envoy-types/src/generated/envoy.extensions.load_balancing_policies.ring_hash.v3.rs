@@ -2,6 +2,7 @@
 /// This configuration allows the built-in RING_HASH LB policy to be configured via the LB policy
 /// extension point. See the :ref:`load balancing architecture overview  <arch_overview_load_balancing_types>` for more information.
 /// \[\#next-free-field: 8\]
+#[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RingHash {
     ///
@@ -72,6 +73,7 @@ pub struct RingHash {
 /// Nested message and enum types in `RingHash`.
 pub mod ring_hash {
     /// The hash function used to hash hosts onto the ketama ring.
+    #[allow(clippy::all)]
     #[derive(
         Clone,
         Copy,

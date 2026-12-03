@@ -3,9 +3,9 @@
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
-// 
+//
 //     http://www.apache.org/licenses/LICENSE-2.0
-// 
+//
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -75,9 +75,12 @@ message FilterConfig {
   bool enable_upstream_stats = 4;
 
   // If true, the filter will replace dots in the grpc_service_name with underscores before emitting
-  // the metrics. Only works when :ref:`stats_for_all_methods
+  // the metrics. Works when :ref:`stats_for_all_methods
   // <envoy_v3_api_field_extensions.filters.http.grpc_stats.v3.FilterConfig.stats_for_all_methods>`
-  // is set to true. It could cause metrics to be merged if the edited service name conflicts with
+  // is set to true or :ref:`individual_method_stats_allowlist
+  // <envoy_v3_api_field_extensions.filters.http.grpc_stats.v3.FilterConfig.individual_method_stats_allowlist>`
+  // is configured. Allowlist entries must use the original service names, including dots.
+  // It could cause metrics to be merged if the edited service name conflicts with
   // an existing service. For example there are both service "foo.bar" & "foo_bar" running.
   // This config can fix incorrect gRPC metrics with dots because the existing stats tag extractor
   // assumes no dots in the gRPC service name. By default this is set as false.
