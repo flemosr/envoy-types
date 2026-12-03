@@ -3,9 +3,9 @@
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
-// 
+//
 //     http://www.apache.org/licenses/LICENSE-2.0
-// 
+//
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -36,6 +36,7 @@ option (udpa.annotations.file_status).package_version_status = ACTIVE;
 // <envoy_v3_api_msg_config.metrics.v3.StatsConfig>`.
 // [#extension: envoy.stat_sinks.graphite_statsd]
 
+// [#next-free-field: 6]
 message GraphiteStatsdSink {
   oneof statsd_specifier {
     option (validate.required) = true;
@@ -56,4 +57,10 @@ message GraphiteStatsdSink {
   //
   // Note that this value may not be respected if smaller than a single metric.
   google.protobuf.UInt64Value max_bytes_per_datagram = 4 [(validate.rules).uint64 = {gt: 0}];
+
+  // If true, histogram samples are scaled to milliseconds according to the histogram's unit
+  // before being reported as timers. See :ref:`StatsdSink's scale_histogram_units_to_milliseconds
+  // field <envoy_v3_api_field_config.metrics.v3.StatsdSink.scale_histogram_units_to_milliseconds>`
+  // for more details.
+  bool scale_histogram_units_to_milliseconds = 5;
 }

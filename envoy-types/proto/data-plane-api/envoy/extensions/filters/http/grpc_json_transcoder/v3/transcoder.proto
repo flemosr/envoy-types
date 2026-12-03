@@ -3,9 +3,9 @@
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
-// 
+//
 //     http://www.apache.org/licenses/LICENSE-2.0
-// 
+//
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -295,6 +295,7 @@ message GrpcJsonTranscoder {
 
   // The maximum size of a request body to be transcoded, in bytes. A body exceeding this size will
   // provoke a ``HTTP 413 Request Entity Too Large`` response.
+  // Streamed ``HttpBody`` requests are exempt from this limit.
   //
   // Large values may cause envoy to use a lot of memory if there are many concurrent requests.
   //
@@ -303,6 +304,7 @@ message GrpcJsonTranscoder {
 
   // The maximum size of a response body to be transcoded, in bytes. A body exceeding this size will
   // provoke a ``HTTP 500 Internal Server Error`` response.
+  // Streamed ``HttpBody`` responses are exempt from this limit.
   //
   // Large values may cause envoy to use a lot of memory if there are many concurrent requests.
   //
