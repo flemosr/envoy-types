@@ -48,7 +48,7 @@ patterns ignore. To opt in, add the following to your crate's `Cargo.toml` and r
 
 ```toml
 [lints.clippy]
-rest_pattern_accessible_field = "warn"
+rest_pattern_accessible_field = "warn" # Requires Clippy from Rust 1.99 or later.
 wildcard_enum_match_arm = "warn"
 ```
 
