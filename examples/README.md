@@ -10,6 +10,7 @@ Direct source code links for quick reference:
 | **ExtAuthz Server Full** | [authorization_server_full.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/heads/main/examples/src/ext_authz/authorization_server_full.rs) |
 | **ExtAuthz Server PB Only** | [authorization_server_pb_only.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/heads/main/examples/src/ext_authz/authorization_server_pb_only.rs) |
 | **ProtoJSON** | [protojson.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/heads/main/examples/src/reflection/protojson.rs) |
+| **Dynamic `Any` decoding** | [dynamic_any_decoding.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/heads/main/examples/src/reflection/dynamic_any_decoding.rs) |
 
 ## Envoy's ExtAuthz gRPC Authorization Server
 
@@ -43,6 +44,8 @@ repositories.
 
 ## Protobuf Message Reflection
 
+### Serialize a message as ProtoJSON
+
 The `protojson` example uses `envoy_types::pb::FILE_DESCRIPTOR_SET` to serialize a generated
 `BackoffStrategy` as [ProtoJSON](https://protobuf.dev/programming-guides/json/). The field
 `base_interval` becomes `baseInterval`, and its protobuf `Duration` is written as a string.
@@ -55,4 +58,21 @@ Expected output:
 
 ```json
 {"baseInterval":"5s"}
+```
+
+### Dynamic `Any` decoding
+
+The `dynamic-any-decoding` example uses `unpack_any` with the `reflection` feature to decode an
+`Any` without knowing its payload type at compile time.
+
+```bash
+$ cargo run --example dynamic-any-decoding
+```
+
+Expected output:
+
+```text
+envoy.type.v3.SemanticVersion:
+major_number: 1
+minor_number: 2
 ```

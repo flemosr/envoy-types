@@ -23,8 +23,12 @@ path = "src/ext_authz/authorization_server_pb_only.rs"
 name = "protojson"
 path = "src/reflection/protojson.rs"
 
+[[example]]
+name = "dynamic-any-decoding"
+path = "src/reflection/dynamic_any_decoding.rs"
+
 [dependencies]
-envoy-types = { path = "../envoy-types" }
+envoy-types = { path = "../envoy-types", features = ["reflection"] }
 prost-reflect = { version = "0.16", features = ["serde"] }
 serde_json = "1"
 tokio = { version = "1.47", features = ["macros", "rt-multi-thread"] }
