@@ -7,22 +7,21 @@ use crate::pb::google::protobuf::Any;
 /// # Examples
 ///
 /// ```
-/// use prost::{Message, Name};
-/// use envoy_types::pb::google::protobuf::Any;
+/// use prost::Message;
 /// use envoy_types::pb::envoy::extensions::transport_sockets::tls::v3::UpstreamTlsContext;
 /// use envoy_types::util::pack_any;
 ///
-/// let tls_context = UpstreamTlsContext {
-///     sni: "www.envoyproxy.io".to_string(),
-///     ..Default::default()
-/// };
+/// let mut tls_context = UpstreamTlsContext::default();
+/// tls_context.sni = "www.envoyproxy.io".to_string();
+/// let encoded = tls_context.encode_to_vec();
 ///
-/// let packed = pack_any(tls_context.clone());
+/// let packed = pack_any(tls_context);
 ///
-/// assert_eq!(packed, Any {
-///     type_url: "type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.UpstreamTlsContext".to_string(),
-///     value: tls_context.encode_to_vec(),
-/// });
+/// assert_eq!(
+///     packed.type_url,
+///     "type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.UpstreamTlsContext",
+/// );
+/// assert_eq!(packed.value, encoded);
 /// ```
 ///
 pub fn pack_any<T: Name + Message>(value: T) -> Any {
