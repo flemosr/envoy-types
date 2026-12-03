@@ -34,6 +34,24 @@ Compiler (`protoc`) is only needed to regenerate or check the committed generate
 code may vary across compiler versions, and the use of the latest stable version is enforced by CI.
 See the [`protoc` installation instructions](https://grpc.io/docs/protoc-installation/).
 
+### Generated Protobuf Types
+
+Generated protobuf messages, enums, and oneofs are `#[non_exhaustive]`, allowing field and variant
+additions to remain source-compatible. If you're migrating from exhaustive bindings, see the
+[`envoy_types::pb` examples](https://docs.rs/envoy-types/latest/envoy_types/pb/index.html#examples)
+for guidance on construction and matching.
+
+#### Optional Clippy Lints
+
+These lints help keep your codebase up to date by flagging protobuf fields and variants that your
+patterns ignore. To opt in, add the following to your crate's `Cargo.toml` and run `cargo clippy`:
+
+```toml
+[lints.clippy]
+rest_pattern_accessible_field = "warn"
+wildcard_enum_match_arm = "warn"
+```
+
 ## Examples
 
 The example bellow covers a bare-bones implementation of an Envoy ExtAuthz gRPC
