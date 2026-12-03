@@ -9,6 +9,7 @@ Direct source code links for quick reference:
 | **ExtAuthz Server Basic** | [authorization_server_basic.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/heads/main/examples/src/ext_authz/authorization_server_basic.rs) |
 | **ExtAuthz Server Full** | [authorization_server_full.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/heads/main/examples/src/ext_authz/authorization_server_full.rs) |
 | **ExtAuthz Server PB Only** | [authorization_server_pb_only.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/heads/main/examples/src/ext_authz/authorization_server_pb_only.rs) |
+| **ProtoJSON** | [protojson.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/heads/main/examples/src/reflection/protojson.rs) |
 
 ## Envoy's ExtAuthz gRPC Authorization Server
 
@@ -35,6 +36,23 @@ directly:
 $ cargo run --example authorization-server-pb-only
 ```
 
-For more complete examples, including the connection to an actual `envoy`
-container, check the [envoy-extauthz-rust](https://github.com/flemosr/envoy-extauthz-rust) and [envoy-extauthz-rust-rate-limit](https://github.com/flemosr/envoy-extauthz-rust-rate-limit)
+For more complete examples, including the connection to an actual `envoy` container, check the
+[envoy-extauthz-rust](https://github.com/flemosr/envoy-extauthz-rust) and
+[envoy-extauthz-rust-rate-limit](https://github.com/flemosr/envoy-extauthz-rust-rate-limit)
 repositories.
+
+## Protobuf Message Reflection
+
+The `protojson` example uses `envoy_types::pb::FILE_DESCRIPTOR_SET` to serialize a generated
+`BackoffStrategy` as [ProtoJSON](https://protobuf.dev/programming-guides/json/). The field
+`base_interval` becomes `baseInterval`, and its protobuf `Duration` is written as a string.
+
+```bash
+$ cargo run --example protojson
+```
+
+Expected output:
+
+```json
+{"baseInterval":"5s"}
+```
