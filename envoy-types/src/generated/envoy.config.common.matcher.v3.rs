@@ -7,6 +7,7 @@
 ///
 /// .. note::
 /// Please use the syntactically equivalent :ref:`matching API <envoy_v3_api_msg_.xds.type.matcher.v3.Matcher>`
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Matcher {
@@ -24,6 +25,7 @@ pub struct Matcher {
 /// Nested message and enum types in `Matcher`.
 pub mod matcher {
     /// What to do if a match is successful.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct OnMatch {
@@ -43,6 +45,7 @@ pub mod matcher {
     }
     /// Nested message and enum types in `OnMatch`.
     pub mod on_match {
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Oneof)]
         pub enum OnMatch {
@@ -71,6 +74,7 @@ pub mod matcher {
     /// A linear list of field matchers.
     /// The field matchers are evaluated in order, and the first match
     /// wins.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct MatcherList {
@@ -81,6 +85,7 @@ pub mod matcher {
     /// Nested message and enum types in `MatcherList`.
     pub mod matcher_list {
         /// Predicate to determine if a match is successful.
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Message)]
         pub struct Predicate {
@@ -90,6 +95,7 @@ pub mod matcher {
         /// Nested message and enum types in `Predicate`.
         pub mod predicate {
             /// Predicate for a single input field.
+            #[non_exhaustive]
             #[allow(clippy::all)]
             #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
             pub struct SinglePredicate {
@@ -104,6 +110,7 @@ pub mod matcher {
             }
             /// Nested message and enum types in `SinglePredicate`.
             pub mod single_predicate {
+                #[non_exhaustive]
                 #[allow(clippy::all)]
                 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
                 pub enum Matcher {
@@ -133,6 +140,7 @@ pub mod matcher {
                 }
             }
             /// A list of two or more matchers. Used to allow using a list within a oneof.
+            #[non_exhaustive]
             #[allow(clippy::all)]
             #[derive(Clone, PartialEq, ::prost::Message)]
             pub struct PredicateList {
@@ -151,6 +159,7 @@ pub mod matcher {
                         .into()
                 }
             }
+            #[non_exhaustive]
             #[allow(clippy::all)]
             #[derive(Clone, PartialEq, ::prost::Oneof)]
             pub enum MatchType {
@@ -180,6 +189,7 @@ pub mod matcher {
             }
         }
         /// An individual matcher.
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Message)]
         pub struct FieldMatcher {
@@ -213,6 +223,7 @@ pub mod matcher {
                 .into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct MatcherTree {
@@ -230,6 +241,7 @@ pub mod matcher {
     /// Nested message and enum types in `MatcherTree`.
     pub mod matcher_tree {
         /// A map of configured matchers. Used to allow using a map within a oneof.
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Message)]
         pub struct MatchMap {
@@ -253,6 +265,7 @@ pub mod matcher {
         /// Exact or prefix match maps in which to look up the input value.
         /// If the lookup succeeds, the match is considered successful, and
         /// the corresponding OnMatch is used.
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Oneof)]
         pub enum TreeType {
@@ -279,6 +292,7 @@ pub mod matcher {
                 .into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum MatcherType {
@@ -303,6 +317,7 @@ impl ::prost::Name for Matcher {
 /// Match configuration. This is a recursive structure which allows complex nested match
 /// configurations to be built using various logical operators.
 /// \[\#next-free-field: 11\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MatchPredicate {
@@ -312,6 +327,7 @@ pub struct MatchPredicate {
 /// Nested message and enum types in `MatchPredicate`.
 pub mod match_predicate {
     /// A set of match configurations used for logical operations.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct MatchSet {
@@ -330,6 +346,7 @@ pub mod match_predicate {
                 .into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum Rule {
@@ -378,6 +395,7 @@ impl ::prost::Name for MatchPredicate {
     }
 }
 /// HTTP headers match configuration.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HttpHeadersMatch {
@@ -405,6 +423,7 @@ impl ::prost::Name for HttpHeadersMatch {
 /// Searching for patterns in HTTP body is potentially CPU-intensive. For each specified pattern, HTTP body is scanned byte by byte to find a match.
 /// If multiple patterns are specified, the process is repeated for each pattern. If location of a pattern is known, `bytes_limit` should be specified
 /// to scan only part of the HTTP body.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HttpGenericBodyMatch {
@@ -417,6 +436,7 @@ pub struct HttpGenericBodyMatch {
 }
 /// Nested message and enum types in `HttpGenericBodyMatch`.
 pub mod http_generic_body_match {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct GenericTextMatch {
@@ -425,6 +445,7 @@ pub mod http_generic_body_match {
     }
     /// Nested message and enum types in `GenericTextMatch`.
     pub mod generic_text_match {
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
         pub enum Rule {

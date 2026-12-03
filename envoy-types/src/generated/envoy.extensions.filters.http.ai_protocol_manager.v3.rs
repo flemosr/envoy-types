@@ -13,6 +13,7 @@
 /// each speaks — is declared with the :ref:`per-route configuration  <envoy_v3_api_msg_extensions.filters.http.ai_protocol_manager.v3.AiProtocolManagerPerRoute>`,
 /// or per request by a filter ahead naming the API in the
 /// `envoy.ai.llm_protocol.request` filter state object.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct AiProtocolManager {
@@ -58,6 +59,7 @@ impl ::prost::Name for AiProtocolManager {
 ///   has its payload held, offloaded, and parsed strictly: a body that is not
 ///   well-formed JSON is rejected with a 400 rather than forwarded for the
 ///   upstream to interpret differently.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct RequestHandling {
@@ -92,6 +94,7 @@ pub struct RequestHandling {
 pub mod request_handling {
     /// How the request body is written out once the :ref:`AI filters  <envoy_v3_api_field_extensions.filters.http.ai_protocol_manager.v3.AiProtocolManager.filters>`
     /// finish.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -145,6 +148,7 @@ impl ::prost::Name for RequestHandling {
     }
 }
 /// Per-stream limits for request payload parsing.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct RequestParsingLimits {
@@ -179,6 +183,7 @@ impl ::prost::Name for RequestParsingLimits {
 }
 /// Response-side processing configuration. Individual response features are
 /// enabled by the presence of their corresponding messages.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ResponseHandling {
@@ -208,6 +213,7 @@ impl ::prost::Name for ResponseHandling {
 /// metadata readers such as ext_proc typed forwarding. No untyped `Struct`
 /// mirror is emitted.
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct TokenUsageExtraction {
@@ -251,6 +257,7 @@ pub struct TokenUsageExtraction {
 /// Nested message and enum types in `TokenUsageExtraction`.
 pub mod token_usage_extraction {
     /// Stream signals emitted upon publishing token usage metadata.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -308,6 +315,7 @@ impl ::prost::Name for TokenUsageExtraction {
 /// Per-stream memory and work limits for token-usage extraction. The response
 /// itself always streams through unaffected; on any limit only extraction
 /// state is dropped and the published record is flagged.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct TokenUsageExtractionLimits {
@@ -371,6 +379,7 @@ impl ::prost::Name for TokenUsageExtractionLimits {
 /// `response.llm_protocol`, then per-route `request.llm_protocol`, then
 /// : ref:`default_llm_protocol  <envoy_v3_api_field_extensions.filters.http.ai_protocol_manager.v3.TokenUsageExtraction.default_llm_protocol>`,
 ///   then auto-detection.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct AiProtocolManagerPerRoute {
@@ -398,6 +407,7 @@ impl ::prost::Name for AiProtocolManagerPerRoute {
     }
 }
 /// Per-route request-side behavior.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RequestPerRoute {
@@ -444,6 +454,7 @@ impl ::prost::Name for RequestPerRoute {
     }
 }
 /// Per-route response-side behavior.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ResponsePerRoute {

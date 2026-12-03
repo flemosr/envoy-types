@@ -39,6 +39,7 @@
 ///
 /// See the :ref:`load balancing architecture  overview<arch_overview_load_balancing_types>` for more information.
 /// \[\#next-free-field: 7\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HostAllowlist {

@@ -13,6 +13,7 @@
 /// more specific filters to override the behavior of less specific ones.
 ///
 /// If no chains are found at all the filter passes through without modifying the request.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FilterChainConfig {
@@ -44,6 +45,7 @@ impl ::prost::Name for FilterChainConfig {
 /// When multiple per-route configs exist along the route hierarchy (e.g. one at virtual-host
 /// level and one at route level) the same merge rules apply iteratively from least specific
 /// to most specific, so the most specific definition of any named filter always wins.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FilterChainConfigPerRoute {
@@ -68,6 +70,7 @@ impl ::prost::Name for FilterChainConfigPerRoute {
 }
 /// A filter chain is a list of HTTP filters that are applied in order.
 /// This message is used to define a reusable chain of filters.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FilterChain {

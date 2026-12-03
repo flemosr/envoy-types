@@ -5,6 +5,7 @@
 /// Note that the consistency of the match result relies on the internal hash function (xxhash) remaining
 /// unchanged. While this is unlikely to happen intentionally, this could cause inconsistent match results
 /// between deployments.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ConsistentHashing {

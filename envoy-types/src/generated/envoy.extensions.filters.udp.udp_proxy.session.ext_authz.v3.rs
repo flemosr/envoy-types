@@ -2,6 +2,7 @@
 ///
 /// External authorization for UDP proxy sessions over the gRPC
 /// : ref:`CheckRequest <envoy_v3_api_msg_service.auth.v3.CheckRequest>` API.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FilterConfig {
@@ -29,6 +30,7 @@ pub struct FilterConfig {
 /// Nested message and enum types in `FilterConfig`.
 pub mod filter_config {
     /// Configuration for UDP datagrams buffering while the authorization call is in flight.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct BufferOptions {

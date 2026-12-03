@@ -8,6 +8,7 @@
 ///
 ///
 /// This transport socket is currently only supported on Linux.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Config {

@@ -3,6 +3,7 @@
 /// Configuration for S2A transport socket. This allows Envoy clients to
 /// configure how to offload mTLS handshakes to the S2A service.
 /// <https://github.com/google/s2a-go#readme>
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct S2aConfiguration {

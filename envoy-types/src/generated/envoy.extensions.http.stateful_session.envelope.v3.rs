@@ -13,6 +13,7 @@
 /// upstream host from the session context.
 ///
 /// \[\#extension: envoy.http.stateful_session.envelope\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct EnvelopeSessionState {
@@ -22,6 +23,7 @@ pub struct EnvelopeSessionState {
 }
 /// Nested message and enum types in `EnvelopeSessionState`.
 pub mod envelope_session_state {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Header {

@@ -2,6 +2,7 @@
 /// Tap configuration.
 ///
 /// \[\#comment:TODO(mattklein123): Rate limiting\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct TapConfig {
@@ -54,6 +55,7 @@ impl ::prost::Name for TapConfig {
 /// Tap match configuration. This is a recursive structure which allows complex nested match
 /// configurations to be built using various logical operators.
 /// \[\#next-free-field: 11\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MatchPredicate {
@@ -63,6 +65,7 @@ pub struct MatchPredicate {
 /// Nested message and enum types in `MatchPredicate`.
 pub mod match_predicate {
     /// A set of match configurations used for logical operations.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct MatchSet {
@@ -80,6 +83,7 @@ pub mod match_predicate {
             "type.googleapis.com/envoy.config.tap.v3.MatchPredicate.MatchSet".into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum Rule {
@@ -128,6 +132,7 @@ impl ::prost::Name for MatchPredicate {
     }
 }
 /// HTTP headers match configuration.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HttpHeadersMatch {
@@ -155,6 +160,7 @@ impl ::prost::Name for HttpHeadersMatch {
 /// Searching for patterns in HTTP body is potentially cpu intensive. For each specified pattern, http body is scanned byte by byte to find a match.
 /// If multiple patterns are specified, the process is repeated for each pattern. If location of a pattern is known, `bytes_limit` should be specified
 /// to scan only part of the http body.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HttpGenericBodyMatch {
@@ -167,6 +173,7 @@ pub struct HttpGenericBodyMatch {
 }
 /// Nested message and enum types in `HttpGenericBodyMatch`.
 pub mod http_generic_body_match {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct GenericTextMatch {
@@ -175,6 +182,7 @@ pub mod http_generic_body_match {
     }
     /// Nested message and enum types in `GenericTextMatch`.
     pub mod generic_text_match {
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
         pub enum Rule {
@@ -210,6 +218,7 @@ impl ::prost::Name for HttpGenericBodyMatch {
 }
 /// Tap output configuration.
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct OutputConfig {
@@ -272,6 +281,7 @@ impl ::prost::Name for OutputConfig {
 }
 /// Tap output sink configuration.
 /// \[\#next-free-field: 7\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct OutputSink {
@@ -286,6 +296,7 @@ pub mod output_sink {
     /// Output format. All output is in the form of one or more :ref:`TraceWrapper  <envoy_v3_api_msg_data.tap.v3.TraceWrapper>` messages. This enumeration indicates
     /// how those messages are written. Note that not all sinks support all output formats. See
     /// individual sink documentation for more information.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -349,6 +360,7 @@ pub mod output_sink {
             }
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum OutputSinkType {
@@ -396,6 +408,7 @@ impl ::prost::Name for OutputSink {
     }
 }
 /// Streaming admin sink configuration.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct StreamingAdminSink {}
@@ -413,6 +426,7 @@ impl ::prost::Name for StreamingAdminSink {
 /// one of multiple criteria are satisfied.
 /// Similar to StreamingAdminSink, it is only allowed to specify the buffered admin output
 /// sink if the tap is being configured from the `/tap` admin endpoint.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BufferedAdminSink {
@@ -441,6 +455,7 @@ impl ::prost::Name for BufferedAdminSink {
     }
 }
 /// The file per tap sink outputs a discrete file for every tapped stream.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct FilePerTapSink {
@@ -462,6 +477,7 @@ impl ::prost::Name for FilePerTapSink {
 }
 /// \[\#not-implemented-hide:\] Streaming gRPC sink configuration sends the taps to an external gRPC
 /// server.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct StreamingGrpcSink {

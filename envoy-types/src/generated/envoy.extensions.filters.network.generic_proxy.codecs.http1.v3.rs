@@ -8,6 +8,7 @@
 /// part of the HTTP1.1 features, such as upgrade, connect, etc.
 /// This codec is mainly designed for the features evaluation of the generic proxy filter. Please
 /// be cautious when using it in production.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Http1CodecConfig {

@@ -12,6 +12,7 @@
 /// By using the filter's processing mode, you can selectively choose which data
 /// directions to process (read, write or both), allowing for efficient processing.
 /// \[\#next-free-field: 8\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct NetworkExternalProcessor {
@@ -68,6 +69,7 @@ impl ::prost::Name for NetworkExternalProcessor {
 }
 /// Options for controlling processing behavior.
 /// Filter will reject the config if both read and write are SKIP mode.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ProcessingMode {
@@ -83,6 +85,7 @@ pub struct ProcessingMode {
 /// Nested message and enum types in `ProcessingMode`.
 pub mod processing_mode {
     /// Defines how traffic should be handled by the external processor.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -136,6 +139,7 @@ impl ::prost::Name for ProcessingMode {
 }
 /// The MetadataOptions structure defines options for sending dynamic metadata. Specifically,
 /// which namespaces to send to the server.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct MetadataOptions {
@@ -168,6 +172,7 @@ pub struct MetadataOptions {
 }
 /// Nested message and enum types in `MetadataOptions`.
 pub mod metadata_options {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct MetadataNamespaces {

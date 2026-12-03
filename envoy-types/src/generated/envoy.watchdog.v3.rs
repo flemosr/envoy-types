@@ -4,6 +4,7 @@
 /// thread since we would run signal handlers on that thread. By default
 /// this will be registered to run as the last watchdog action on KILL and
 /// MULTIKILL events if those are enabled.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct AbortActionConfig {

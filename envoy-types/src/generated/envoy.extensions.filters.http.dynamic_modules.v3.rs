@@ -10,6 +10,7 @@
 /// : ref:`terminal_filter  <envoy_v3_api_field_extensions.filters.http.dynamic_modules.v3.DynamicModuleFilter.terminal_filter>`
 ///   to `true`. A terminal dynamic module can use `send_` ABI methods to send response headers,
 ///   body, and trailers to the downstream.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleFilter {
@@ -80,6 +81,7 @@ impl ::prost::Name for DynamicModuleFilter {
     }
 }
 /// Configuration of the HTTP per-route filter for dynamic modules.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleFilterPerRoute {

@@ -14,6 +14,7 @@
 /// dynamic_module_config:
 /// name: my_module
 /// transport_socket_name: my_transport_socket
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleTransportSocket {

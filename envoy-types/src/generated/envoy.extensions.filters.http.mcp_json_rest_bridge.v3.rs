@@ -74,6 +74,7 @@
 ///   (Only the "payload" field from arguments is used as the body. Other arguments not in the
 ///   path, like 'resource_id', become query parameters.)
 ///   \[\#next-free-field: 9\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct McpJsonRestBridge {
@@ -131,6 +132,7 @@ pub struct McpJsonRestBridge {
 /// Nested message and enum types in `McpJsonRestBridge`.
 pub mod mcp_json_rest_bridge {
     /// Where to store parsed MCP request attributes.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -186,6 +188,7 @@ impl ::prost::Name for McpJsonRestBridge {
     }
 }
 /// Options for trace context extraction.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct TraceContextExtractionOptions {}
@@ -202,6 +205,7 @@ impl ::prost::Name for TraceContextExtractionOptions {
     }
 }
 /// Cache configuration for a locally-generated, cacheable MCP result.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct CacheConfig {
@@ -230,6 +234,7 @@ impl ::prost::Name for CacheConfig {
     }
 }
 /// Configuration for the server metadata.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ServerInfo {
@@ -300,6 +305,7 @@ impl ::prost::Name for ServerInfo {
     }
 }
 /// Configuration for sending locally-generated responses to tools/list requests.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ToolsListLocal {
@@ -331,6 +337,7 @@ impl ::prost::Name for ToolsListLocal {
 }
 /// Configuration for the MCP tool capability of the server.
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ServerToolConfig {
@@ -356,6 +363,7 @@ pub mod server_tool_config {
     /// Optional configuration for tools/list requests. If not set: The `tools/list` request is
     /// passed through. This allows subsequent extension or the backend itself to handle the tools/list
     /// request if they support it.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum ToolListConfig {
@@ -384,6 +392,7 @@ impl ::prost::Name for ServerToolConfig {
     }
 }
 /// Configuration for a tool's entry in tools/list responses.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ToolsListSpecificConfig {
@@ -412,6 +421,7 @@ impl ::prost::Name for ToolsListSpecificConfig {
             .into()
     }
 }
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct McpServerInfo {
@@ -434,6 +444,7 @@ impl ::prost::Name for McpServerInfo {
     }
 }
 /// \[\#next-free-field: 7\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ToolConfig {
@@ -502,6 +513,7 @@ impl ::prost::Name for ToolConfig {
 /// * the raw header value contains a character other than visible ASCII, space or horizontal tab,
 /// * the header value is not valid `=?base64?...?=` Base64, or
 /// * the decoded header value does not equal the argument value under the configured `type`.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct McpParamHeader {
@@ -528,6 +540,7 @@ pub struct McpParamHeader {
 /// Nested message and enum types in `McpParamHeader`.
 pub mod mcp_param_header {
     /// The type of the argument value.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -604,6 +617,7 @@ impl ::prost::Name for McpParamHeader {
 ///    * If empty: No body is sent.
 /// 1. Query: Any leaf arguments not mapped to Path or Body are added as URL query parameters.
 ///    \[\#next-free-field: 8\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HttpRule {
@@ -651,6 +665,7 @@ pub mod http_rule {
     /// Represents a mapping from a request message field to an HTTP element.
     /// If the specified argument is missing from the tools/call request, the binding is silently
     /// ignored and the corresponding HTTP element (header or cookie) is not added.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct ParameterBinding {
@@ -675,6 +690,7 @@ pub mod http_rule {
     /// Nested message and enum types in `ParameterBinding`.
     pub mod parameter_binding {
         /// The target HTTP element type to bind to.
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(
             Clone,
@@ -746,6 +762,7 @@ impl ::prost::Name for HttpRule {
     }
 }
 /// Per-route override configuration for the MCP JSON REST Bridge filter.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct McpJsonRestBridgePerRoute {
@@ -765,6 +782,7 @@ impl ::prost::Name for McpJsonRestBridgePerRoute {
     }
 }
 /// The cache scope of a cacheable MCP result, emitted as the `cacheScope` result field.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]

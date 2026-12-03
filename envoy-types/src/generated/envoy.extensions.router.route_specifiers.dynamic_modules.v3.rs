@@ -10,6 +10,7 @@
 ///   `failure_policy` applies, and the action is resolved the usual way, including
 /// : ref:`weighted_clusters <envoy_v3_api_field_config.route.v3.RouteAction.weighted_clusters>` and
 /// : ref:`cluster specifier plugins  <envoy_v3_api_field_config.route.v3.RouteAction.cluster_specifier_plugin>`.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RouteTemplate {
@@ -42,6 +43,7 @@ impl ::prost::Name for RouteTemplate {
 /// property is rejected. A property an entry leaves unset keeps the value of the route the decision
 /// produced, so an entry can never remove a property that route configures.
 /// \[\#next-free-field: 12\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RouteOverride {
@@ -138,6 +140,7 @@ impl ::prost::Name for RouteOverride {
 /// header or a cluster specifier plugin, is not cached, and neither is a recording that depends on
 /// the path of the request through Envoy. For a decision the cache looks up, the regex rewrite of a
 /// selected route override applies when the request headers are finalized.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BuiltRouteCache {
@@ -184,6 +187,7 @@ impl ::prost::Name for BuiltRouteCache {
 /// configuration loads rather than on the request path. A selected virtual cluster uses the
 /// statistics of the virtual cluster of the same name on the virtual host, with the same names and
 /// tags even when the virtual host does not configure that name.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct VirtualClusterOverride {
@@ -228,6 +232,7 @@ impl ::prost::Name for VirtualClusterOverride {
 }
 /// Configuration for the dynamic modules route specifier.
 /// \[\#next-free-field: 14\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleRouteSpecifier {
@@ -341,6 +346,7 @@ impl ::prost::Name for DynamicModuleRouteSpecifier {
 /// is not declared, a template whose `match` does not hold for the request, an override recorded
 /// without a template while route matching resolved no route, route entry overrides recorded for a
 /// direct response, and route metadata a typed metadata factory rejects.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]

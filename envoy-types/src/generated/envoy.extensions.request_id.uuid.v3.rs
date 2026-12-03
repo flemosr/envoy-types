@@ -16,6 +16,7 @@
 ///
 ///    See the :ref:`x-request-id <config_http_conn_man_headers_x-request-id>` documentation for
 ///    more information.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct UuidRequestIdConfig {

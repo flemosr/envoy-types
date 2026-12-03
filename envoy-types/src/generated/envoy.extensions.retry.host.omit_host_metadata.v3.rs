@@ -2,6 +2,7 @@
 /// A retry host predicate that can be used to reject a host based on
 /// predefined metadata match criteria.
 /// \[\#extension: envoy.retry_host_predicates.omit_host_metadata\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct OmitHostMetadataConfig {

@@ -28,33 +28,29 @@ fn get_client_headers(request: &CheckRequest) -> Option<&HashMap<String, String>
 }
 
 fn denied_response(status: Status) -> Result<Response<CheckResponse>, Status> {
-    #[allow(deprecated)]
-    let denied_http_response = DeniedHttpResponse {
-        status: Some(HttpStatus {
-            code: HttpStatusCode::Forbidden.into(),
-        }),
-        headers: vec![HeaderValueOption {
-            header: Some(HeaderValue {
-                key: "downstream-header".into(),
-                value: "downstream-header-value".into(),
-                raw_value: Vec::new(), // Only one of `value` or `raw_value` can be set
-            }),
-            append: None, // Deprecated field
-            append_action: HeaderAppendAction::AppendIfExistsOrAdd.into(),
-            keep_empty_value: false,
-        }],
-        body: "FORBIDDEN".into(),
-    };
+    let mut http_status = HttpStatus::default();
+    http_status.set_code(HttpStatusCode::Forbidden);
 
-    let denied_response = CheckResponse {
-        status: Some(rpc::Status {
-            code: status.code().into(),
-            message: status.message().into(),
-            details: Vec::new(),
-        }),
-        dynamic_metadata: None,
-        http_response: Some(HttpResponse::DeniedResponse(denied_http_response)),
-    };
+    let mut header = HeaderValue::default();
+    header.key = "downstream-header".into();
+    header.value = "downstream-header-value".into(); // Leave `raw_value` unset.
+
+    let mut header_option = HeaderValueOption::default();
+    header_option.header = Some(header);
+    header_option.set_append_action(HeaderAppendAction::AppendIfExistsOrAdd);
+
+    let mut denied_http_response = DeniedHttpResponse::default();
+    denied_http_response.status = Some(http_status);
+    denied_http_response.headers.push(header_option);
+    denied_http_response.body = "FORBIDDEN".into();
+
+    let mut rpc_status = rpc::Status::default();
+    rpc_status.code = status.code().into();
+    rpc_status.message = status.message().into();
+
+    let mut denied_response = CheckResponse::default();
+    denied_response.status = Some(rpc_status);
+    denied_response.http_response = Some(HttpResponse::DeniedResponse(denied_http_response));
 
     Ok(Response::new(denied_response))
 }
@@ -107,37 +103,31 @@ impl Authorization for MyServer {
 
         // Requests that reached this point are valid
 
-        #[allow(deprecated)]
-        let ok_http_response = OkHttpResponse {
-            headers: vec![HeaderValueOption {
-                header: Some(HeaderValue {
-                    key: "extauthz-header".into(),
-                    value: "extauthz-value".into(),
-                    raw_value: Vec::new(), // Only one of `value` or `raw_value` can be set
-                }),
-                append: None, // Deprecated field
-                append_action: HeaderAppendAction::AppendIfExistsOrAdd.into(),
-                keep_empty_value: false,
-            }],
-            headers_to_remove: Vec::new(),
-            dynamic_metadata: None, // Deprecated field
-            response_headers_to_add: Vec::new(),
-            query_parameters_to_remove: Vec::new(),
-            query_parameters_to_set: vec![QueryParameter {
-                key: "extauthz-query-param".into(),
-                value: "extauthz-query-value".into(),
-            }],
-        };
+        let mut header = HeaderValue::default();
+        header.key = "extauthz-header".into();
+        header.value = "extauthz-value".into(); // Leave `raw_value` unset.
 
-        let ok_response = CheckResponse {
-            status: Some(rpc::Status {
-                code: rpc::Code::Ok.into(),
-                message: "request is valid".into(),
-                details: Vec::new(),
-            }),
-            dynamic_metadata: None,
-            http_response: Some(HttpResponse::OkResponse(ok_http_response)),
-        };
+        let mut header_option = HeaderValueOption::default();
+        header_option.header = Some(header);
+        header_option.set_append_action(HeaderAppendAction::AppendIfExistsOrAdd);
+
+        let mut query_parameter = QueryParameter::default();
+        query_parameter.key = "extauthz-query-param".into();
+        query_parameter.value = "extauthz-query-value".into();
+
+        let mut ok_http_response = OkHttpResponse::default();
+        ok_http_response.headers.push(header_option);
+        ok_http_response
+            .query_parameters_to_set
+            .push(query_parameter);
+
+        let mut rpc_status = rpc::Status::default();
+        rpc_status.code = rpc::Code::Ok.into();
+        rpc_status.message = "request is valid".into();
+
+        let mut ok_response = CheckResponse::default();
+        ok_response.status = Some(rpc_status);
+        ok_response.http_response = Some(HttpResponse::OkResponse(ok_http_response));
 
         Ok(Response::new(ok_response))
     }

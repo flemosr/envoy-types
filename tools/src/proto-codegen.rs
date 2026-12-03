@@ -77,6 +77,7 @@ fn regenerate(envoy_types_dir: &Path) -> Result<(), Box<dyn Error>> {
         .enable_type_names()
         .type_name_domain(["."], "type.googleapis.com")
         .compile_well_known_types()
+        .type_attribute(".", "#[non_exhaustive]")
         .file_descriptor_set_path(out_dir.join("types.bin"))
         .include_file("mod.rs");
 

@@ -6,6 +6,7 @@
 ///
 /// Resolutions currently use a hard coded TTL of 60s because the getaddrinfo() API does not
 /// provide the actual TTL. Configuration for this can be added in the future if needed.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct GetAddrInfoDnsResolverConfig {

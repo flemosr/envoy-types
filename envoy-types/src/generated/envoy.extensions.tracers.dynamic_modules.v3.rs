@@ -8,6 +8,7 @@
 /// The tracer receives trace context from incoming requests and can inject trace context into
 /// outgoing requests for propagation. It supports the full span lifecycle: creation, tagging,
 /// logging, child spans, and reporting.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleTracer {

@@ -18,6 +18,7 @@
 /// ```
 ///
 /// \[\#next-free-field: 7\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct SaveProcessingResponse {
@@ -73,6 +74,7 @@ pub struct SaveProcessingResponse {
 /// Nested message and enum types in `SaveProcessingResponse`.
 pub mod save_processing_response {
     /// Options for saving the processing response.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct SaveOptions {

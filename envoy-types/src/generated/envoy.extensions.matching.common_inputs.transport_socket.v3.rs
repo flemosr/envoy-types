@@ -20,6 +20,7 @@
 /// from the endpoint metadata for use in transport socket selection.
 ///
 /// \[\#extension: envoy.matching.inputs.endpoint_metadata\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct EndpointMetadataInput {
@@ -36,6 +37,7 @@ pub mod endpoint_metadata_input {
     /// Specifies the segment in a path to retrieve value from Metadata.
     /// Note: Currently it's not supported to retrieve a value from a list in Metadata. This means that
     /// if the segment key refers to a list, it has to be the last segment in a path.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct PathSegment {
@@ -44,6 +46,7 @@ pub mod endpoint_metadata_input {
     }
     /// Nested message and enum types in `PathSegment`.
     pub mod path_segment {
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
         pub enum Segment {
@@ -98,6 +101,7 @@ impl ::prost::Name for EndpointMetadataInput {
 /// from the locality metadata for use in transport socket selection.
 ///
 /// \[\#extension: envoy.matching.inputs.locality_metadata\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct LocalityMetadataInput {
@@ -114,6 +118,7 @@ pub mod locality_metadata_input {
     /// Specifies the segment in a path to retrieve value from Metadata.
     /// Note: Currently it's not supported to retrieve a value from a list in Metadata. This means that
     /// if the segment key refers to a list, it has to be the last segment in a path.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct PathSegment {
@@ -122,6 +127,7 @@ pub mod locality_metadata_input {
     }
     /// Nested message and enum types in `PathSegment`.
     pub mod path_segment {
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
         pub enum Segment {
@@ -170,6 +176,7 @@ impl ::prost::Name for LocalityMetadataInput {
 /// key: "envoy.network.namespace"
 ///
 /// \[\#extension: envoy.matching.inputs.transport_socket_filter_state\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct FilterStateInput {
@@ -193,6 +200,7 @@ impl ::prost::Name for FilterStateInput {
 /// Configuration for the transport socket name action.
 /// This action sets the name of the transport socket to use when the matcher matches.
 /// \[\#extension: envoy.matching.action.transport_socket.name\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct TransportSocketNameAction {

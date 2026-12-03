@@ -9,6 +9,7 @@
 /// If `any_validated_client_certificate` is set in addition to `san_matcher` or a future field
 /// which specifies additional validation, the other field always takes precedence over
 /// `any_validated_client_certificate` and all specified validation is performed.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Config {

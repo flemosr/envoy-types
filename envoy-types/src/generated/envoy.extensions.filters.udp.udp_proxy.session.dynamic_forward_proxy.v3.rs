@@ -6,6 +6,7 @@
 ///   sets the 'envoy.upstream.dynamic_host' and the 'envoy.upstream.dynamic_port' filter
 ///   state keys for the required upstream UDP session.
 ///   \[\#extension: envoy.filters.udp.session.dynamic_forward_proxy\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FilterConfig {
@@ -26,6 +27,7 @@ pub struct FilterConfig {
 /// Nested message and enum types in `FilterConfig`.
 pub mod filter_config {
     /// Configuration for UDP datagrams buffering.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct BufferOptions {
@@ -56,6 +58,7 @@ pub mod filter_config {
                 .into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum ImplementationSpecifier {

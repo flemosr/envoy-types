@@ -14,6 +14,7 @@
 /// The dynamic module must implement the load balancer ABI functions defined in
 /// : repo:`abi.h <source/extensions/dynamic_modules/abi/abi.h>`.
 ///   \[\#extension: envoy.load_balancing_policies.dynamic_modules\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModulesLoadBalancerConfig {

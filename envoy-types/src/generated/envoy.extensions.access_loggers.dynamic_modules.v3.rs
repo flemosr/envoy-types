@@ -7,6 +7,7 @@
 ///
 /// The access logger receives completed request information including request/response headers,
 /// stream info (timing, upstream info, response codes), and the log context type.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleAccessLog {

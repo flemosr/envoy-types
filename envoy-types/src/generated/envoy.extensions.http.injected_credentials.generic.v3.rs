@@ -3,6 +3,7 @@
 /// into the proxied requests.
 /// The credential will be injected into the specified HTTP request header.
 /// Refer to `RFC 6750: The OAuth 2.0 Authorization Framework: Bearer Token Usage <<https://www.rfc-editor.org/rfc/rfc6750>`\_> for details.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Generic {

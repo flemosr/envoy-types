@@ -51,6 +51,7 @@
 ///   generic_secret:
 ///   secret:
 ///   inline_string: "Bearer myToken"
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct CredentialInjector {

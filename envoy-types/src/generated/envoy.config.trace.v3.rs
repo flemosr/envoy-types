@@ -9,6 +9,7 @@
 ///
 /// Use of this message type has been deprecated in favor of direct use of
 /// : ref:`Tracing.Http <envoy_v3_api_msg_config.trace.v3.Tracing.Http>`.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Tracing {
@@ -25,6 +26,7 @@ pub mod tracing {
     /// : ref:`HttpConnectionManager.Tracing <envoy_v3_api_msg_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.Tracing>`
     /// : ref:`provider <envoy_v3_api_field_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.Tracing.provider>`
     ///   field.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Http {
@@ -42,6 +44,7 @@ pub mod tracing {
     pub mod http {
         /// Trace driver specific configuration which must be set according to the driver being instantiated.
         /// \[\#extension-category: envoy.tracers\]
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
         pub enum ConfigType {
@@ -71,6 +74,7 @@ impl ::prost::Name for Tracing {
     }
 }
 /// Configuration for the Remote Configuration feature.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct DatadogRemoteConfig {
@@ -93,6 +97,7 @@ impl ::prost::Name for DatadogRemoteConfig {
 }
 /// Configuration for the Datadog tracer.
 /// \[\#extension: envoy.tracers.datadog\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct DatadogConfig {
@@ -127,6 +132,7 @@ impl ::prost::Name for DatadogConfig {
 /// DynamicOtConfig was used to dynamically load a tracer from a shared library
 /// that implements the `OpenTracing dynamic loading API  <<https://github.com/opentracing/opentracing-cpp>`\_.>
 /// \[\#not-implemented-hide:\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicOtConfig {
@@ -155,6 +161,7 @@ impl ::prost::Name for DynamicOtConfig {
 /// Configuration for the LightStep tracer.
 /// \[\#extension: envoy.tracers.lightstep\]
 /// \[\#not-implemented-hide:\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct LightstepConfig {
@@ -175,6 +182,7 @@ pub struct LightstepConfig {
 /// Nested message and enum types in `LightstepConfig`.
 pub mod lightstep_config {
     /// Available propagation modes
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -236,6 +244,7 @@ impl ::prost::Name for LightstepConfig {
 /// Configuration for the OpenTelemetry tracer.
 /// \[\#extension: envoy.tracers.opentelemetry\]
 /// \[\#next-free-field: 13\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct OpenTelemetryConfig {
@@ -348,6 +357,7 @@ pub struct OpenTelemetryConfig {
 pub mod open_telemetry_config {
     /// Trace context formats that can be extracted from downstream requests and injected into
     /// upstream requests.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -417,6 +427,7 @@ impl ::prost::Name for OpenTelemetryConfig {
     }
 }
 /// Configuration structure.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct TraceServiceConfig {
@@ -441,6 +452,7 @@ impl ::prost::Name for TraceServiceConfig {
 ///   in the tracing config must be set to true to get the correct topology and tracing data. Moreover, SkyWalking
 ///   Tracer does not support SkyWalking extension header (`sw8-x`) temporarily.
 ///   \[\#extension: envoy.tracers.skywalking\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct SkyWalkingConfig {
@@ -461,6 +473,7 @@ impl ::prost::Name for SkyWalkingConfig {
     }
 }
 /// Client config for SkyWalking tracer.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ClientConfig {
@@ -501,6 +514,7 @@ pub mod client_config {
     /// that monitoring application data can be trusted. In current version, Token is considered as a
     /// simple string.
     /// \[\#comment:TODO(wbpcode): Get backend token through the SDS API.\]
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum BackendTokenSpecifier {
@@ -522,6 +536,7 @@ impl ::prost::Name for ClientConfig {
 /// Configuration for the Zipkin tracer.
 /// \[\#extension: envoy.tracers.zipkin\]
 /// \[\#next-free-field: 11\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ZipkinConfig {
@@ -655,6 +670,7 @@ pub struct ZipkinConfig {
 /// Nested message and enum types in `ZipkinConfig`.
 pub mod zipkin_config {
     /// Available trace context options for handling different trace header formats.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -699,6 +715,7 @@ pub mod zipkin_config {
         }
     }
     /// Available Zipkin collector endpoint versions.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -770,6 +787,7 @@ impl ::prost::Name for ZipkinConfig {
     }
 }
 /// \[\#extension: envoy.tracers.xray\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct XRayConfig {
@@ -794,6 +812,7 @@ pub struct XRayConfig {
 }
 /// Nested message and enum types in `XRayConfig`.
 pub mod x_ray_config {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct SegmentFields {

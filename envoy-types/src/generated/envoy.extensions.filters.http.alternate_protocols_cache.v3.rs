@@ -7,6 +7,7 @@
 /// As an upstream filter it also caches `alt-svc` from responses the router discards and retries.
 /// In the HTTP connection manager's filter chain it only sees the final response.
 /// \[\#extension: envoy.filters.http.alternate_protocols_cache\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FilterConfig {

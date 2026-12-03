@@ -2,6 +2,7 @@
 /// \[\#protodoc-title: Outlier detection error buckets\]
 /// Error bucket for HTTP codes.
 /// \[\#not-implemented-hide:\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct HttpErrors {
@@ -23,6 +24,7 @@ impl ::prost::Name for HttpErrors {
 }
 /// Error bucket for locally originated errors.
 /// \[\#not-implemented-hide:\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct LocalOriginErrors {}
@@ -40,6 +42,7 @@ impl ::prost::Name for LocalOriginErrors {
 /// Error bucket for database errors.
 /// Sub-parameters may be added later, like malformed response, error on write, etc.
 /// \[\#not-implemented-hide:\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct DatabaseErrors {}
@@ -56,6 +59,7 @@ impl ::prost::Name for DatabaseErrors {
 }
 /// Union of possible error buckets.
 /// \[\#not-implemented-hide:\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ErrorBuckets {

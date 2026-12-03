@@ -47,6 +47,7 @@
 /// ```
 ///
 /// See the :ref:`load balancing architecture  overview<arch_overview_load_balancing_types>` for more information.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct OverrideHost {
@@ -75,6 +76,7 @@ pub struct OverrideHost {
 }
 /// Nested message and enum types in `OverrideHost`.
 pub mod override_host {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct OverrideHostSource {

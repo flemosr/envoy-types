@@ -7,6 +7,7 @@
 /// `lb_policy: CLUSTER_PROVIDED` since the module provides its own load balancer.
 ///
 /// \[\#extension: envoy.clusters.dynamic_modules\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ClusterConfig {

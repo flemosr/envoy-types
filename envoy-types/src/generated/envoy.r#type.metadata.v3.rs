@@ -27,6 +27,7 @@
 /// - key: prop
 /// - key: foo
 /// ```
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MetadataKey {
@@ -50,6 +51,7 @@ pub mod metadata_key {
     /// Specifies a segment in a path for retrieving values from Metadata.
     /// Supports both key-based segments (field names in a Struct) and index-based
     /// segments (element access in a ListValue).
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct PathSegment {
@@ -58,6 +60,7 @@ pub mod metadata_key {
     }
     /// Nested message and enum types in `PathSegment`.
     pub mod path_segment {
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
         pub enum Segment {
@@ -91,6 +94,7 @@ impl ::prost::Name for MetadataKey {
     }
 }
 /// Describes different types of metadata sources.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct MetadataKind {
@@ -100,6 +104,7 @@ pub struct MetadataKind {
 /// Nested message and enum types in `MetadataKind`.
 pub mod metadata_kind {
     /// Represents dynamic metadata associated with the request.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Request {}
@@ -114,6 +119,7 @@ pub mod metadata_kind {
         }
     }
     /// Represents metadata from :ref:`the route<envoy_v3_api_field_config.route.v3.Route.metadata>`.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Route {}
@@ -128,6 +134,7 @@ pub mod metadata_kind {
         }
     }
     /// Represents metadata from :ref:`the upstream cluster<envoy_v3_api_field_config.cluster.v3.Cluster.metadata>`.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Cluster {}
@@ -142,6 +149,7 @@ pub mod metadata_kind {
         }
     }
     /// Represents metadata from :ref:`the upstream  host<envoy_v3_api_field_config.endpoint.v3.LbEndpoint.metadata>`.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Host {}
@@ -155,6 +163,7 @@ pub mod metadata_kind {
             "type.googleapis.com/envoy.type.metadata.v3.MetadataKind.Host".into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum Kind {

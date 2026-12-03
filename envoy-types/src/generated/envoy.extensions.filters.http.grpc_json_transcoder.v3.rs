@@ -8,6 +8,7 @@
 /// filter is applied. It matters when specifying the route configuration and paths to match the
 /// request - for per-route grpc transcoder configs, the original path should be matched, while
 /// in other cases, the grpc-like path is expected (the one AFTER the filter is applied).
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct GrpcJsonTranscoder {
@@ -205,6 +206,7 @@ pub struct GrpcJsonTranscoder {
 /// Nested message and enum types in `GrpcJsonTranscoder`.
 pub mod grpc_json_transcoder {
     /// \[\#next-free-field: 7\]
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct PrintOptions {
@@ -248,6 +250,7 @@ pub mod grpc_json_transcoder {
                 .into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct RequestValidationOptions {
@@ -290,6 +293,7 @@ pub mod grpc_json_transcoder {
                 .into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -340,6 +344,7 @@ pub mod grpc_json_transcoder {
             }
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum DescriptorSet {
@@ -371,6 +376,7 @@ impl ::prost::Name for GrpcJsonTranscoder {
 /// `UnknownQueryParams` is added as an extension field in `HttpBody` if
 /// `GrpcJsonTranscoder::capture_unknown_query_parameters` is true and unknown query
 /// parameters were present in the request.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct UnknownQueryParams {
@@ -383,6 +389,7 @@ pub struct UnknownQueryParams {
 }
 /// Nested message and enum types in `UnknownQueryParams`.
 pub mod unknown_query_params {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Values {

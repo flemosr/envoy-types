@@ -3,6 +3,7 @@
 /// policies in a matcher tree. The configuration can be defined at the filter,
 /// virtual host or route level. The response will be matched against the most
 /// specific to the least specific config, till a match is found.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct CustomResponse {

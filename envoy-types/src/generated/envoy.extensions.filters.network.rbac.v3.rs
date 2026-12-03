@@ -4,6 +4,7 @@
 /// Header should not be used in rules/shadow_rules in RBAC network filter as
 /// this information is only available in :ref:`RBAC http filter <config_http_filters_rbac>`.
 /// \[\#next-free-field: 9\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Rbac {
@@ -64,6 +65,7 @@ pub struct Rbac {
 }
 /// Nested message and enum types in `RBAC`.
 pub mod rbac {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,

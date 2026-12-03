@@ -7,6 +7,7 @@
 ///
 /// Please note that the :ref:`CorsPolicy <envoy_v3_api_msg_extensions.filters.http.cors.v3.CorsPolicy>`
 /// must be configured in the `RouteConfiguration` as `typed_per_filter_config` at some level to make the filter work.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Cors {}
@@ -23,6 +24,7 @@ impl ::prost::Name for Cors {
 /// Per route configuration for the CORS filter. This configuration should be configured in the `RouteConfiguration` as `typed_per_filter_config` at some level to
 /// make the filter work.
 /// \[\#next-free-field: 11\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct CorsPolicy {

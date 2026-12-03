@@ -7,6 +7,7 @@
 ///
 /// The stats sink receives periodic metric snapshots of counters, gauges, and text readouts,
 /// and is also called synchronously when histogram observations are recorded.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleStatsSink {

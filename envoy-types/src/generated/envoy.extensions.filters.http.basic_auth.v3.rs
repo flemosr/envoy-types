@@ -11,6 +11,7 @@
 /// user2:{SHA}hashed_user2_password
 ///
 /// \[\#next-free-field: 7\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BasicAuth {
@@ -79,6 +80,7 @@ impl ::prost::Name for BasicAuth {
 }
 /// Extra settings that may be added to per-route configuration for
 /// a virtual host or a cluster.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BasicAuthPerRoute {

@@ -2,6 +2,7 @@
 /// Delay specification is used to inject latency into the
 /// HTTP/Mongo operation.
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct FaultDelay {
@@ -19,6 +20,7 @@ pub mod fault_delay {
     /// Fault delays are controlled via an HTTP header (if applicable). See the
     /// : ref:`HTTP fault filter <config_http_filters_fault_injection_http_header>` documentation for
     ///   more information.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct HeaderDelay {}
@@ -33,6 +35,7 @@ pub mod fault_delay {
                 .into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -68,6 +71,7 @@ pub mod fault_delay {
             }
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum FaultDelaySecifier {
@@ -96,6 +100,7 @@ impl ::prost::Name for FaultDelay {
     }
 }
 /// Describes a rate limit to be applied.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct FaultRateLimit {
@@ -110,6 +115,7 @@ pub struct FaultRateLimit {
 /// Nested message and enum types in `FaultRateLimit`.
 pub mod fault_rate_limit {
     /// Describes a fixed/constant rate limit.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct FixedLimit {
@@ -132,6 +138,7 @@ pub mod fault_rate_limit {
     /// Rate limits are controlled via an HTTP header (if applicable). See the
     /// : ref:`HTTP fault filter <config_http_filters_fault_injection_http_header>` documentation for
     ///   more information.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct HeaderLimit {}
@@ -146,6 +153,7 @@ pub mod fault_rate_limit {
                 .into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum LimitType {

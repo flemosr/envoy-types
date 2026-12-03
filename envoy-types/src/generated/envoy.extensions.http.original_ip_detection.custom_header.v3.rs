@@ -7,6 +7,7 @@
 /// to detect the remote IP.
 ///
 /// \[\#extension: envoy.http.original_ip_detection.custom_header\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct CustomHeaderConfig {

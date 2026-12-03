@@ -30,6 +30,7 @@
 ///
 /// * `/api/v{version}/users/{id}.json` would match `/api/v2/users/456.json` and
 ///   capture `version=2` and `id=456`.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct UriTemplateMatchConfig {

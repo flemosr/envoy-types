@@ -33,6 +33,7 @@
 /// ```
 ///
 /// \[\#extension: envoy.clusters.mcp_multicluster\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ClusterConfig {
@@ -47,6 +48,7 @@ pub struct ClusterConfig {
 /// Nested message and enum types in `ClusterConfig`.
 pub mod cluster_config {
     /// Cluster-based backend configuration.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct McpCluster {
@@ -99,6 +101,7 @@ pub mod cluster_config {
     ///
     /// This does not cover header *mutation* or credential injection, which remain a
     /// separate concern from this policy.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct HeaderForwarding {
@@ -134,6 +137,7 @@ pub mod cluster_config {
         }
     }
     /// Specification of the MCP server.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct McpBackend {

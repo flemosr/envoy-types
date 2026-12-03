@@ -47,6 +47,7 @@
 /// - destination_port: 443
 /// principals:
 /// - any: true
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Rbac {
@@ -78,6 +79,7 @@ pub struct Rbac {
 }
 /// Nested message and enum types in `RBAC`.
 pub mod rbac {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct AuditLoggingOptions {
@@ -98,6 +100,7 @@ pub mod rbac {
     /// Nested message and enum types in `AuditLoggingOptions`.
     pub mod audit_logging_options {
         /// \[\#not-implemented-hide:\]
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct AuditLoggerConfig {
@@ -124,6 +127,7 @@ pub mod rbac {
             }
         }
         /// Deny and allow here refer to RBAC decisions, not actions.
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(
             Clone,
@@ -183,6 +187,7 @@ pub mod rbac {
         }
     }
     /// Should we do safe-list or block-list style access control?
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -245,6 +250,7 @@ impl ::prost::Name for Rbac {
 /// action taking place AND at least one of its principals match the downstream
 /// AND the condition is true if specified.
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Policy {
@@ -300,6 +306,7 @@ impl ::prost::Name for Policy {
 ///
 /// * Dynamic metadata: Runtime metadata added by filters during request processing
 /// * Route metadata: Static metadata configured on the route entry
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct SourcedMetadata {
@@ -327,6 +334,7 @@ impl ::prost::Name for SourcedMetadata {
 }
 /// Permission defines an action (or actions) that a principal can take.
 /// \[\#next-free-field: 15\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Permission {
@@ -340,6 +348,7 @@ pub struct Permission {
 pub mod permission {
     /// Used in the `and_rules` and `or_rules` fields in the `rule` oneof. Depending on the context,
     /// each are applied with the associated behavior.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct Set {
@@ -356,6 +365,7 @@ pub mod permission {
             "type.googleapis.com/envoy.config.rbac.v3.Permission.Set".into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum Rule {
@@ -448,6 +458,7 @@ impl ::prost::Name for Permission {
 /// Principal defines an identity or a group of identities for a downstream
 /// subject.
 /// \[\#next-free-field: 15\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Principal {
@@ -461,6 +472,7 @@ pub struct Principal {
 pub mod principal {
     /// Used in the `and_ids` and `or_ids` fields in the `identifier` oneof.
     /// Depending on the context, each are applied with the associated behavior.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct Set {
@@ -483,6 +495,7 @@ pub mod principal {
     /// : ref:`MTlsAuthenticated <envoy_v3_api_msg_extensions.rbac.principals.mtls_authenticated.v3.Config>`,
     ///   configured via :ref:`custom <envoy_v3_api_field_config.rbac.v3.Principal.custom>`,
     ///   which should be used for most use cases due to its improved security.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Authenticated {
@@ -509,6 +522,7 @@ pub mod principal {
             "type.googleapis.com/envoy.config.rbac.v3.Principal.Authenticated".into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum Identifier {
@@ -604,6 +618,7 @@ impl ::prost::Name for Principal {
     }
 }
 /// Action defines the result of allowance or denial when a request matches the matcher.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Action {
@@ -640,6 +655,7 @@ impl ::prost::Name for Action {
         "type.googleapis.com/envoy.config.rbac.v3.Action".into()
     }
 }
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]

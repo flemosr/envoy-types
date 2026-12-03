@@ -6,6 +6,7 @@
 /// .. note::
 /// Cluster provided load balancing policy could not be used as sub-policy of other hierarchical
 /// load balancing policies, such as subset load balancing policy.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ClusterProvided {}

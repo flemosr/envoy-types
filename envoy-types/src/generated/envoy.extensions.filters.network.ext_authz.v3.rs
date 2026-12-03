@@ -6,6 +6,7 @@
 ///   A failed check will cause this filter to close the TCP connection, unless `shadow_mode` is
 ///   enabled.
 ///   \[\#next-free-field: 14\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ExtAuthz {

@@ -3,6 +3,7 @@
 ///
 /// A provider defines the wire protocol, destination address, and HTTP binding characteristics
 /// common to all models hosted by that provider.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Provider {
@@ -44,6 +45,7 @@ impl ::prost::Name for Provider {
 ///
 /// Associates an upstream model identifier and authentication credentials with a specific backend
 /// provider.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Model {
@@ -78,6 +80,7 @@ impl ::prost::Name for Model {
     }
 }
 /// A single candidate destination model within a :ref:`RoutingEntry  <envoy_v3_api_msg_extensions.http.ai_filters.model_router.v3.RoutingEntry>`.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct RoutingTarget {
@@ -97,6 +100,7 @@ impl ::prost::Name for RoutingTarget {
     }
 }
 /// Maps an incoming requested model name to an ordered list of candidate routing targets.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RoutingEntry {
@@ -139,6 +143,7 @@ impl ::prost::Name for RoutingEntry {
 ///
 /// All models in a route must have the same provider; cross-provider fallbacks are not
 /// supported yet.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ModelRouter {

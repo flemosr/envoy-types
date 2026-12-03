@@ -2,6 +2,7 @@
 /// \[\#not-implemented-hide:\] Not configuration. Workaround c++ protobuf issue
 /// with importing services: <https://github.com/google/protobuf/issues/4221> and
 /// protoxform to upgrade the file.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct EcdsDummy {}

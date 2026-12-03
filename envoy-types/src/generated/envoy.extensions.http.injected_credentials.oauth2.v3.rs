@@ -4,6 +4,7 @@
 /// Currently, only the Client Credentials Grant flow is supported.
 /// The access token will be injected into the request headers using the `Authorization` header as a bearer token.
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct OAuth2 {
@@ -34,6 +35,7 @@ pub struct OAuth2 {
 pub mod o_auth2 {
     /// Credentials to authenticate client to the authorization server.
     /// Refer to `RFC 6749: The OAuth 2.0 Authorization Framework <<https://www.rfc-editor.org/rfc/rfc6749#section-2.3>`\_\_> for details.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct ClientCredentials {
@@ -69,6 +71,7 @@ pub mod o_auth2 {
     /// Optional additional parameters to include in the token endpoint request body.
     /// These parameters will be URL-encoded and added to the request body along with the standard OAuth2 parameters.
     /// Refer to your authorization server's documentation for supported parameters.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct EndpointParameter {
@@ -91,6 +94,7 @@ pub mod o_auth2 {
                 .into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -140,6 +144,7 @@ pub mod o_auth2 {
             }
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum FlowType {

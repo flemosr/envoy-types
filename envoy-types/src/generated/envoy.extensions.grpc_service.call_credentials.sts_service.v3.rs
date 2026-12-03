@@ -5,6 +5,7 @@
 /// <https://github.com/grpc/grpc/pull/19587.>
 /// \[\#not-implemented-hide:\]
 /// \[\#next-free-field: 10\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct StsServiceCredentials {

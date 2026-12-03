@@ -7,6 +7,7 @@
 /// Each entry is built and validated when the cluster specifier is configured, so an invalid entry
 /// is rejected at configuration load rather than on the request path. Every entry must replace at
 /// least one property, so an entry that builds to no replacement is rejected as well.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RouteActionOverride {
@@ -71,6 +72,7 @@ impl ::prost::Name for RouteActionOverride {
 /// invoked again whenever a filter refreshes the route cluster, or a retry re-selects it when
 /// : ref:`refresh_cluster_on_retry  <envoy_v3_api_field_config.route.v3.RetryPolicy.refresh_cluster_on_retry>` is set, so the module
 ///   must be able to produce a decision from the request headers and the stream info alone.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleClusterSpecifier {
