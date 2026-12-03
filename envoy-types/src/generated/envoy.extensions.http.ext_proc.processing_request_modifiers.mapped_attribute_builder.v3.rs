@@ -61,6 +61,7 @@
 /// ```text
 /// Processing request modifiers are currently in alpha.
 /// ```
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MappedAttributeBuilder {

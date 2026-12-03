@@ -2,6 +2,7 @@
 /// Matches a string input, such as the `:path` header, against a URI template with the same
 /// semantics as route :ref:`path_match_policy  <envoy_v3_api_field_config.route.v3.RouteMatch.path_match_policy>`. The query string and
 /// fragment of the input are ignored, and the input is not otherwise normalized.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct UriTemplate {

@@ -18,6 +18,7 @@
 /// * which return values from request_context are copied back
 /// * which return values are copied into request_headers\]
 ///   \[\#next-free-field: 14\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct AttributeContext {
@@ -70,6 +71,7 @@ pub mod attribute_context {
     /// or receives the request. Service peers should fill in the `service`,
     /// `principal`, and `labels` as appropriate.
     /// \[\#next-free-field: 6\]
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct Peer {
@@ -121,6 +123,7 @@ pub mod attribute_context {
         }
     }
     /// Represents a network request, such as an HTTP request.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct Request {
@@ -146,6 +149,7 @@ pub mod attribute_context {
     /// This message defines attributes for an HTTP request.
     /// HTTP/1.x, HTTP/2, gRPC are all considered as HTTP requests.
     /// \[\#next-free-field: 14\]
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct HttpRequest {
@@ -244,6 +248,7 @@ pub mod attribute_context {
         }
     }
     /// This message defines attributes for the underlying TLS session.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct TlsSession {
@@ -273,6 +278,7 @@ impl ::prost::Name for AttributeContext {
         "type.googleapis.com/envoy.service.auth.v3.AttributeContext".into()
     }
 }
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct CheckRequest {
@@ -291,6 +297,7 @@ impl ::prost::Name for CheckRequest {
     }
 }
 /// HTTP attributes for a denied response.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DeniedHttpResponse {
@@ -329,6 +336,7 @@ impl ::prost::Name for DeniedHttpResponse {
 }
 /// HTTP attributes for an OK response.
 /// \[\#next-free-field: 9\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct OkHttpResponse {
@@ -414,6 +422,7 @@ impl ::prost::Name for OkHttpResponse {
 }
 /// Intended for gRPC and Network Authorization servers `only`.
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct CheckResponse {
@@ -443,6 +452,7 @@ pub mod check_response {
     /// An message that contains HTTP response attributes. This message is
     /// used when the authorization service needs to send custom responses to the
     /// downstream client or, to modify/add request headers being dispatched to the upstream.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum HttpResponse {

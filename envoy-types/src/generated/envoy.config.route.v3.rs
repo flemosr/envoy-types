@@ -5,6 +5,7 @@
 /// a virtual host is selected based on the domain, the routes are processed in order to see which
 /// upstream cluster to route to or whether to perform a redirect.
 /// \[\#next-free-field: 27\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct VirtualHost {
@@ -251,6 +252,7 @@ pub struct VirtualHost {
 }
 /// Nested message and enum types in `VirtualHost`.
 pub mod virtual_host {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -308,6 +310,7 @@ impl ::prost::Name for VirtualHost {
     }
 }
 /// A filter-defined action type.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct FilterAction {
@@ -328,6 +331,7 @@ impl ::prost::Name for FilterAction {
 }
 /// This can be used in route matcher :ref:`VirtualHost.matcher <envoy_v3_api_field_config.route.v3.VirtualHost.matcher>`.
 /// When the matcher matches, routes will be matched and run.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RouteList {
@@ -352,6 +356,7 @@ impl ::prost::Name for RouteList {
 ///
 /// Envoy supports routing on HTTP method via :ref:`header matching    <envoy_v3_api_msg_config.route.v3.HeaderMatcher>`.
 /// \[\#next-free-field: 22\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Route {
@@ -503,6 +508,7 @@ pub struct Route {
 }
 /// Nested message and enum types in `Route`.
 pub mod route {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum Action {
@@ -546,6 +552,7 @@ impl ::prost::Name for Route {
 /// traffic to be forwarded to each cluster. The router selects an upstream cluster based on the
 /// weights.
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct WeightedCluster {
@@ -578,6 +585,7 @@ pub struct WeightedCluster {
 /// Nested message and enum types in `WeightedCluster`.
 pub mod weighted_cluster {
     /// \[\#next-free-field: 13\]
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct ClusterWeight {
@@ -678,6 +686,7 @@ pub mod weighted_cluster {
     }
     /// Nested message and enum types in `ClusterWeight`.
     pub mod cluster_weight {
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
         pub enum HostRewriteSpecifier {
@@ -698,6 +707,7 @@ pub mod weighted_cluster {
                 .into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum RandomValueSpecifier {
@@ -725,6 +735,7 @@ impl ::prost::Name for WeightedCluster {
     }
 }
 /// Configuration for a cluster specifier plugin.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ClusterSpecifierPlugin {
@@ -752,6 +763,7 @@ impl ::prost::Name for ClusterSpecifierPlugin {
     }
 }
 /// \[\#next-free-field: 18\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RouteMatch {
@@ -844,6 +856,7 @@ pub struct RouteMatch {
 }
 /// Nested message and enum types in `RouteMatch`.
 pub mod route_match {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct GrpcRouteMatchOptions {}
@@ -858,6 +871,7 @@ pub mod route_match {
                 .into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct TlsContextMatchOptions {
@@ -898,6 +912,7 @@ pub mod route_match {
         }
     }
     /// An extensible message for matching CONNECT or CONNECT-UDP requests.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct ConnectMatcher {}
@@ -911,6 +926,7 @@ pub mod route_match {
             "type.googleapis.com/envoy.config.route.v3.RouteMatch.ConnectMatcher".into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum PathSpecifier {
@@ -983,6 +999,7 @@ impl ::prost::Name for RouteMatch {
 ///
 ///
 /// \[\#next-free-field: 14\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct CorsPolicy {
@@ -1041,6 +1058,7 @@ pub struct CorsPolicy {
 }
 /// Nested message and enum types in `CorsPolicy`.
 pub mod cors_policy {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum EnabledSpecifier {
@@ -1066,6 +1084,7 @@ impl ::prost::Name for CorsPolicy {
     }
 }
 /// \[\#next-free-field: 46\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RouteAction {
@@ -1466,6 +1485,7 @@ pub mod route_action {
     ///
     /// Shadowing doesn't support HTTP CONNECT and upgrades.
     /// \[\#next-free-field: 10\]
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct RequestMirrorPolicy {
@@ -1558,6 +1578,7 @@ pub mod route_action {
     }
     /// Specifies the route's hashing policy if the upstream cluster uses a hashing :ref:`load balancer  <arch_overview_load_balancing_types>`.
     /// \[\#next-free-field: 7\]
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct HashPolicy {
@@ -1587,6 +1608,7 @@ pub mod route_action {
     }
     /// Nested message and enum types in `HashPolicy`.
     pub mod hash_policy {
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct Header {
@@ -1613,6 +1635,7 @@ pub mod route_action {
             }
         }
         /// CookieAttribute defines an API for adding additional attributes for a HTTP cookie.
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct CookieAttribute {
@@ -1648,6 +1671,7 @@ pub mod route_action {
         ///    destination ports and addresses so that multiple independent HTTP2
         ///    streams on the same connection will independently receive the same
         ///    cookie, even if they arrive at the Envoy simultaneously.
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Message)]
         pub struct Cookie {
@@ -1682,6 +1706,7 @@ pub mod route_action {
                     .into()
             }
         }
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct ConnectionProperties {
@@ -1701,6 +1726,7 @@ pub mod route_action {
                     .into()
             }
         }
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct QueryParameter {
@@ -1722,6 +1748,7 @@ pub mod route_action {
                     .into()
             }
         }
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct FilterState {
@@ -1742,6 +1769,7 @@ pub mod route_action {
                     .into()
             }
         }
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Oneof)]
         pub enum PolicySpecifier {
@@ -1778,6 +1806,7 @@ pub mod route_action {
     /// HttpConnectionManager
     /// : ref:`upgrade_configs  <envoy_v3_api_field_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.upgrade_configs>`
     ///   but does not affect any custom filter chain specified there.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct UpgradeConfig {
@@ -1804,6 +1833,7 @@ pub mod route_action {
     pub mod upgrade_config {
         /// Configuration for sending data upstream as a raw data payload. This is used for
         /// CONNECT or POST requests, when forwarding request payload as raw TCP.
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Message)]
         pub struct ConnectConfig {
@@ -1838,6 +1868,7 @@ pub mod route_action {
             "type.googleapis.com/envoy.config.route.v3.RouteAction.UpgradeConfig".into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct MaxStreamDuration {
@@ -1881,6 +1912,7 @@ pub mod route_action {
                 .into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -1926,6 +1958,7 @@ pub mod route_action {
     }
     /// Configures :ref:`internal redirect <arch_overview_internal_redirects>` behavior.
     /// \[\#next-major-version: remove this definition - it's defined in the InternalRedirectPolicy message.\]
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -1965,6 +1998,7 @@ pub mod route_action {
             }
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum ClusterSpecifier {
@@ -2017,6 +2051,7 @@ pub mod route_action {
     /// : ref:`append_x_forwarded_host <envoy_v3_api_field_config.route.v3.RouteAction.append_x_forwarded_host>`
     ///   is set to true, the original host value will also be appended to the
     /// : ref:`config_http_conn_man_headers_x-forwarded-host` header.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum HostRewriteSpecifier {
@@ -2102,6 +2137,7 @@ impl ::prost::Name for RouteAction {
 }
 /// HTTP retry :ref:`architecture overview <arch_overview_http_routing_retry>`.
 /// \[\#next-free-field: 15\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RetryPolicy {
@@ -2230,6 +2266,7 @@ pub struct RetryPolicy {
 }
 /// Nested message and enum types in `RetryPolicy`.
 pub mod retry_policy {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct RetryPriority {
@@ -2242,6 +2279,7 @@ pub mod retry_policy {
     /// Nested message and enum types in `RetryPriority`.
     pub mod retry_priority {
         /// \[\#extension-category: envoy.retry_priorities\]
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
         pub enum ConfigType {
@@ -2259,6 +2297,7 @@ pub mod retry_policy {
             "type.googleapis.com/envoy.config.route.v3.RetryPolicy.RetryPriority".into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct RetryHostPredicate {
@@ -2271,6 +2310,7 @@ pub mod retry_policy {
     /// Nested message and enum types in `RetryHostPredicate`.
     pub mod retry_host_predicate {
         /// \[\#extension-category: envoy.retry_host_predicates\]
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
         pub enum ConfigType {
@@ -2289,6 +2329,7 @@ pub mod retry_policy {
                 .into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct RetryBackOff {
@@ -2319,6 +2360,7 @@ pub mod retry_policy {
             "type.googleapis.com/envoy.config.route.v3.RetryPolicy.RetryBackOff".into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct ResetHeader {
@@ -2388,6 +2430,7 @@ pub mod retry_policy {
     /// Configuring `rate_limited_retry_back_off` will not by itself cause a request
     /// to be retried. You will still need to configure the right retry policy to match
     /// the responses from the upstream server.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct RateLimitedRetryBackOff {
@@ -2418,6 +2461,7 @@ pub mod retry_policy {
                 .into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -2467,6 +2511,7 @@ impl ::prost::Name for RetryPolicy {
     }
 }
 /// HTTP request hedging :ref:`architecture overview <arch_overview_http_routing_hedging>`.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct HedgePolicy {
@@ -2517,6 +2562,7 @@ impl ::prost::Name for HedgePolicy {
     }
 }
 /// \[\#next-free-field: 11\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct RedirectAction {
@@ -2551,6 +2597,7 @@ pub struct RedirectAction {
 }
 /// Nested message and enum types in `RedirectAction`.
 pub mod redirect_action {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -2608,6 +2655,7 @@ pub mod redirect_action {
     ///    set to `:80`, the port will be removed after the redirection
     /// 1. If the source URI scheme is `https` and the port is explicitly
     ///    set to `:443`, the port will be removed after the redirection
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum SchemeRewriteSpecifier {
@@ -2618,6 +2666,7 @@ pub mod redirect_action {
         #[prost(string, tag = "7")]
         SchemeRedirect(::prost::alloc::string::String),
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum PathRewriteSpecifier {
@@ -2706,6 +2755,7 @@ impl ::prost::Name for RedirectAction {
         "type.googleapis.com/envoy.config.route.v3.RedirectAction".into()
     }
 }
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DirectResponseAction {
@@ -2743,6 +2793,7 @@ impl ::prost::Name for DirectResponseAction {
     }
 }
 /// \[\#not-implemented-hide:\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct NonForwardingAction {}
@@ -2756,6 +2807,7 @@ impl ::prost::Name for NonForwardingAction {
         "type.googleapis.com/envoy.config.route.v3.NonForwardingAction".into()
     }
 }
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Decorator {
@@ -2785,6 +2837,7 @@ impl ::prost::Name for Decorator {
     }
 }
 /// \[\#next-free-field: 7\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Tracing {
@@ -2889,6 +2942,7 @@ impl ::prost::Name for Tracing {
 /// every application endpoint. This is both not easily maintainable and as well the matching and
 /// statistics output are not free.
 /// ```
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct VirtualCluster {
@@ -2916,6 +2970,7 @@ impl ::prost::Name for VirtualCluster {
 /// Global rate limiting :ref:`architecture overview <arch_overview_global_rate_limit>`.
 /// Also applies to Local rate limiting :ref:`using descriptors <config_http_filters_local_rate_limit_descriptors>`.
 /// \[\#next-free-field: 8\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RateLimit {
@@ -3002,6 +3057,7 @@ pub struct RateLimit {
 /// Nested message and enum types in `RateLimit`.
 pub mod rate_limit {
     /// \[\#next-free-field: 14\]
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct Action {
@@ -3020,6 +3076,7 @@ pub mod rate_limit {
         /// ("source_cluster", "<local service cluster>")
         ///
         /// <local service cluster> is derived from the :option:`--service-cluster` option.
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct SourceCluster {}
@@ -3050,6 +3107,7 @@ pub mod rate_limit {
         ///   chooses a cluster randomly from a set of clusters with attributed weight.
         /// * :ref:`cluster_header <envoy_v3_api_field_config.route.v3.RouteAction.cluster_header>` indicates which
         ///   header in the request contains the target cluster.
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct DestinationCluster {}
@@ -3070,6 +3128,7 @@ pub mod rate_limit {
         /// .. code-block:: cpp
         ///
         /// ("\<descriptor_key>", "\<header_value_queried_from_header>")
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct RequestHeaders {
@@ -3112,6 +3171,7 @@ pub mod rate_limit {
         /// .. code-block:: cpp
         ///
         /// ("\<descriptor_key>", "\<query_parameter_value_queried_from_query_parameter>")
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct QueryParameters {
@@ -3154,6 +3214,7 @@ pub mod rate_limit {
         /// .. code-block:: cpp
         ///
         /// ("remote_address", "<trusted address from x-forwarded-for>")
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct RemoteAddress {}
@@ -3174,6 +3235,7 @@ pub mod rate_limit {
         /// .. code-block:: cpp
         ///
         /// ("masked_remote_address", "<masked address from x-forwarded-for>")
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct MaskedRemoteAddress {
@@ -3216,6 +3278,7 @@ pub mod rate_limit {
         /// .. code-block:: cpp
         ///
         /// ("generic_key", "\<descriptor_value>")
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct GenericKey {
@@ -3276,6 +3339,7 @@ pub mod rate_limit {
         ///
         /// ("header_match", "\<descriptor_value>")
         /// \[\#next-free-field: 6\]
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Message)]
         pub struct HeaderValueMatch {
@@ -3358,6 +3422,7 @@ pub mod rate_limit {
         ///
         /// .. attention::
         /// This action has been deprecated in favor of the :ref:`metadata <envoy_v3_api_msg_config.route.v3.RateLimit.Action.MetaData>` action
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Message)]
         pub struct DynamicMetaData {
@@ -3392,6 +3457,7 @@ pub mod rate_limit {
         ///
         /// ("\<descriptor_key>", "\<value_queried_from_metadata>")
         /// \[\#next-free-field: 6\]
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Message)]
         pub struct MetaData {
@@ -3429,6 +3495,7 @@ pub mod rate_limit {
         }
         /// Nested message and enum types in `MetaData`.
         pub mod meta_data {
+            #[non_exhaustive]
             #[allow(clippy::all)]
             #[derive(
                 Clone,
@@ -3499,6 +3566,7 @@ pub mod rate_limit {
         ///
         /// ("query_match", "\<descriptor_value>")
         /// \[\#next-free-field: 6\]
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Message)]
         pub struct QueryParameterValueMatch {
@@ -3577,6 +3645,7 @@ pub mod rate_limit {
         /// .. code-block:: cpp
         ///
         /// ("remote_address_match", "\<descriptor_value>")
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Message)]
         pub struct RemoteAddressMatch {
@@ -3635,6 +3704,7 @@ pub mod rate_limit {
                     .into()
             }
         }
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Oneof)]
         pub enum ActionSpecifier {
@@ -3702,6 +3772,7 @@ pub mod rate_limit {
             "type.googleapis.com/envoy.config.route.v3.RateLimit.Action".into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct Override {
@@ -3711,6 +3782,7 @@ pub mod rate_limit {
     /// Nested message and enum types in `Override`.
     pub mod r#override {
         /// Fetches the override from the dynamic metadata.
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Message)]
         pub struct DynamicMetadata {
@@ -3734,6 +3806,7 @@ pub mod rate_limit {
             }
         }
         /// Rate limit to apply to this descriptor.
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct RateLimitOverride {
@@ -3758,6 +3831,7 @@ pub mod rate_limit {
                     .into()
             }
         }
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Oneof)]
         pub enum OverrideSpecifier {
@@ -3779,6 +3853,7 @@ pub mod rate_limit {
             "type.googleapis.com/envoy.config.route.v3.RateLimit.Override".into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct HitsAddend {
@@ -3827,6 +3902,7 @@ pub mod rate_limit {
             "type.googleapis.com/envoy.config.route.v3.RateLimit.HitsAddend".into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -3918,6 +3994,7 @@ impl ::prost::Name for RateLimit {
 ///
 /// \[\#next-major-version: HeaderMatcher should be refactored to use StringMatcher.\]
 /// \[\#next-free-field: 15\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct HeaderMatcher {
@@ -3987,6 +4064,7 @@ pub struct HeaderMatcher {
 /// Nested message and enum types in `HeaderMatcher`.
 pub mod header_matcher {
     /// Specifies how the header match will be performed to route the request.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum HeaderMatchSpecifier {
@@ -4092,6 +4170,7 @@ impl ::prost::Name for HeaderMatcher {
 /// Query parameter matching treats the query string of a request's :path header
 /// as an ampersand-separated list of keys and/or key=value elements.
 /// \[\#next-free-field: 7\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct QueryParameterMatcher {
@@ -4109,6 +4188,7 @@ pub struct QueryParameterMatcher {
 }
 /// Nested message and enum types in `QueryParameterMatcher`.
 pub mod query_parameter_matcher {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum QueryParameterMatchSpecifier {
@@ -4131,6 +4211,7 @@ impl ::prost::Name for QueryParameterMatcher {
     }
 }
 /// Cookie matching inspects individual name/value pairs parsed from the `Cookie` header.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct CookieMatcher {
@@ -4159,6 +4240,7 @@ impl ::prost::Name for CookieMatcher {
 }
 /// HTTP Internal Redirect :ref:`architecture overview <arch_overview_internal_redirects>`.
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct InternalRedirectPolicy {
@@ -4215,6 +4297,7 @@ impl ::prost::Name for InternalRedirectPolicy {
 /// : ref:`Route.typed_per_filter_config<envoy_v3_api_field_config.route.v3.Route.typed_per_filter_config>`,
 ///   or :ref:`WeightedCluster.ClusterWeight.typed_per_filter_config<envoy_v3_api_field_config.route.v3.WeightedCluster.ClusterWeight.typed_per_filter_config>`
 ///   to add additional flags to the filter.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct FilterConfig {
@@ -4254,6 +4337,7 @@ impl ::prost::Name for FilterConfig {
     }
 }
 /// \[\#next-free-field: 20\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RouteConfiguration {
@@ -4449,6 +4533,7 @@ impl ::prost::Name for RouteConfiguration {
         "type.googleapis.com/envoy.config.route.v3.RouteConfiguration".into()
     }
 }
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Vhds {
@@ -4535,6 +4620,7 @@ impl ::prost::Name for Vhds {
 /// RouteConfiguration being assigned to the HTTP request/stream.
 ///
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ScopedRouteConfiguration {
@@ -4564,6 +4650,7 @@ pub mod scoped_route_configuration {
     ///   specified in the HttpConnectionManager. The matching is done per HTTP
     ///   request and is dependent on the order of the fragments contained in the
     ///   Key.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct Key {
@@ -4576,6 +4663,7 @@ pub mod scoped_route_configuration {
     }
     /// Nested message and enum types in `Key`.
     pub mod key {
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct Fragment {
@@ -4584,6 +4672,7 @@ pub mod scoped_route_configuration {
         }
         /// Nested message and enum types in `Fragment`.
         pub mod fragment {
+            #[non_exhaustive]
             #[allow(clippy::all)]
             #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
             pub enum Type {

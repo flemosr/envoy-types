@@ -2,6 +2,7 @@
 /// Publishes :ref:`RequestInfo <envoy_v3_api_msg_data.ai.v3.RequestInfo>` as typed
 /// dynamic metadata. On a declared endpoint with a body, it is written before the
 /// request headers continue, so later HTTP filters see it from their first callback.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RequestInfo {
@@ -16,6 +17,7 @@ pub struct RequestInfo {
 pub mod request_info {
     /// Estimates the input tokens from the size of the request payload, for consumers that must
     /// budget before the provider reports what it actually charged.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, ::prost::Message)]
     pub struct TokenEstimation {

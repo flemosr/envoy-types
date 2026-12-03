@@ -16,6 +16,7 @@
 /// the ABI header files to ensure that the dynamic modules are built against the same version of the
 /// ABI.
 /// \[\#next-free-field: 8\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleConfig {

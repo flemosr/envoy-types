@@ -8,6 +8,7 @@
 ///
 /// As a result, if this match action is resolved before the first filter callback (e.g. HTTP request
 /// headers), the filter will be completely skipped.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct SkipFilter {}

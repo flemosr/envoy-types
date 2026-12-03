@@ -29,6 +29,7 @@
 /// ```
 ///
 /// \[\#extension: envoy.clusters.composite\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ClusterConfig {
@@ -44,6 +45,7 @@ pub struct ClusterConfig {
 /// Nested message and enum types in `ClusterConfig`.
 pub mod cluster_config {
     /// Configuration for an individual cluster entry.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct ClusterEntry {

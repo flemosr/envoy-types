@@ -18,6 +18,7 @@
 ///
 /// If the `default_proxy_address` is set and proxy address is not found in
 /// `typed_filter_metadata`, the default proxy address is used.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Http11ProxyUpstreamTransport {

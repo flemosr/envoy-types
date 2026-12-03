@@ -14,6 +14,7 @@
 ///
 /// Response framing is separate: JSON, SSE, and streamed JSON-array variants
 /// of the same API share one `LLMProtocol` value.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
@@ -89,6 +90,7 @@ impl LlmProtocol {
 /// from the request and the mutations are applied in order, headers first. On the way in, the
 /// model and streaming mode the path names are written into the body and the body fields and
 /// headers the mutations write are removed, so the API's own document is transcoded.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct LlmBinding {

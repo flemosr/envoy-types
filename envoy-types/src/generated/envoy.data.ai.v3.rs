@@ -4,6 +4,7 @@
 /// A value the client sent that Envoy cannot use, such as one of the wrong type, out of range,
 /// or a string over 256 bytes, is ignored.
 /// \[\#next-free-field: 8\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct RequestInfo {
@@ -71,6 +72,7 @@ impl ::prost::Name for RequestInfo {
 /// outright, distinguishing that from a response that supplied no usage
 /// (which publishes nothing).
 /// \[\#next-free-field: 10\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct TokenUsage {
@@ -121,6 +123,7 @@ pub struct TokenUsage {
 /// Nested message and enum types in `TokenUsage`.
 pub mod token_usage {
     /// Quality of the extraction result.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -182,6 +185,7 @@ impl ::prost::Name for TokenUsage {
     }
 }
 /// Subsets of :ref:`input_tokens  <envoy_v3_api_field_data.ai.v3.TokenUsage.input_tokens>`.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct InputTokenDetails {
@@ -212,6 +216,7 @@ impl ::prost::Name for InputTokenDetails {
     }
 }
 /// Subsets of :ref:`output_tokens  <envoy_v3_api_field_data.ai.v3.TokenUsage.output_tokens>`.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct OutputTokenDetails {

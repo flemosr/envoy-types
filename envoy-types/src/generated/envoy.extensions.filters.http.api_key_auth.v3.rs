@@ -18,6 +18,7 @@
 ///   header: "x-client-id"
 ///   hide_credentials: false
 /// ```
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ApiKeyAuth {
@@ -43,6 +44,7 @@ impl ::prost::Name for ApiKeyAuth {
     }
 }
 /// API key auth configuration of per route or per virtual host or per route configuration.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ApiKeyAuthPerRoute {
@@ -88,6 +90,7 @@ impl ::prost::Name for ApiKeyAuthPerRoute {
     }
 }
 /// Single credential entry that contains the API key and the related client id.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Credential {
@@ -109,6 +112,7 @@ impl ::prost::Name for Credential {
             .into()
     }
 }
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct KeySource {
@@ -142,6 +146,7 @@ impl ::prost::Name for KeySource {
             .into()
     }
 }
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Forwarding {

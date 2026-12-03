@@ -4,6 +4,7 @@
 /// : ref:`AccessLog <envoy_v3_api_msg_config.accesslog.v3.AccessLog>`. This configuration will
 ///   populate :ref:`StreamAccessLogsMessage.http_logs  <envoy_v3_api_field_service.accesslog.v3.StreamAccessLogsMessage.http_logs>`.
 ///   \[\#extension: envoy.access_loggers.http_grpc\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HttpGrpcAccessLogConfig {
@@ -39,6 +40,7 @@ impl ::prost::Name for HttpGrpcAccessLogConfig {
 /// Configuration for the built-in `envoy.access_loggers.tcp_grpc` type. This configuration will
 /// populate `StreamAccessLogsMessage.tcp_logs`.
 /// \[\#extension: envoy.access_loggers.tcp_grpc\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct TcpGrpcAccessLogConfig {
@@ -58,6 +60,7 @@ impl ::prost::Name for TcpGrpcAccessLogConfig {
 }
 /// Common configuration for gRPC access logs.
 /// \[\#next-free-field: 9\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct CommonGrpcAccessLogConfig {

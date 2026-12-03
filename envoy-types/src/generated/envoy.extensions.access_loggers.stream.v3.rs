@@ -2,6 +2,7 @@
 /// Custom configuration for an :ref:`AccessLog <envoy_v3_api_msg_config.accesslog.v3.AccessLog>`
 /// that writes log entries directly to the operating system's standard output.
 /// \[\#extension: envoy.access_loggers.stdout\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct StdoutAccessLog {
@@ -10,6 +11,7 @@ pub struct StdoutAccessLog {
 }
 /// Nested message and enum types in `StdoutAccessLog`.
 pub mod stdout_access_log {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum AccessLogFormat {
@@ -35,6 +37,7 @@ impl ::prost::Name for StdoutAccessLog {
 /// Custom configuration for an :ref:`AccessLog <envoy_v3_api_msg_config.accesslog.v3.AccessLog>`
 /// that writes log entries directly to the operating system's standard error.
 /// \[\#extension: envoy.access_loggers.stderr\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct StderrAccessLog {
@@ -43,6 +46,7 @@ pub struct StderrAccessLog {
 }
 /// Nested message and enum types in `StderrAccessLog`.
 pub mod stderr_access_log {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum AccessLogFormat {

@@ -17,6 +17,7 @@
 /// during in-place filter-chain updates while retaining HCM's existing drain grace. Admin listener
 /// drains close unused tunnels without replacements. Full listener replacement and hot restart
 /// retain the existing grace for unused tunnels so the successor can establish its tunnels.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DrainAwareHttpConnectionManager {
@@ -72,6 +73,7 @@ impl ::prost::Name for DrainAwareHttpConnectionManager {
 /// Validates the node ID, cluster ID, and tenant ID extracted from reverse tunnel handshake headers
 /// against expected values specified using format strings.
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Validation {
@@ -161,6 +163,7 @@ impl ::prost::Name for Validation {
 /// This filter handles reverse tunnel connection acceptance and rejection by processing
 /// HTTP requests where required identification values are provided via HTTP headers.
 /// \[\#next-free-field: 12\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ReverseTunnel {

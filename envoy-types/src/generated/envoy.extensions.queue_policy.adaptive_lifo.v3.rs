@@ -4,6 +4,7 @@
 ///
 /// Requests are dequeued in FIFO order until the queue size reaches the high watermark. Requests
 /// are then dequeued in LIFO order until the queue size reaches or falls below the low watermark.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct AdaptiveLifoQueuePolicyConfig {

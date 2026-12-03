@@ -2,6 +2,7 @@
 /// Validates the request payload against the payload schema of its wire API, and rejects a payload
 /// that violates it with a 400. Configure it first, so the AI filters after it see the API it
 /// resolved and only a payload that passed.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct SchemaValidation {

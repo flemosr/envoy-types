@@ -12,6 +12,7 @@
 /// * Access connection-level information such as addresses and TLS status.
 /// * Control connection lifecycle (e.g., close the connection).
 ///   \[\#next-free-field: 7\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleNetworkFilter {
@@ -92,6 +93,7 @@ pub struct DynamicModuleNetworkFilter {
 }
 /// Nested message and enum types in `DynamicModuleNetworkFilter`.
 pub mod dynamic_module_network_filter {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct AccessLogOptions {

@@ -5,6 +5,7 @@
 /// read current server state, such as the dynamic cluster count, through the validation context. A
 /// rejection from the module follows Envoy's normal xDS rejection path, so the xDS client receives a
 /// NACK and the last accepted configuration is retained.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleConfigValidator {

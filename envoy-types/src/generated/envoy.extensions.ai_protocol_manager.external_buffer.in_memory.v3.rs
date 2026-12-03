@@ -2,6 +2,7 @@
 /// Configuration for the in-memory external buffer, which holds the offloaded
 /// payload in memory for the life of the stream and does not bound its size.
 /// It has no settings.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct InMemory {}

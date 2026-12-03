@@ -2,6 +2,7 @@
 /// The Original Src filter binds upstream connections to the original source address determined
 /// for the connection. This address could come from something like the Proxy Protocol filter, or it
 /// could come from trusted http headers.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct OriginalSrc {

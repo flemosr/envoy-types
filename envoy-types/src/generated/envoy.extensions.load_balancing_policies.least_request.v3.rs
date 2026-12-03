@@ -2,6 +2,7 @@
 /// This configuration allows the built-in LEAST_REQUEST LB policy to be configured via the LB policy
 /// extension point. See the :ref:`load balancing architecture overview  <arch_overview_load_balancing_types>` for more information.
 /// \[\#next-free-field: 7\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct LeastRequest {
@@ -67,6 +68,7 @@ pub struct LeastRequest {
 pub mod least_request {
     /// Available methods for selecting the host set from which to return the host with the
     /// fewest active requests.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,

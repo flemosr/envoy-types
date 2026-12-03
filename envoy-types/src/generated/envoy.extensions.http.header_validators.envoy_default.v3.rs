@@ -19,6 +19,7 @@
 ///
 /// \[\#comment:TODO(yanavlasov): Put #extension: envoy.http.header_validators.envoy_default after it is not hidden any more\]
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct HeaderValidatorConfig {
@@ -80,6 +81,7 @@ pub mod header_validator_config {
     /// These options control how Envoy processes and normalizes incoming request URI paths
     /// to ensure consistent behavior and security. Path normalization helps prevent
     /// path traversal attacks and ensures that equivalent paths are handled consistently.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct UriPathNormalizationOptions {
@@ -140,6 +142,7 @@ pub mod header_validator_config {
         ///
         /// Escaped slash sequences in URLs can be used for path confusion attacks, so proper handling
         /// is important for security.
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(
             Clone,
@@ -237,6 +240,7 @@ pub mod header_validator_config {
     ///
     /// These options control how Envoy handles HTTP/1 specific behaviors and edge cases
     /// that may not apply to HTTP/2 or HTTP/3 protocols.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Http1ProtocolOptions {
@@ -273,6 +277,7 @@ pub mod header_validator_config {
     /// default allows client request headers with underscore characters.
     ///
     /// This setting provides control over how to handle such headers for security and compatibility reasons.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,

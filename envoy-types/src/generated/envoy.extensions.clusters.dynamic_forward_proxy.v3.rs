@@ -2,6 +2,7 @@
 /// Configuration for the dynamic forward proxy cluster. See the :ref:`architecture overview  <arch_overview_http_dynamic_forward_proxy>` for more information.
 /// \[\#extension: envoy.clusters.dynamic_forward_proxy\]
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ClusterConfig {
@@ -48,6 +49,7 @@ pub struct ClusterConfig {
 }
 /// Nested message and enum types in `ClusterConfig`.
 pub mod cluster_config {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum ClusterImplementationSpecifier {
@@ -87,6 +89,7 @@ impl ::prost::Name for ClusterConfig {
 /// Configuration for sub clusters. Sub clusters default to the `STRICT_DNS` discovery type, or
 /// use the `DnsCluster` extension when `dns_cluster_config` is set.
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct SubClustersConfig {

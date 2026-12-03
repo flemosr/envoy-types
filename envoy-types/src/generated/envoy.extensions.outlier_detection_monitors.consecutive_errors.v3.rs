@@ -3,6 +3,7 @@
 /// If number of consecutive errors exceeds the threshold, monitor will report that the host
 /// is unhealthy.
 /// \[\#not-implemented-hide:\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ConsecutiveErrors {

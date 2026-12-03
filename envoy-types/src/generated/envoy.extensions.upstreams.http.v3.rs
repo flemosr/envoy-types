@@ -43,6 +43,7 @@
 /// max_concurrent_streams: 100
 /// .... \[further cluster config\]
 /// \[\#next-free-field: 12\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HttpProtocolOptions {
@@ -138,6 +139,7 @@ pub struct HttpProtocolOptions {
 pub mod http_protocol_options {
     /// If this is used, the cluster will only operate on one of the possible upstream protocols.
     /// Note that HTTP/2 or above should generally be used for upstream gRPC clusters.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct ExplicitHttpConfig {
@@ -148,6 +150,7 @@ pub mod http_protocol_options {
     }
     /// Nested message and enum types in `ExplicitHttpConfig`.
     pub mod explicit_http_config {
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, ::prost::Oneof)]
         pub enum ProtocolConfig {
@@ -182,6 +185,7 @@ pub mod http_protocol_options {
     ///
     /// If HTTP/3 is configured for downstream and not configured for upstream,
     /// HTTP/3 requests will fail over to HTTP/2.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct UseDownstreamHttpConfig {
@@ -219,6 +223,7 @@ pub mod http_protocol_options {
     /// transport socket which does not support ALPN will result in configuration
     /// failure. The transport layer may be configured with custom ALPN, but the default ALPN
     /// for the cluster (or if custom ALPN fails) will be "h2,http/1.1".
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct AutoHttpConfig {
@@ -263,6 +268,7 @@ pub mod http_protocol_options {
                 .into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct OutlierDetection {
@@ -286,6 +292,7 @@ pub mod http_protocol_options {
         }
     }
     /// This controls the actual protocol to be used upstream.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum UpstreamProtocolOptions {

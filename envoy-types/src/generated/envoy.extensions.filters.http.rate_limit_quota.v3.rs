@@ -4,6 +4,7 @@
 /// Can be overridden in the per-route and per-host configurations.
 /// The more specific definition completely overrides the less specific definition.
 /// \[\#next-free-field: 7\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RateLimitQuotaFilterConfig {
@@ -139,6 +140,7 @@ impl ::prost::Name for RateLimitQuotaFilterConfig {
 }
 /// Per-route and per-host configuration overrides. The more specific definition completely
 /// overrides the less specific definition.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RateLimitQuotaOverride {
@@ -177,6 +179,7 @@ impl ::prost::Name for RateLimitQuotaOverride {
 /// `bucket_matchers` matcher tree to assign the matched requests to the Quota Bucket.
 /// Usage example: :ref:`RateLimitQuotaFilterConfig.bucket_matchers  <envoy_v3_api_field_extensions.filters.http.rate_limit_quota.v3.RateLimitQuotaFilterConfig.bucket_matchers>`.
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RateLimitQuotaBucketSettings {
@@ -331,6 +334,7 @@ pub struct RateLimitQuotaBucketSettings {
 pub mod rate_limit_quota_bucket_settings {
     /// Configures the behavior after the first request has been matched to the bucket, and before the
     /// the RLQS server returns the first quota assignment.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct NoAssignmentBehavior {
@@ -341,6 +345,7 @@ pub mod rate_limit_quota_bucket_settings {
     }
     /// Nested message and enum types in `NoAssignmentBehavior`.
     pub mod no_assignment_behavior {
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Oneof)]
         pub enum NoAssignmentBehavior {
@@ -365,6 +370,7 @@ pub mod rate_limit_quota_bucket_settings {
     }
     /// Specifies the behavior when the bucket's assignment has expired, and cannot be refreshed for
     /// any reason.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct ExpiredAssignmentBehavior {
@@ -400,6 +406,7 @@ pub mod rate_limit_quota_bucket_settings {
         /// Reuse the last known quota assignment, effectively extending it for the duration
         /// specified in the :ref:`expired_assignment_behavior_timeout  <envoy_v3_api_field_extensions.filters.http.rate_limit_quota.v3.RateLimitQuotaBucketSettings.ExpiredAssignmentBehavior.expired_assignment_behavior_timeout>`
         /// field.
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct ReuseLastAssignment {}
@@ -415,6 +422,7 @@ pub mod rate_limit_quota_bucket_settings {
                     .into()
             }
         }
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Oneof)]
         pub enum ExpiredAssignmentBehavior {
@@ -446,6 +454,7 @@ pub mod rate_limit_quota_bucket_settings {
         }
     }
     /// Customize the deny response to the requests over the rate limit.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct DenyResponseSettings {
@@ -499,6 +508,7 @@ pub mod rate_limit_quota_bucket_settings {
     /// from the dynamic properties associated with each individual request. See usage examples in
     /// the docs to :ref:`bucket_id_builder  <envoy_v3_api_field_extensions.filters.http.rate_limit_quota.v3.RateLimitQuotaBucketSettings.bucket_id_builder>`
     /// field.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct BucketIdBuilder {
@@ -523,6 +533,7 @@ pub mod rate_limit_quota_bucket_settings {
     /// Nested message and enum types in `BucketIdBuilder`.
     pub mod bucket_id_builder {
         /// Produces the value of the :ref:`BucketId  <envoy_v3_api_msg_service.rate_limit_quota.v3.BucketId>` map.
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
         pub struct ValueBuilder {
@@ -531,6 +542,7 @@ pub mod rate_limit_quota_bucket_settings {
         }
         /// Nested message and enum types in `ValueBuilder`.
         pub mod value_builder {
+            #[non_exhaustive]
             #[allow(clippy::all)]
             #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
             pub enum ValueSpecifier {

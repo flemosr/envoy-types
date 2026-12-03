@@ -29,6 +29,7 @@
 /// selector_name: my_selector
 ///
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleTlsCertificateSelector {

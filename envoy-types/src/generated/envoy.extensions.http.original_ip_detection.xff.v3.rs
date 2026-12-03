@@ -3,6 +3,7 @@
 /// by reading the :ref:`config_http_conn_man_headers_x-forwarded-for` header.
 ///
 /// \[\#extension: envoy.http.original_ip_detection.xff\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct XffConfig {
@@ -96,6 +97,7 @@ impl ::prost::Name for XffConfig {
             .into()
     }
 }
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct XffTrustedCidrs {

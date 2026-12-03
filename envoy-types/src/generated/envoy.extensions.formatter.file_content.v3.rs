@@ -7,6 +7,7 @@
 /// colon followed by the directory to watch, eg `%FILE_CONTENT(/path/to/file:/path/to/watch)%`.
 /// See :ref:`watched_directory <envoy_v3_api_field_config.core.v3.DataSource.watched_directory>` for
 /// detailed semantics.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct FileContent {}

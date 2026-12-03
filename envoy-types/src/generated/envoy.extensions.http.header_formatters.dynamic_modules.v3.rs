@@ -6,6 +6,7 @@
 /// formatter.
 ///
 /// This extension only affects HTTP/1 traffic: HTTP/2 and HTTP/3 require lower-cased header keys.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleHeaderFormatter {

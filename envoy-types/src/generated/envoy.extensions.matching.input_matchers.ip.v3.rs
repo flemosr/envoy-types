@@ -5,6 +5,7 @@
 /// described in the paper `IP-address lookup using LC-tries  <<https://www.nada.kth.se/~snilsson/publications/IP-address-lookup-using-LC-tries/>`\_>
 /// by S. Nilsson and G. Karlsson. For "big" lists of IPs, this matcher is more
 /// efficient than multiple single IP matcher, that would have a linear cost.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Ip {

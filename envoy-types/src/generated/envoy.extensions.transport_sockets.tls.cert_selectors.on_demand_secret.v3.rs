@@ -7,6 +7,7 @@
 ///
 /// Similar to the regular SDS, the certificate is configured using the outer common TLS context,
 /// e.g. by setting the FIPS compliance policy on the loaded certificate.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Config {

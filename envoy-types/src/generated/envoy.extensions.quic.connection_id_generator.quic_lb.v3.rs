@@ -8,6 +8,7 @@
 /// See <https://datatracker.ietf.org/doc/html/draft-ietf-quic-load-balancers> for details.
 ///
 /// \[\#next-free-field: 7\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Config {

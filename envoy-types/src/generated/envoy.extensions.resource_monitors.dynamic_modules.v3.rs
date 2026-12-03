@@ -4,6 +4,7 @@
 /// implemented by a dynamic module, which reports the pressure of the monitored resource. The
 /// pressure is the ratio of the usage of the resource to its limit. See
 /// : ref:`Dynamic Modules <config_overload_manager_dynamic_modules>`.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleResourceMonitor {

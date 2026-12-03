@@ -15,6 +15,7 @@
 /// dynamic_module_config:
 /// name: my_module
 /// handshaker_name: my_handshaker
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleTlsHandshaker {

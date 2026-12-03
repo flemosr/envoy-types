@@ -6,6 +6,7 @@
 ///   In addition, the request start time is set in the dedicated field.
 ///   \[\#extension: envoy.access_loggers.open_telemetry\]
 ///   \[\#next-free-field: 16\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct OpenTelemetryAccessLogConfig {

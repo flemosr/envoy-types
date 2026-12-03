@@ -2,6 +2,7 @@
 /// Configuration for the backtrace watchdog action.
 ///
 /// This action is currently only supported on Linux.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BacktraceActionConfig {
@@ -18,6 +19,7 @@ pub struct BacktraceActionConfig {
 /// Nested message and enum types in `BacktraceActionConfig`.
 pub mod backtrace_action_config {
     /// Log levels at which the backtrace can be logged.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,

@@ -4,6 +4,7 @@
 /// If the server does not support these protocol configurations, it may choose to close the gRPC
 /// stream. If the server supports these protocol configurations, it should respond based on the
 /// API specifications.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ProtocolConfiguration {
@@ -45,6 +46,7 @@ impl ::prost::Name for ProtocolConfiguration {
 /// This represents the different types of messages that the data plane can send
 /// to an external processing server.
 /// \[\#next-free-field: 14\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ProcessingRequest {
@@ -148,6 +150,7 @@ pub mod processing_request {
     /// expected to be in the range of 32K to 64K.
     ///
     /// \[\#not-implemented-hide:\]
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct FlowControlInit {
@@ -180,6 +183,7 @@ pub mod processing_request {
     /// which governs how much data can be sent.
     ///
     /// \[\#not-implemented-hide:\]
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct ClientWindowUpdate {
@@ -204,6 +208,7 @@ pub mod processing_request {
     /// Each request message will include one of the following sub-messages. Which
     /// ones are set for a particular HTTP request/response depend on the
     /// processing mode.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum Request {
@@ -264,6 +269,7 @@ impl ::prost::Name for ProcessingRequest {
 /// * If it is set to `FULL_DUPLEX_STREAMED`, the server must follow the API defined
 ///   for this mode to send the `ProcessingResponse` messages.
 ///   \[\#next-free-field: 17\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ProcessingResponse {
@@ -481,6 +487,7 @@ pub mod processing_response {
     /// which governs how much data can be sent.
     ///
     /// \[\#not-implemented-hide:\]
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct ServerWindowUpdate {
@@ -503,6 +510,7 @@ pub mod processing_response {
         }
     }
     /// The response type that is sent by the server.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum Response {
@@ -570,6 +578,7 @@ impl ::prost::Name for ProcessingResponse {
 }
 /// This message is sent to the external server when the HTTP request and response headers
 /// are first received.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HttpHeaders {
@@ -607,6 +616,7 @@ impl ::prost::Name for HttpHeaders {
 /// This message is sent to the external server when the HTTP request and response bodies are
 /// received.
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct HttpBody {
@@ -661,6 +671,7 @@ impl ::prost::Name for HttpBody {
 }
 /// This message is sent to the external server when the HTTP request and
 /// response trailers are received.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HttpTrailers {
@@ -684,6 +695,7 @@ impl ::prost::Name for HttpTrailers {
 }
 /// This message is sent by the external server to the data plane after `HttpHeaders` was
 /// sent to it.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HeadersResponse {
@@ -704,6 +716,7 @@ impl ::prost::Name for HeadersResponse {
 }
 /// This message is sent by the external server to the data plane after `HttpBody` was
 /// sent to it.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct BodyResponse {
@@ -724,6 +737,7 @@ impl ::prost::Name for BodyResponse {
 }
 /// This message is sent by the external server to the data plane after `HttpTrailers` was
 /// sent to it.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct TrailersResponse {
@@ -747,6 +761,7 @@ impl ::prost::Name for TrailersResponse {
 /// `body_response`. The server must indicate end of stream by setting `end_of_stream` to
 /// `true` in the `headers_response` or `body_response` message or by sending a
 /// `trailers_response` message.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct StreamedImmediateResponse {
@@ -755,6 +770,7 @@ pub struct StreamedImmediateResponse {
 }
 /// Nested message and enum types in `StreamedImmediateResponse`.
 pub mod streamed_immediate_response {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum Response {
@@ -781,6 +797,7 @@ impl ::prost::Name for StreamedImmediateResponse {
 }
 /// This message contains common fields between header and body responses.
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct CommonResponse {
@@ -823,6 +840,7 @@ pub struct CommonResponse {
 /// Nested message and enum types in `CommonResponse`.
 pub mod common_response {
     /// The status of the response.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
@@ -893,6 +911,7 @@ impl ::prost::Name for CommonResponse {
 /// from the remote server for this request or response. If a response has already started, then
 /// this will either ship the reply directly to the downstream codec, or reset the stream.
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ImmediateResponse {
@@ -926,6 +945,7 @@ impl ::prost::Name for ImmediateResponse {
     }
 }
 /// This message specifies a gRPC status for an `ImmediateResponse` message.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct GrpcStatus {
@@ -945,6 +965,7 @@ impl ::prost::Name for GrpcStatus {
 }
 /// Change HTTP headers or trailers by appending, replacing, or removing
 /// headers.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HeaderMutation {
@@ -979,6 +1000,7 @@ impl ::prost::Name for HeaderMutation {
 }
 /// The body response message corresponding to `FULL_DUPLEX_STREAMED` or `GRPC` body modes.
 /// \[\#next-free-field: 6\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct StreamedBodyResponse {
@@ -1042,6 +1064,7 @@ impl ::prost::Name for StreamedBodyResponse {
     }
 }
 /// This message specifies the body mutation the server sends to the data plane.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BodyMutation {
@@ -1052,6 +1075,7 @@ pub struct BodyMutation {
 /// Nested message and enum types in `BodyMutation`.
 pub mod body_mutation {
     /// The type of mutation for the body.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum Mutation {

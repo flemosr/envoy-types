@@ -7,6 +7,7 @@
 /// connections. All filter state objects that are shared with the upstream
 /// connection are also shared with the downstream internal connection using
 /// this transport socket.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct InternalUpstreamTransport {
@@ -30,6 +31,7 @@ pub mod internal_upstream_transport {
     /// Describes the location of the imported metadata value.
     /// If the metadata with the given name is not present at the source location,
     /// then no metadata is passed through for this particular instance.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct MetadataValueSource {

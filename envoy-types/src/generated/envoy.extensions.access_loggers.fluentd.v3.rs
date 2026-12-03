@@ -4,6 +4,7 @@
 /// the Fluentd Forward Protocol as described in: `Fluentd Forward Protocol Specification  <<https://github.com/fluent/fluentd/wiki/Forward-Protocol-Specification-v1>`\_.>
 /// \[\#extension: envoy.access_loggers.fluentd\]
 /// \[\#next-free-field: 9\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct FluentdAccessLogConfig {
@@ -74,6 +75,7 @@ pub struct FluentdAccessLogConfig {
 }
 /// Nested message and enum types in `FluentdAccessLogConfig`.
 pub mod fluentd_access_log_config {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct RetryOptions {

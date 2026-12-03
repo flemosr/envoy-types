@@ -4,6 +4,7 @@
 /// of the request/response. The request and response transformations are independent and could
 /// be configured separately.
 /// Only JSON body transformation is supported for now.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct TransformConfig {
@@ -52,6 +53,7 @@ impl ::prost::Name for TransformConfig {
             .into()
     }
 }
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Transformation {
@@ -82,6 +84,7 @@ impl ::prost::Name for Transformation {
             .into()
     }
 }
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct BodyTransformation {
@@ -104,6 +107,7 @@ pub struct BodyTransformation {
 }
 /// Nested message and enum types in `BodyTransformation`.
 pub mod body_transformation {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,

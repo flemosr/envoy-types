@@ -15,6 +15,7 @@
 /// dynamic_module_config:
 /// name: my_module
 /// validator_name: my_validator
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleCertValidatorConfig {

@@ -67,6 +67,7 @@
 ///
 /// The selector counts the result of each selection in the cluster's stats, as
 /// `cluster.<name>.dynamic_module_local_address_selector.default`, `.selected` and `.failed`.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleLocalAddressSelector {

@@ -3,6 +3,7 @@
 /// for the request. This address could come from something like the Proxy Protocol filter, or it
 /// could come from trusted http headers.
 /// \[\#extension: envoy.filters.http.original_src\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct OriginalSrc {

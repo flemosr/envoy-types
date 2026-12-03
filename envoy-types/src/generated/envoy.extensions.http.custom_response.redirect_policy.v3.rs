@@ -2,6 +2,7 @@
 /// Custom response policy to internally redirect the original response to a different
 /// upstream.
 /// \[\#next-free-field: 7\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RedirectPolicy {
@@ -40,6 +41,7 @@ pub struct RedirectPolicy {
 }
 /// Nested message and enum types in `RedirectPolicy`.
 pub mod redirect_policy {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum RedirectActionSpecifier {

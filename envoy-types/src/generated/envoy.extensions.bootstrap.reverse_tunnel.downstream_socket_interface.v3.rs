@@ -3,6 +3,7 @@
 /// This interface initiates reverse connections to upstream Envoys and provides
 /// them as socket connections for downstream requests.
 /// \[\#next-free-field: 7\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DownstreamReverseConnectionSocketInterface {
@@ -48,6 +49,7 @@ pub struct DownstreamReverseConnectionSocketInterface {
 pub mod downstream_reverse_connection_socket_interface {
     /// HTTP handshake settings for initiator envoy initiated reverse tunnels.
     /// \[\#next-free-field: 6\]
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct HttpHandshakeConfig {

@@ -44,6 +44,7 @@
 /// Optionally the descriptor can contain a limit override under a "limit" key, that specifies
 /// the number of requests per unit to use instead of the number configured in the
 /// rate limiting service.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RateLimitDescriptor {
@@ -67,6 +68,7 @@ pub struct RateLimitDescriptor {
 }
 /// Nested message and enum types in `RateLimitDescriptor`.
 pub mod rate_limit_descriptor {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Entry {
@@ -92,6 +94,7 @@ pub mod rate_limit_descriptor {
     }
     /// Override rate limit to apply to this descriptor instead of the limit
     /// configured in the rate limit service. See :ref:`rate limit override  <config_http_filters_rate_limit_rate_limit_override>` for more information.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct RateLimitOverride {
@@ -141,6 +144,7 @@ impl ::prost::Name for RateLimitDescriptor {
 /// The `LocalRateLimitDescriptor` is used to configure a local rate limit rule with a token
 /// bucket algorithm. The `RateLimitDescriptor` is used to represent a list of symbols that
 /// are used to match against the rate limit rule.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct LocalRateLimitDescriptor {
@@ -175,6 +179,7 @@ impl ::prost::Name for LocalRateLimitDescriptor {
 ///
 /// See :ref:`local cluster name  <envoy_v3_api_field_config.bootstrap.v3.ClusterManager.local_cluster_name>` for more context
 /// about local cluster.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct LocalClusterRateLimit {}
@@ -190,6 +195,7 @@ impl ::prost::Name for LocalClusterRateLimit {
     }
 }
 /// Defines the version of the standard to use for X-RateLimit headers.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
@@ -230,6 +236,7 @@ impl XRateLimitHeadersRfcVersion {
 /// .. attention::
 ///
 /// This enum is deprecated. It is only used by the deprecated :ref:`LocalRateLimit.vh_rate_limits    <envoy_v3_api_field_extensions.filters.http.local_ratelimit.v3.LocalRateLimit.vh_rate_limits>`.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
@@ -266,6 +273,7 @@ impl VhRateLimitsOptions {
 /// Determines how the embedded `rate_limits` of the filter configs at different levels (from least
 /// to most specific: filter level, route configuration, virtual host, route, weighted cluster) are
 /// applied.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]

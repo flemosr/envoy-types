@@ -2,6 +2,7 @@
 /// Configuration for the load_aware_locality LB policy which uses ORCA utilization data
 /// to route traffic between localities based on available headroom.
 /// \[\#next-free-field: 11\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct LoadAwareLocality {

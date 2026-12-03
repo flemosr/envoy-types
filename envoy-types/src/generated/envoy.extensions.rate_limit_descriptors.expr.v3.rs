@@ -7,6 +7,7 @@
 /// .. code-block:: cpp
 ///
 /// ("\<descriptor_key>", "\<expression_value>")
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Descriptor {
@@ -22,6 +23,7 @@ pub struct Descriptor {
 }
 /// Nested message and enum types in `Descriptor`.
 pub mod descriptor {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum ExprSpecifier {

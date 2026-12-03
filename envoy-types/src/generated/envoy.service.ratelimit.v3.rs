@@ -6,6 +6,7 @@
 /// are provided, the server will limit on *ALL* of them and return an OVER_LIMIT response if any
 /// of them are over limit. This enables more complex application level rate limiting scenarios
 /// if desired.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RateLimitRequest {
@@ -39,6 +40,7 @@ impl ::prost::Name for RateLimitRequest {
 }
 /// A response from a ShouldRateLimit call.
 /// \[\#next-free-field: 8\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RateLimitResponse {
@@ -96,6 +98,7 @@ pub struct RateLimitResponse {
 /// Nested message and enum types in `RateLimitResponse`.
 pub mod rate_limit_response {
     /// Defines an actual rate limit in terms of requests per unit of time and the unit itself.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct RateLimit {
@@ -119,6 +122,7 @@ pub mod rate_limit_response {
     pub mod rate_limit {
         /// Identifies the unit of of time for rate limit.
         /// \[\#comment: replace by envoy/type/v3/ratelimit_unit.proto in v4\]
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(
             Clone,
@@ -204,6 +208,7 @@ pub mod rate_limit_response {
     /// The implementation may choose to preemptively query the rate limit server for more quota on or
     /// before expiration or before the available quota runs out.
     /// \[\#not-implemented-hide:\]
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Quota {
@@ -224,6 +229,7 @@ pub mod rate_limit_response {
     }
     /// Nested message and enum types in `Quota`.
     pub mod quota {
+        #[non_exhaustive]
         #[allow(clippy::all)]
         #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Oneof)]
         pub enum ExpirationSpecifier {
@@ -246,6 +252,7 @@ pub mod rate_limit_response {
         }
     }
     /// \[\#next-free-field: 7\]
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct DescriptorStatus {
@@ -312,6 +319,7 @@ pub mod rate_limit_response {
                 .into()
         }
     }
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,

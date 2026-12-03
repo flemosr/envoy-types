@@ -6,6 +6,7 @@
 /// bucket are rejected with a `400` status code unless `default_load_shed_point` is configured,
 /// in which case those requests are evaluated against the default load shed point instead.
 /// Requests carrying the header more than once are always rejected with a `400` status code.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct PriorityLoadShed {
@@ -22,6 +23,7 @@ pub struct PriorityLoadShed {
 }
 /// Nested message and enum types in `PriorityLoadShed`.
 pub mod priority_load_shed {
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
     pub struct Bucket {

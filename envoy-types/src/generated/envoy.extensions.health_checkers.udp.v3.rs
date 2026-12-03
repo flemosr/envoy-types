@@ -20,6 +20,7 @@
 ///
 /// The enclosing :ref:`HealthCheck  <envoy_v3_api_msg_config.core.v3.HealthCheck>` controls thresholds, intervals, jitter,
 /// statistics, and event logging.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct UdpHealthCheck {

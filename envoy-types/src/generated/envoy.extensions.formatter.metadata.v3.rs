@@ -39,6 +39,7 @@
 /// .. warning::
 /// This extension is treated as built-in extension and will be enabled by default now.
 /// It is unnecessary to configure this extension.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Metadata {}

@@ -21,6 +21,7 @@
 /// response headers (via the `session-header` response header).
 ///
 /// \[\#extension: envoy.http.stateful_session.header\]
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct HeaderBasedSessionState {

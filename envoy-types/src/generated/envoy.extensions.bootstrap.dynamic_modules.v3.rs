@@ -10,6 +10,7 @@
 /// * Perform initialization tasks when the server is initialized.
 /// * Run code on every worker thread.
 /// * Access server-level resources like the cluster manager and dispatcher.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct DynamicModuleBootstrapExtension {

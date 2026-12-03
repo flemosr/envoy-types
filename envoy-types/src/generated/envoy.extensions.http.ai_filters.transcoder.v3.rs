@@ -5,6 +5,7 @@
 /// All schemas are translated through a single canonical form -- OpenAI Chat Completions -- so
 /// that adding a dialect costs one declarative rule set rather than a rule set per pair. Filters
 /// placed between the two legs therefore only ever need to understand the canonical form.
+#[non_exhaustive]
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Transcoder {
@@ -22,6 +23,7 @@ pub struct Transcoder {
 /// Nested message and enum types in `Transcoder`.
 pub mod transcoder {
     /// Which schema translation leg to perform on a given path.
+    #[non_exhaustive]
     #[allow(clippy::all)]
     #[derive(
         Clone,
