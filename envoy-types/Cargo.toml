@@ -15,9 +15,16 @@ repository = "https://github.com/flemosr/envoy-types"
 rust-version = { workspace = true }
 version = "0.7.7"
 
+[package.metadata.docs.rs]
+features = ["reflection"]
+
+[features]
+reflection = ["dep:prost-reflect"]
+
 [dependencies]
 futures-core = "0.3"
 prost = { version = "0.14", default-features = false, features = ["derive"] }
+prost-reflect = { version = "0.16", default-features = false, optional = true }
 tonic = { version = "0.14", default-features = false, features = [
     "codegen",
     "transport",
