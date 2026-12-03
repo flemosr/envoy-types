@@ -23,3 +23,7 @@ path = "src/ext_authz/authorization_server_pb_only.rs"
 envoy-types = { path = "../envoy-types" }
 tokio = { version = "1.47", features = ["macros", "rt-multi-thread"] }
 tonic = "0.14"
+
+[lints.clippy]
+rest_pattern_accessible_field = "warn"
+wildcard_enum_match_arm = "warn"
