@@ -59,12 +59,15 @@ wildcard_enum_match_arm = "warn"
 
 ## Examples
 
+Complete runnable examples are available in the
+[examples](https://github.com/flemosr/envoy-types/tree/main/examples) directory.
+
 ### ExtAuthz gRPC server
 
 The example below covers a bare-bones implementation of an Envoy ExtAuthz gRPC
-`AuthorizationServer`, with [`tonic`](https://github.com/hyperium/tonic). A more complete
-implementation, including query parameters and header manipulation, can be found at the
-[examples](https://github.com/flemosr/envoy-types/tree/main/examples) directory.
+`AuthorizationServer`, with [`tonic`](https://github.com/hyperium/tonic). For a more complete
+implementation, including query parameters and header manipulation, see the
+[full ExtAuthz server example](https://github.com/flemosr/envoy-types/blob/main/examples/src/ext_authz/authorization_server_full.rs).
 
 ```rust,ignore
 use std::env;
@@ -75,43 +78,38 @@ use envoy_types::ext_authz::v3::pb::{
 };
 use envoy_types::ext_authz::v3::{CheckRequestExt, CheckResponseExt};
 
-#[derive(Default)]
-struct MyServer;
+struct DemoAuthorization;
 
 #[tonic::async_trait]
-impl Authorization for MyServer {
+impl Authorization for DemoAuthorization {
     async fn check(
         &self,
         request: Request<CheckRequest>,
     ) -> Result<Response<CheckResponse>, Status> {
-        let request = request.into_inner();
-
-        let client_headers = request
+        let headers = request
+            .get_ref()
             .get_client_headers()
-            .ok_or_else(|| Status::invalid_argument("client headers not populated by envoy"))?;
+            .ok_or_else(|| Status::invalid_argument("missing HTTP request attributes"))?;
 
-        let mut request_status = Status::unauthenticated("not authorized");
+        let status = match headers.get("authorization").map(String::as_str) {
+            Some("Bearer valid-token") => Status::ok("request is valid"),
+            Some(_) => Status::unauthenticated("invalid bearer token"),
+            None => Status::unauthenticated("missing authorization header"),
+        };
 
-        if let Some(authorization) = client_headers.get("authorization") {
-            if authorization == "Bearer valid-token" {
-                request_status = Status::ok("request is valid");
-            }
-        }
-
-        Ok(Response::new(CheckResponse::with_status(request_status)))
+        Ok(Response::new(CheckResponse::with_status(status)))
     }
 }
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let server_port = env::var("SERVER_PORT").unwrap_or("50051".into());
-    let addr = format!("0.0.0.0:{server_port}").parse().unwrap();
-    let server = MyServer;
+    let server_port = env::var("SERVER_PORT").unwrap_or_else(|_| "50051".into());
+    let addr = format!("0.0.0.0:{server_port}").parse()?;
 
     println!("AuthorizationServer listening on {addr}");
 
     Server::builder()
-        .add_service(AuthorizationServer::new(server))
+        .add_service(AuthorizationServer::new(DemoAuthorization))
         .serve(addr)
         .await?;
 
