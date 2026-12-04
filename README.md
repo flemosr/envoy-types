@@ -7,6 +7,10 @@ Among other use cases, this crate can be used to implement an
 [Envoy External Authorization](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter)
 (ExtAuthz) gRPC Server written in Rust.
 
+Required CI checks ensure that the checked-in `.proto` files and Rust bindings can be reproduced
+from pinned upstream submodules. To run these checks locally, see the
+[maintainer tools README](https://github.com/flemosr/envoy-types/blob/main/tools/README.md).
+
 [![Crates.io Badge](https://img.shields.io/crates/v/envoy-types)](https://crates.io/crates/envoy-types)
 [![Documentation Badge](https://docs.rs/envoy-types/badge.svg)](https://docs.rs/envoy-types)
 [![License Badge](https://img.shields.io/crates/l/envoy-types)](https://github.com/flemosr/envoy-types/blob/main/LICENSE)
@@ -29,10 +33,11 @@ This project's MSRV is `1.88`.
 envoy-types = "<envoy-types-version>"
 ```
 
-The protobuf types made available are already pre-compiled, so the latest stable Protocol Buffer
-Compiler (`protoc`) is only needed to regenerate or check the committed generated files. Generated
-code may vary across compiler versions, and the use of the latest stable version is enforced by CI.
-See the [`protoc` installation instructions](https://grpc.io/docs/protoc-installation/).
+The generated Rust bindings are checked in, so the Protocol Buffer Compiler (`protoc`) is only
+needed to regenerate or check them, not to build or use the crate. Different `protoc` versions can
+produce different Rust bindings. CI uses the latest stable release available when the job runs and
+checks that the output matches the checked-in files. See the
+[`protoc` installation instructions](https://grpc.io/docs/protoc-installation/).
 
 ### Generated Protobuf Types
 
