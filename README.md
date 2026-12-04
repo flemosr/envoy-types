@@ -9,7 +9,7 @@ Among other use cases, this crate can be used to implement an
 
 Required CI checks ensure that the checked-in `.proto` files and Rust bindings can be reproduced
 from pinned upstream submodules. To run these checks locally, see the
-[maintainer tools README](https://github.com/flemosr/envoy-types/blob/main/tools/README.md).
+[maintainer tools README](https://github.com/flemosr/envoy-types/blob/v0.8.0/tools/README.md).
 
 [![Crates.io Badge](https://img.shields.io/crates/v/envoy-types)](https://crates.io/crates/envoy-types)
 [![Documentation Badge](https://docs.rs/envoy-types/badge.svg)](https://docs.rs/envoy-types)
@@ -17,8 +17,8 @@ from pinned upstream submodules. To run these checks locally, see the
 ![CI Badge](https://github.com/flemosr/envoy-types/actions/workflows/ci.yml/badge.svg)
 
 [Repository](https://github.com/flemosr/envoy-types) |
-[Examples](https://github.com/flemosr/envoy-types/tree/main/examples) |
-[Documentation](https://docs.rs/envoy-types/latest/envoy_types)
+[Examples](https://github.com/flemosr/envoy-types/tree/v0.8.0/examples) |
+[Documentation](https://docs.rs/envoy-types/0.8.0/envoy_types)
 
 ## Getting Started
 
@@ -43,7 +43,7 @@ checks that the output matches the checked-in files. See the
 
 Generated protobuf messages, enums, and oneofs are `#[non_exhaustive]`, allowing field and variant
 additions to remain source-compatible. If you're migrating from exhaustive bindings, see the
-[`envoy_types::pb` examples](https://docs.rs/envoy-types/latest/envoy_types/pb/index.html#examples)
+[`envoy_types::pb` examples](https://docs.rs/envoy-types/0.8.0/envoy_types/pb/index.html#examples)
 for guidance on construction and matching.
 
 #### Optional Clippy Lints
@@ -60,14 +60,14 @@ wildcard_enum_match_arm = "warn"
 ## Examples
 
 Complete runnable examples are available in the
-[examples](https://github.com/flemosr/envoy-types/tree/main/examples) directory.
+[examples](https://github.com/flemosr/envoy-types/tree/v0.8.0/examples) directory.
 
 ### ExtAuthz gRPC server
 
 The example below covers a bare-bones implementation of an Envoy ExtAuthz gRPC
 `AuthorizationServer`, with [`tonic`](https://github.com/hyperium/tonic). For a more complete
 implementation, including query parameters and header manipulation, see the
-[full ExtAuthz server example](https://github.com/flemosr/envoy-types/blob/main/examples/src/ext_authz/authorization_server_full.rs).
+[full ExtAuthz server example](https://github.com/flemosr/envoy-types/blob/v0.8.0/examples/src/ext_authz/authorization_server_full.rs).
 
 ```rust,ignore
 use std::env;
@@ -120,7 +120,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 ### Dynamic `Any` decoding
 
 With `features = ["reflection"]` on your `envoy-types` dependency, you can use
-[`unpack_any`](https://docs.rs/envoy-types/latest/envoy_types/util/fn.unpack_any.html) to decode an
+[`unpack_any`](https://docs.rs/envoy-types/0.8.0/envoy_types/util/fn.unpack_any.html) to decode an
 `Any` whose payload type is in the crate's shipped descriptor set. You don't need to know that type
 at compile time:
 
@@ -136,9 +136,9 @@ fn print_payload(any: &Any) -> Result<(), UnpackAnyError> {
 ```
 
 See the runnable
-[`dynamic-any-decoding` example](https://github.com/flemosr/envoy-types/blob/main/examples/src/reflection/dynamic_any_decoding.rs).
+[`dynamic-any-decoding` example](https://github.com/flemosr/envoy-types/blob/v0.8.0/examples/src/reflection/dynamic_any_decoding.rs).
 To include payload types outside the shipped descriptor set, pass your own descriptor pool to
-[`unpack_any_with_pool`](https://docs.rs/envoy-types/latest/envoy_types/util/fn.unpack_any_with_pool.html).
+[`unpack_any_with_pool`](https://docs.rs/envoy-types/0.8.0/envoy_types/util/fn.unpack_any_with_pool.html).
 
 ## Compatibility
 
@@ -148,7 +148,7 @@ The table bellow outlines the correspondence between the versions of
 
 `tonic` | `envoy-types`
 :-      | :-
-v0.14   | [v0.7](https://crates.io/crates/envoy-types/0.7.6)
+v0.14   | [v0.8](https://crates.io/crates/envoy-types/0.8.0), [v0.7](https://crates.io/crates/envoy-types/0.7.7)
 v0.13   | [v0.6](https://crates.io/crates/envoy-types/0.6.1)
 v0.12   | [v0.5](https://crates.io/crates/envoy-types/0.5.6)
 v0.11   | [v0.4](https://crates.io/crates/envoy-types/0.4.0)
@@ -158,7 +158,7 @@ v0.9    | [v0.2](https://crates.io/crates/envoy-types/0.2.0)
 ## License
 
 This project is licensed under the
-[Apache License (Version 2.0)](https://github.com/flemosr/envoy-types/blob/main/LICENSE).
+[Apache License (Version 2.0)](https://github.com/flemosr/envoy-types/blob/v0.8.0/LICENSE).
 
 ## Contribution
 

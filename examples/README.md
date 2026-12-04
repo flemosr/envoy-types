@@ -6,11 +6,11 @@ Direct source code links for quick reference:
 
 | Category | Raw Source |
 |----------|------------|
-| **ExtAuthz Server Basic** | [authorization_server_basic.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/heads/main/examples/src/ext_authz/authorization_server_basic.rs) |
-| **ExtAuthz Server Full** | [authorization_server_full.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/heads/main/examples/src/ext_authz/authorization_server_full.rs) |
-| **ExtAuthz Server PB Only** | [authorization_server_pb_only.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/heads/main/examples/src/ext_authz/authorization_server_pb_only.rs) |
-| **ProtoJSON** | [protojson.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/heads/main/examples/src/reflection/protojson.rs) |
-| **Dynamic `Any` decoding** | [dynamic_any_decoding.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/heads/main/examples/src/reflection/dynamic_any_decoding.rs) |
+| **ExtAuthz Server Basic** | [authorization_server_basic.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/tags/v0.8.0/examples/src/ext_authz/authorization_server_basic.rs) |
+| **ExtAuthz Server Full** | [authorization_server_full.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/tags/v0.8.0/examples/src/ext_authz/authorization_server_full.rs) |
+| **ExtAuthz Server PB Only** | [authorization_server_pb_only.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/tags/v0.8.0/examples/src/ext_authz/authorization_server_pb_only.rs) |
+| **ProtoJSON** | [protojson.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/tags/v0.8.0/examples/src/reflection/protojson.rs) |
+| **Dynamic `Any` decoding** | [dynamic_any_decoding.rs](https://raw.githubusercontent.com/flemosr/envoy-types/refs/tags/v0.8.0/examples/src/reflection/dynamic_any_decoding.rs) |
 
 ## Envoy's ExtAuthz gRPC Authorization Server
 
