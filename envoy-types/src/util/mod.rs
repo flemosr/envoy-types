@@ -2,6 +2,11 @@ use prost::{Message, Name};
 
 use crate::pb::google::protobuf::Any;
 
+#[cfg(feature = "reflection")]
+mod reflection;
+#[cfg(feature = "reflection")]
+pub use reflection::{unpack_any, unpack_any_with_pool, UnpackAnyError};
+
 /// Packs a protobuf message into a protobuf [`Any`].
 ///
 /// # Examples

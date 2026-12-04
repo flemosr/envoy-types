@@ -62,6 +62,26 @@ mod generated;
 /// ```
 pub mod pb {
     pub use crate::generated::*;
+
+    /// The encoded [`FileDescriptorSet`](google::protobuf::FileDescriptorSet)
+    /// used to generate the types in this module.
+    ///
+    /// It includes imported schemas and source information. Decode these bytes to
+    /// inspect the schemas at runtime without loading `.proto` files or running `protoc`.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use envoy_types::pb::{google::protobuf::FileDescriptorSet, FILE_DESCRIPTOR_SET};
+    /// use prost::Message;
+    ///
+    /// let descriptors = FileDescriptorSet::decode(FILE_DESCRIPTOR_SET)?;
+    /// assert!(descriptors.file.iter()
+    ///     .any(|file| file.name() == "envoy/config/core/v3/base.proto"));
+    /// # Ok::<(), prost::DecodeError>(())
+    /// ```
+    // The explicit slice keeps rustdoc from printing the entire byte literal.
+    pub const FILE_DESCRIPTOR_SET: &[u8] = include_bytes!("generated/types.bin").as_slice();
 }
 
 /// Convenience mod for `ext_authz` server implementation
