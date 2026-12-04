@@ -24,14 +24,17 @@ A bare-bones implementation:
 $ cargo run --example authorization-server-basic
 ```
 
-An `AuthorizationServer` with HTTP header and query parameter manipulation:
+The full example accepts `Authorization: Bearer valid-token`. On success, it tells Envoy to remove
+the token, set `x-client-id` to `demo-client`, and set the `auth_source` query parameter before
+forwarding upstream. Missing or invalid credentials produce an HTTP `401` with a
+`WWW-Authenticate: Bearer` challenge.
 
 ```bash
 $ cargo run --example authorization-server-full
 ```
 
-Same as `authorization-server-full`, but implemented using the protobuf types
-directly:
+The protobuf-only example makes the same decisions and HTTP changes as the full example, but uses
+protobuf types directly instead of extension traits and builders:
 
 ```bash
 $ cargo run --example authorization-server-pb-only

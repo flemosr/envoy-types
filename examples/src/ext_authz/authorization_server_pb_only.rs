@@ -10,16 +10,37 @@ use envoy_types::ext_authz::v3::pb::{
 };
 use envoy_types::pb::google::rpc;
 
-#[derive(Default)]
-struct MyServer;
+struct DemoAuthorization;
 
-fn get_client_address(request: &CheckRequest) -> Option<&String> {
-    let peer = request.attributes.as_ref()?.source.as_ref()?;
-    let address = peer.address.as_ref()?.address.as_ref()?;
-    if let Address::SocketAddress(socket_address) = address {
-        return Some(&socket_address.address);
+#[tonic::async_trait]
+impl Authorization for DemoAuthorization {
+    async fn check(
+        &self,
+        request: Request<CheckRequest>,
+    ) -> Result<Response<CheckResponse>, Status> {
+        let request = request.get_ref();
+        let headers = get_client_headers(request)
+            .ok_or_else(|| Status::invalid_argument("missing HTTP request attributes"))?;
+
+        // The source IP reported by Envoy, without the port.
+        let client_address = get_client_address(request).unwrap_or("-");
+        // The requested URL path (e.g., /orders).
+        let path = headers
+            .get(":path")
+            .and_then(|target| target.split('?').next()) // Omit the query string from the log.
+            .unwrap_or("-");
+        println!("check: client_address={client_address:?} path={path:?}");
+
+        // A fixed bearer token stands in for credential verification in this example.
+        let decision = match headers.get("authorization").map(String::as_str) {
+            Some("Bearer valid-token") => allowed("demo-client"),
+            Some(_) => denied("invalid bearer token"),
+            None => denied("missing authorization header"),
+        };
+
+        // Both allow and deny are successful Check RPCs.
+        Ok(Response::new(decision))
     }
-    None
 }
 
 fn get_client_headers(request: &CheckRequest) -> Option<&HashMap<String, String>> {
@@ -27,122 +48,86 @@ fn get_client_headers(request: &CheckRequest) -> Option<&HashMap<String, String>
     Some(&request.http.as_ref()?.headers)
 }
 
-fn denied_response(status: Status) -> Result<Response<CheckResponse>, Status> {
-    let mut http_status = HttpStatus::default();
-    http_status.set_code(HttpStatusCode::Forbidden);
-
-    let mut header = HeaderValue::default();
-    header.key = "downstream-header".into();
-    header.value = "downstream-header-value".into(); // Leave `raw_value` unset.
-
-    let mut header_option = HeaderValueOption::default();
-    header_option.header = Some(header);
-    header_option.set_append_action(HeaderAppendAction::AppendIfExistsOrAdd);
-
-    let mut denied_http_response = DeniedHttpResponse::default();
-    denied_http_response.status = Some(http_status);
-    denied_http_response.headers.push(header_option);
-    denied_http_response.body = "FORBIDDEN".into();
-
-    let mut rpc_status = rpc::Status::default();
-    rpc_status.code = status.code().into();
-    rpc_status.message = status.message().into();
-
-    let mut denied_response = CheckResponse::default();
-    denied_response.status = Some(rpc_status);
-    denied_response.http_response = Some(HttpResponse::DeniedResponse(denied_http_response));
-
-    Ok(Response::new(denied_response))
+fn get_client_address(request: &CheckRequest) -> Option<&str> {
+    let source = request.attributes.as_ref()?.source.as_ref()?;
+    let Address::SocketAddress(socket) = source.address.as_ref()?.address.as_ref()? else {
+        return None;
+    };
+    Some(&socket.address)
 }
 
-#[allow(unused)]
-#[tonic::async_trait]
-impl Authorization for MyServer {
-    async fn check(
-        &self,
-        request: Request<CheckRequest>,
-    ) -> Result<Response<CheckResponse>, Status> {
-        println!("{request:?}");
+fn allowed(client_id: &str) -> CheckResponse {
+    let mut query = QueryParameter::default();
+    query.key = "auth_source".into();
+    query.value = "ext_authz".into();
 
-        let request = request.into_inner();
+    let mut upstream = OkHttpResponse::default();
+    upstream.headers_to_remove.push("authorization".into());
+    upstream.headers.push(header(
+        "x-client-id",
+        client_id,
+        HeaderAppendAction::OverwriteIfExistsOrAdd,
+    ));
+    upstream.query_parameters_to_set.push(query);
 
-        let client_address = get_client_address(&request)
-            .ok_or_else(|| Status::invalid_argument("client address not provided by envoy"))?;
+    check_response(
+        rpc::Code::Ok,
+        "request is valid",
+        HttpResponse::OkResponse(upstream),
+    )
+}
 
-        // Validate `client_address`
-        // ...
-        // Possible to implement some basic rate-limiting
+fn denied(reason: &str) -> CheckResponse {
+    let mut http_status = HttpStatus::default();
+    http_status.set_code(HttpStatusCode::Unauthorized);
 
-        let client_headers = get_client_headers(&request)
-            .ok_or_else(|| Status::invalid_argument("client headers not populated by envoy"))?;
+    let mut downstream = DeniedHttpResponse::default();
+    downstream.status = Some(http_status);
+    downstream.headers.push(header(
+        "www-authenticate",
+        "Bearer",
+        HeaderAppendAction::AppendIfExistsOrAdd,
+    ));
+    downstream.body = "Unauthorized".into();
 
-        let client_id = if let Some(authorization) = client_headers.get("authorization") {
-            // Validate `authorization`
-            // ...
-            if authorization != "Bearer valid-token" {
-                return denied_response(Status::unauthenticated(
-                    "authorization token is not valid",
-                ));
-            }
+    check_response(
+        rpc::Code::Unauthenticated,
+        reason,
+        HttpResponse::DeniedResponse(downstream),
+    )
+}
 
-            "client_id_value"
-        } else {
-            return denied_response(Status::unauthenticated(
-                "authorization header not available",
-            ));
-        };
+fn header(key: &str, value: &str, action: HeaderAppendAction) -> HeaderValueOption {
+    let mut header = HeaderValue::default();
+    header.key = key.into();
+    header.value = value.into(); // Leave `raw_value` unset.
 
-        let path = client_headers
-            .get(":path")
-            .ok_or_else(|| Status::invalid_argument(":path header not populated by envoy"))?;
+    let mut option = HeaderValueOption::default();
+    option.header = Some(header);
+    option.set_append_action(action);
+    option
+}
 
-        // Validate `path`
-        // ...
-        // Good place to check for cases of `Status::permission_denied`
-        // since `client_id` could be known
+fn check_response(code: rpc::Code, message: &str, http_response: HttpResponse) -> CheckResponse {
+    let mut status = rpc::Status::default();
+    status.code = code.into();
+    status.message = message.into();
 
-        // Requests that reached this point are valid
-
-        let mut header = HeaderValue::default();
-        header.key = "extauthz-header".into();
-        header.value = "extauthz-value".into(); // Leave `raw_value` unset.
-
-        let mut header_option = HeaderValueOption::default();
-        header_option.header = Some(header);
-        header_option.set_append_action(HeaderAppendAction::AppendIfExistsOrAdd);
-
-        let mut query_parameter = QueryParameter::default();
-        query_parameter.key = "extauthz-query-param".into();
-        query_parameter.value = "extauthz-query-value".into();
-
-        let mut ok_http_response = OkHttpResponse::default();
-        ok_http_response.headers.push(header_option);
-        ok_http_response
-            .query_parameters_to_set
-            .push(query_parameter);
-
-        let mut rpc_status = rpc::Status::default();
-        rpc_status.code = rpc::Code::Ok.into();
-        rpc_status.message = "request is valid".into();
-
-        let mut ok_response = CheckResponse::default();
-        ok_response.status = Some(rpc_status);
-        ok_response.http_response = Some(HttpResponse::OkResponse(ok_http_response));
-
-        Ok(Response::new(ok_response))
-    }
+    let mut response = CheckResponse::default();
+    response.status = Some(status);
+    response.http_response = Some(http_response);
+    response
 }
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let server_port = env::var("SERVER_PORT").unwrap_or("50051".into());
-    let addr = format!("0.0.0.0:{server_port}").parse().unwrap();
-    let server = MyServer;
+    let server_port = env::var("SERVER_PORT").unwrap_or_else(|_| "50051".into());
+    let addr = format!("0.0.0.0:{server_port}").parse()?;
 
     println!("AuthorizationServer listening on {addr}");
 
     Server::builder()
-        .add_service(AuthorizationServer::new(server))
+        .add_service(AuthorizationServer::new(DemoAuthorization))
         .serve(addr)
         .await?;
 
