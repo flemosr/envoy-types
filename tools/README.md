@@ -41,3 +41,7 @@ To also check that the generated files match the committed files, run:
 ```bash
 $ cargo run --bin proto-codegen -- --check
 ```
+
+Different `protoc` versions can produce different Rust bindings. CI uses the latest stable
+release available when the job runs. **To reproduce a CI result locally, use the same `protoc`
+version installed by that run**. The `proto_codegen` job's installer logs the versioned download URL.
